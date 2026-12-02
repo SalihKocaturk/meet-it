@@ -214,12 +214,12 @@ class ReviewNotifier extends Notifier<ReviewState> {
       // tamamlanmamışsa (personalityProfile == null) dokunulmaz — evrim,
       // var olan bir temel profili güncellemek için var, sıfırdan
       // oluşturmak için değil.
-      final currentUser = this.ref.read(authProvider).user;
+      final currentUser = ref.read(authProvider).user;
       final currentProfile = currentUser?.personalityProfile;
       if (currentUser != null && currentProfile != null) {
         final evolved = currentProfile.evolvedWith(venue.types, rating: rating);
         if (evolved != currentProfile) {
-          await this.ref
+          await ref
               .read(authProvider.notifier)
               .setPersonalityProfile(evolved);
         }

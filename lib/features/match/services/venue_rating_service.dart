@@ -42,7 +42,7 @@ class VenueRatingService {
       await _firestore.collection(_collection).doc(placeId).set({
         'placeId': placeId,
         'googleRating': rating,
-        if (count != null) 'googleRatingCount': count,
+        'googleRatingCount': ?count,
         'ratingUpdatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
     } catch (_) {}

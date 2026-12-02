@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter/services.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -163,7 +163,7 @@ class _AppTextFieldState extends State<AppTextField> {
             boxShadow: _hasFocus && !hasError
                 ? [
                     BoxShadow(
-                      color: colors.primary.withOpacity(0.12),
+                      color: colors.primary.withValues(alpha: 0.12),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -171,7 +171,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 : hasError
                     ? [
                         BoxShadow(
-                          color: colors.error.withOpacity(0.10),
+                          color: colors.error.withValues(alpha: 0.10),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -261,7 +261,7 @@ class _AppTextFieldState extends State<AppTextField> {
               disabledBorder: OutlineInputBorder(
                 borderRadius: borderRadius,
                 borderSide: BorderSide(
-                  color: colors.border.withOpacity(0.5),
+                  color: colors.border.withValues(alpha: 0.5),
                   width: 1.0,
                 ),
               ),

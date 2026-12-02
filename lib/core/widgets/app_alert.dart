@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 
@@ -59,7 +59,7 @@ Future<T?> showAppAlert<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierColor: Colors.black.withOpacity(0.45),
+    barrierColor: Colors.black.withValues(alpha: 0.45),
     builder: (dialogContext) {
       return Dialog(
         backgroundColor: Colors.transparent,
@@ -72,7 +72,7 @@ Future<T?> showAppAlert<T>({
             border: Border.all(color: colors.border),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.18),
+                color: Colors.black.withValues(alpha: 0.18),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),
@@ -85,8 +85,7 @@ Future<T?> showAppAlert<T>({
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: (headerBackgroundColor ?? iconColor).withOpacity(
-                    headerBackgroundColor != null ? 1 : 0.12,
+                  color: (headerBackgroundColor ?? iconColor).withValues(alpha: headerBackgroundColor != null ? 1 : 0.12,
                   ),
                   shape: BoxShape.circle,
                 ),

@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -86,13 +86,13 @@ class VenueResultsView extends ConsumerWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      context.colors.primary.withOpacity(0.08),
-                      context.colors.primary.withOpacity(0.03),
+                      context.colors.primary.withValues(alpha: 0.08),
+                      context.colors.primary.withValues(alpha: 0.03),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: context.colors.primary.withOpacity(0.2),
+                    color: context.colors.primary.withValues(alpha: 0.2),
                   ),
                 ),
                 child: Row(
@@ -206,10 +206,10 @@ class VenueResultsView extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFFA000).withOpacity(0.1),
+                    color: const Color(0xFFFFA000).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: const Color(0xFFFFA000).withOpacity(0.4),
+                      color: const Color(0xFFFFA000).withValues(alpha: 0.4),
                     ),
                   ),
                   child: Row(
@@ -338,10 +338,10 @@ class VenueResultsView extends ConsumerWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: context.colors.primary.withOpacity(0.1),
+                          color: context.colors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: context.colors.primary.withOpacity(0.3),
+                            color: context.colors.primary.withValues(alpha: 0.3),
                           ),
                         ),
                         child: Row(

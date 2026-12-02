@@ -165,7 +165,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // GoRouter'ın yalnızca "unauthenticated → login" yönlendirmesi varken
       // "authenticated → main" yönlendirmesi yoktu. ref.listen veya Google
       // re-auth olmadan navigasyon tetiklenmiyordu.
-      const _transitionalRoutes = [
+      const transitionalRoutes = [
         AppRoutes.restoring,
         AppRoutes.signIn,
         AppRoutes.splash,
@@ -173,7 +173,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (isAuthenticated &&
           !needsEmailVerification &&
           !needsProfileCompletion &&
-          _transitionalRoutes.contains(location)) {
+          transitionalRoutes.contains(location)) {
         return AppRoutes.main;
       }
 

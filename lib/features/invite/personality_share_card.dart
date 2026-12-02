@@ -1,8 +1,7 @@
 import 'dart:ui' as ui;
-import 'dart:typed_data';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -105,6 +104,7 @@ class _ShareSheetState extends State<_ShareSheet> {
     try {
       AnalyticsService.shareCard().ignore();
       final png = await _capture();
+      if (!mounted) return;
       final box = context.findRenderObject() as RenderBox?;
       await SharePlus.instance.share(ShareParams(
         text: _shareText,
@@ -287,7 +287,7 @@ class PersonalityShareCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [accent.withOpacity(0.28), accent.withOpacity(0)],
+                    colors: [accent.withValues(alpha: 0.28), accent.withValues(alpha: 0)],
                   ),
                 ),
               ),
@@ -375,9 +375,9 @@ class PersonalityShareCard extends StatelessWidget {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: Emerald.base.withOpacity(0.14),
+                      color: Emerald.base.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Emerald.base.withOpacity(0.45)),
+                      border: Border.all(color: Emerald.base.withValues(alpha: 0.45)),
                     ),
                     child: Column(
                       children: [
@@ -445,7 +445,7 @@ class _Bar extends StatelessWidget {
               height: 8,
               child: Stack(
                 children: [
-                  Container(color: Colors.white.withOpacity(0.10)),
+                  Container(color: Colors.white.withValues(alpha: 0.10)),
                   FractionallySizedBox(
                     widthFactor: value.clamp(0.02, 1.0),
                     child: Container(color: color),

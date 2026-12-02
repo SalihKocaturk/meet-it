@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:meetit/features/match/models/place_result.dart';
@@ -39,7 +39,7 @@ class MapMarkerBuilder {
       icon: icon,
       anchor: VenueTypePin.anchorFor(selected: highlighted),
       // Üst sıradaki mekanlar üst üste binmede önde kalsın.
-      zIndex: (1000 - rankIndex).toDouble(),
+      zIndexInt: 1000 - rankIndex,
       onTap: onTap,
     );
   }
@@ -67,7 +67,7 @@ class MapMarkerBuilder {
       position: LatLng(lat, lng),
       icon: icon,
       anchor: const Offset(0.5, 0.5),
-      zIndex: 10,
+      zIndexInt: 10,
       consumeTapEvents: true,
     );
   }

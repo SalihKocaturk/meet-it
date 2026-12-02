@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:iconsax/iconsax.dart';
@@ -168,10 +168,6 @@ class AttemptMeetPage extends ConsumerWidget {
               style: isDark ? darkMapStyle : null,
               onMapCreated: (ctrl) {
                 ref.read(mapControllerProvider.notifier).set(ctrl);
-                // `style` parametresi ilk render'da uygulanır; ama tema
-                // çalışma zamanında değişirse (didUpdateWidget yok) burada
-                // da set ediyoruz ki tutarlı kalsın.
-                ctrl.setMapStyle(isDark ? darkMapStyle : null);
                 if (venues.isNotEmpty) {
                   Future.delayed(const Duration(milliseconds: 200), () {
                     _focusOn(ref, venues[selectedIndex]);
@@ -226,7 +222,7 @@ class AttemptMeetPage extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   blurRadius: 8,
                                 ),
                               ],
@@ -256,11 +252,11 @@ class AttemptMeetPage extends ConsumerWidget {
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFA000).withOpacity(0.1),
+                              color: const Color(0xFFFFA000).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withValues(alpha: 0.1),
                                   blurRadius: 8,
                                 ),
                               ],
@@ -316,7 +312,7 @@ class AttemptMeetPage extends ConsumerWidget {
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.18),
+                                color: Colors.black.withValues(alpha: 0.18),
                                 blurRadius: 8,
                               ),
                             ],
@@ -365,7 +361,7 @@ class AttemptMeetPage extends ConsumerWidget {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.12),
+                            color: Colors.black.withValues(alpha: 0.12),
                             blurRadius: 8,
                           ),
                         ],
@@ -410,7 +406,7 @@ class AttemptMeetPage extends ConsumerWidget {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.12),
+                                  color: Colors.black.withValues(alpha: 0.12),
                                   blurRadius: 6,
                                 ),
                               ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Uygulamanın canlı zümrüt yeşili vurgu paleti (ana sayfa ile aynı dil).
 ///
@@ -13,9 +13,9 @@ abstract final class Emerald {
 
   /// Ana sayfadaki "Buluş" butonu gibi tonlu (tinted) buton dekorasyonu.
   static BoxDecoration tint({double radius = 8}) => BoxDecoration(
-        color: base.withOpacity(0.15),
+        color: base.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: base.withOpacity(0.45)),
+        border: Border.all(color: base.withValues(alpha: 0.45)),
       );
 }
 

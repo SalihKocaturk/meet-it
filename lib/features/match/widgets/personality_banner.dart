@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/features/personality/models/personality_model.dart';
 
@@ -15,9 +15,9 @@ class PersonalityBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: context.colors.primary.withOpacity(0.08),
+        color: context.colors.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: context.colors.primary.withOpacity(0.25)),
+        border: Border.all(color: context.colors.primary.withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [

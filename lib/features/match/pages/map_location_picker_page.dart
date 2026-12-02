@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -84,8 +84,9 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
         perm = await Geolocator.requestPermission();
       }
       if (perm == LocationPermission.denied ||
-          perm == LocationPermission.deniedForever)
+          perm == LocationPermission.deniedForever) {
         return;
+      }
 
       final pos = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
@@ -241,11 +242,6 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                 : null,
             onMapCreated: (ctrl) {
               _mapController = ctrl;
-              ctrl.setMapStyle(
-                Theme.of(context).brightness == Brightness.dark
-                    ? darkMapStyle
-                    : null,
-              );
               _fetchAddress(_center);
             },
             onCameraMove: _onCameraMove,

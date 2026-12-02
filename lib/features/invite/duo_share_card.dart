@@ -2,7 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
@@ -61,6 +61,7 @@ class _DuoSheetState extends State<_DuoSheet> {
         final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
         png = bytes?.buffer.asUint8List();
       }
+      if (!mounted) return;
       final box = context.findRenderObject() as RenderBox?;
       await SharePlus.instance.share(ShareParams(
         text: 'duo.share_text'.tr(namedArgs: {
@@ -272,9 +273,9 @@ class DuoShareCard extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                 decoration: BoxDecoration(
-                  color: Emerald.base.withOpacity(0.14),
+                  color: Emerald.base.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Emerald.base.withOpacity(0.45)),
+                  border: Border.all(color: Emerald.base.withValues(alpha: 0.45)),
                 ),
                 child: Text(
                   'duo.card_cta'.tr(),

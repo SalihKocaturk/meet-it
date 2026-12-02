@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:iconsax/iconsax.dart';
@@ -302,7 +302,7 @@ class _VenueCard extends StatelessWidget {
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: context.colors.primary.withOpacity(0.15),
+                    color: context.colors.primary.withValues(alpha: 0.15),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -355,7 +355,7 @@ class _VenueCard extends StatelessWidget {
                       ),
                       itemCount: 5,
                       itemSize: 10,
-                      unratedColor: Colors.grey.withOpacity(0.3),
+                      unratedColor: Colors.grey.withValues(alpha: 0.3),
                     ),
                     const SizedBox(width: 4),
                     Text(
@@ -395,11 +395,11 @@ class _PlaceholderPhoto extends StatelessWidget {
     return Container(
       height: 70,
       width: double.infinity,
-      color: context.colors.primary.withOpacity(0.08),
+      color: context.colors.primary.withValues(alpha: 0.08),
       child: Icon(
         _icon,
         size: 28,
-        color: context.colors.primary.withOpacity(0.4),
+        color: context.colors.primary.withValues(alpha: 0.4),
       ),
     );
   }

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/app_config.dart';
@@ -107,8 +107,8 @@ class _AdPlaceholder extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isDebug
-              ? Colors.orange.withOpacity(0.55)
-              : colors.textSecondary.withOpacity(0.18),
+              ? Colors.orange.withValues(alpha: 0.55)
+              : colors.textSecondary.withValues(alpha: 0.18),
           width: 1.5,
         ),
       ),
@@ -118,7 +118,7 @@ class _AdPlaceholder extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: colors.textSecondary.withOpacity(0.55),
+            color: colors.textSecondary.withValues(alpha: 0.55),
           ),
         ),
       ),

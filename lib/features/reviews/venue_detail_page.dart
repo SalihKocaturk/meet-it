@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -143,8 +143,7 @@ class VenueDetailPage extends ConsumerWidget {
       ...fetchedPhotos,
       if (venuePhotoUrls.isNotEmpty)
         ...venuePhotoUrls
-      else if (venuePhotoUrl != null)
-        venuePhotoUrl!,
+      else ?venuePhotoUrl,
       ...reviews.map((r) => r.photoUrl).whereType<String>(),
     }.toList();
     final hasPhotos = galleryPhotos.isNotEmpty;
@@ -181,7 +180,7 @@ class VenueDetailPage extends ConsumerWidget {
                 margin: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: hasPhotos
-                      ? Colors.black.withOpacity(0.35)
+                      ? Colors.black.withValues(alpha: 0.35)
                       : Colors.transparent,
                   shape: BoxShape.circle,
                 ),
@@ -202,7 +201,7 @@ class VenueDetailPage extends ConsumerWidget {
                     margin: const EdgeInsets.fromLTRB(0, 8, 12, 8),
                     decoration: BoxDecoration(
                       color: hasPhotos
-                          ? Colors.black.withOpacity(0.35)
+                          ? Colors.black.withValues(alpha: 0.35)
                           : Colors.transparent,
                       shape: BoxShape.circle,
                     ),
@@ -305,7 +304,7 @@ class VenueDetailPage extends ConsumerWidget {
                           ),
                           itemCount: 5,
                           itemSize: 16,
-                          unratedColor: Colors.grey.withOpacity(0.3),
+                          unratedColor: Colors.grey.withValues(alpha: 0.3),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -508,7 +507,7 @@ class _VenueActionButton extends StatelessWidget {
     final (Color bg, Color iconColor, Color textColor) = switch (style) {
       _ActionStyle.primary => (Emerald.base, Colors.white, Colors.white),
       _ActionStyle.tinted => (
-          Emerald.base.withOpacity(isDark ? 0.20 : 0.16),
+          Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
           context.accentStrong,
           context.accentStrong,
         ),
@@ -663,7 +662,7 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
               fit: BoxFit.cover,
               placeholder: (_, _) => Container(color: context.colors.border),
               errorWidget: (_, _, _) => Container(
-                color: context.colors.primary.withOpacity(0.1),
+                color: context.colors.primary.withValues(alpha: 0.1),
                 child: Icon(
                   Iconsax.location,
                   size: 48,
@@ -708,7 +707,7 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
                   decoration: BoxDecoration(
                     color: i == _page
                         ? Colors.white
-                        : Colors.white.withOpacity(0.5),
+                        : Colors.white.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -722,7 +721,7 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -863,7 +862,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: context.colors.error.withOpacity(0.12),
+                        color: context.colors.error.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
@@ -1054,7 +1053,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                       ),
                       itemCount: 5,
                       itemSize: 13,
-                      unratedColor: Colors.grey.withOpacity(0.3),
+                      unratedColor: Colors.grey.withValues(alpha: 0.3),
                     ),
                     if (isOwn) ...[
                       const SizedBox(width: 4),
@@ -1148,7 +1147,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                 size: 90,
                 color: Colors.white,
                 shadows: [
-                  Shadow(color: Colors.black.withOpacity(0.35), blurRadius: 16),
+                  Shadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 16),
                 ],
               ),
             ),
@@ -1349,7 +1348,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                 itemSize: 36,
                 itemPadding:
                     const EdgeInsets.symmetric(horizontal: 3),
-                unratedColor: Colors.grey.withOpacity(0.3),
+                unratedColor: Colors.grey.withValues(alpha: 0.3),
                 itemBuilder: (context, _) => const Icon(
                   Icons.star_rounded,
                   color: Color(0xFFFFB800),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 
 // ── Ulaşım süresi chip'i ───────────────────────────────────────────────────
@@ -18,7 +18,7 @@ class TravelChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: context.colors.textSecondary.withOpacity(0.08),
+        color: context.colors.textSecondary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(

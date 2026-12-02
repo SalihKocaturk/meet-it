@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/services/analytics_service.dart';
@@ -90,7 +90,7 @@ class _LoadingBorderPainter extends CustomPainter {
     final segment = metric.extractPath(startLength, endLength);
 
     final glowPaint = Paint()
-      ..color = color.withOpacity(0.55)
+      ..color = color.withValues(alpha: 0.55)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 6
       ..strokeCap = StrokeCap.round
@@ -238,7 +238,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
                           final container = ProviderScope.containerOf(context);
                           final canProceed =
                               await ensureEmailVerified(context, ref);
-                          if (!canProceed) return;
+                          if (!canProceed || !context.mounted) return;
 
                           final currentUser = ref.read(currentUserProvider);
                           final activities = ref.read(
@@ -357,7 +357,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Emerald.base,
-                    disabledBackgroundColor: Emerald.base.withOpacity(0.35),
+                    disabledBackgroundColor: Emerald.base.withValues(alpha: 0.35),
                     minimumSize: const Size.fromHeight(54),
                     padding: const EdgeInsets.symmetric(vertical: 15),
                     // Alt barın köşesiyle (28 / 64 yükseklik) aynı oranda
@@ -366,7 +366,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
                       borderRadius: BorderRadius.circular(24),
                     ),
                     elevation: 6,
-                    shadowColor: Emerald.deep.withOpacity(0.45),
+                    shadowColor: Emerald.deep.withValues(alpha: 0.45),
                   ),
                 ),
               ),

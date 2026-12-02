@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,13 +54,13 @@ class VenueCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: rank <= 3
-              ? _rankColor(context).withOpacity(0.5)
+              ? _rankColor(context).withValues(alpha: 0.5)
               : context.colors.border,
         ),
         boxShadow: rank == 1
             ? [
                 BoxShadow(
-                  color: context.colors.primary.withOpacity(0.08),
+                  color: context.colors.primary.withValues(alpha: 0.08),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -83,7 +83,7 @@ class VenueCard extends ConsumerWidget {
                 fit: BoxFit.cover,
                 placeholder: (_, _) => Container(
                   height: 160,
-                  color: context.colors.primary.withOpacity(0.06),
+                  color: context.colors.primary.withValues(alpha: 0.06),
                   child: Center(
                     child: CircularProgressIndicator(
                       color: context.colors.primary,
@@ -93,7 +93,7 @@ class VenueCard extends ConsumerWidget {
                 ),
                 errorWidget: (_, _, _) => Container(
                   height: 100,
-                  color: context.colors.primary.withOpacity(0.06),
+                  color: context.colors.primary.withValues(alpha: 0.06),
                   child: Center(
                     child: Icon(
                       Iconsax.gallery_slash,
@@ -121,7 +121,7 @@ class VenueCard extends ConsumerWidget {
                       height: 30,
                       decoration: BoxDecoration(
                         color: rank <= 3
-                            ? _rankColor(context).withOpacity(0.15)
+                            ? _rankColor(context).withValues(alpha: 0.15)
                             : Colors.grey[100],
                         shape: BoxShape.circle,
                       ),
@@ -181,7 +181,7 @@ class VenueCard extends ConsumerWidget {
                             color: const Color(0xFFE8F5E9),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: context.colors.primary.withOpacity(0.35),
+                              color: context.colors.primary.withValues(alpha: 0.35),
                             ),
                           ),
                           child: Row(
@@ -220,7 +220,7 @@ class VenueCard extends ConsumerWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colors.primary.withOpacity(0.08),
+                        color: context.colors.primary.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -245,7 +245,7 @@ class VenueCard extends ConsumerWidget {
                         ),
                         itemCount: 5,
                         itemSize: 10,
-                        unratedColor: Colors.grey.withOpacity(0.3),
+                        unratedColor: Colors.grey.withValues(alpha: 0.3),
                       ),
                       const SizedBox(width: 4),
                       Text(
@@ -275,7 +275,7 @@ class VenueCard extends ConsumerWidget {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF4CAF50).withOpacity(0.1),
+                          color: const Color(0xFF4CAF50).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Text(
@@ -400,7 +400,7 @@ class VenueCard extends ConsumerWidget {
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
                                 color: isSaved
-                                    ? context.colors.primary.withOpacity(0.12)
+                                    ? context.colors.primary.withValues(alpha: 0.12)
                                     : context.colors.card,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(

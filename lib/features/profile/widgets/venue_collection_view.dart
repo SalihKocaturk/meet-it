@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -509,7 +509,7 @@ class _VenueCollectionMapViewState
       anchor: custom != null
           ? VenueTypePin.anchorFor(selected: isSel)
           : const Offset(0.5, 1.0),
-      zIndex: isSel ? 2.0 : 1.0,
+      zIndexInt: isSel ? 2 : 1,
       consumeTapEvents: true,
       onTap: () => _select(p),
     );
@@ -650,7 +650,7 @@ class _VenueCollectionMapViewState
                 ),
                 layoutBuilder: (current, previous) => Stack(
                   alignment: Alignment.bottomCenter,
-                  children: [...previous, if (current != null) current],
+                  children: [...previous, ?current],
                 ),
                 child: selected == null
                     ? const SizedBox(width: double.infinity)

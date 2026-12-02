@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/features/personality/models/personality_model.dart';
 
@@ -218,7 +218,7 @@ class _RadarChartPainter extends CustomPainter {
     // ── Profil poligonu çizen yardımcı ───────────────────────────────────
     void drawProfile(PersonalityProfile p, Color color) {
       final fillPaint = Paint()
-        ..color = color.withOpacity(0.18)
+        ..color = color.withValues(alpha: 0.18)
         ..style = PaintingStyle.fill;
       final strokePaint = Paint()
         ..color = color

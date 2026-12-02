@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CircularAvatar extends StatelessWidget {
   final String? name;
@@ -64,8 +64,8 @@ class CircularAvatar extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(0.15)
-              : Colors.black.withOpacity(0.08),
+              ? Colors.white.withValues(alpha: 0.15)
+              : Colors.black.withValues(alpha: 0.08),
           width: 1,
         ),
       ),
@@ -83,11 +83,11 @@ class CircularAvatar extends StatelessWidget {
           backgroundImage: provider,
           backgroundColor: Colors.grey[200],
         ),
-        placeholder: (_, __) => CircleAvatar(
+        placeholder: (_, _) => CircleAvatar(
           radius: radius,
           backgroundColor: Colors.grey[200],
         ),
-        errorWidget: (_, __, ___) => _letterAvatar(name ?? ''),
+        errorWidget: (_, _, _) => _letterAvatar(name ?? ''),
       );
     }
 

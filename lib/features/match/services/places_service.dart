@@ -2014,7 +2014,7 @@ class PlacesService {
       // Galeri fotoğrafları paylaşımlı global önbellekten çözümleniyor —
       // `PlaceResult.buildPhotoUrl` ile HER kullanıcı için ayrı ayrı
       // faturalanan ham Google URL'i üretmek yerine.
-      return VenuePhotoCacheService.resolvePhotoUrls(
+      return await VenuePhotoCacheService.resolvePhotoUrls(
         placeId: placeId,
         photoNames: photoNames,
       );
@@ -2296,7 +2296,9 @@ class PlacesService {
     final qualified = pool.where((p) {
       if (p.rating == null || p.rating! < 4.0) return false;
       if (p.userRatingsTotal != null &&
-          p.userRatingsTotal! < _minReviewCount) return false;
+          p.userRatingsTotal! < _minReviewCount) {
+        return false;
+      }
       if (_hasSuspiciousName(p.name)) return false;
       for (final t in p.types) {
         if (_alwaysExcluded.contains(t)) return false;

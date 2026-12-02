@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -21,7 +21,7 @@ class CompleteProfileAvatarRow extends ConsumerWidget {
         children: [
           CircleAvatar(
             radius: 22,
-            backgroundColor: context.colors.primary.withOpacity(0.15),
+            backgroundColor: context.colors.primary.withValues(alpha: 0.15),
             backgroundImage: user.photoUrl != null
                 ? NetworkImage(user.photoUrl!)
                 : null,

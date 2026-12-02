@@ -3,7 +3,8 @@ import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:duo_kit/duo_kit.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
@@ -63,14 +64,17 @@ Future<void> main() async {
   // UIScene yaşam döngüsünde sistem izin diyaloğu ancak sahne aktif olup
   // ilk kare çizildikten sonra açılabiliyor — runApp'ten önce
   // `await requestPermission()` beklenirse uygulama beyaz ekranda kalıyordu.
+  // FoldBridge: iPhone Duo'nun kamera / durum adası ve kıvrım bölgelerini
+  // MediaQuery'ye aktarır (bkz. MainPage'deki dikey navigasyon şeridi).
+  // Diğer cihazlarda child'ı olduğu gibi geçirir.
   runApp(
-    EasyLocalization(
-      supportedLocales: const [Locale('tr'), Locale('en')],
-      path: 'assets/translations',
-      fallbackLocale: const Locale('tr'),
-      startLocale: const Locale('tr'),
-      child: const ProviderScope(
-        child: MyApp(),
+    FoldBridge(
+      child: EasyLocalization(
+        supportedLocales: const [Locale('tr'), Locale('en')],
+        path: 'assets/translations',
+        fallbackLocale: const Locale('tr'),
+        startLocale: const Locale('tr'),
+        child: const ProviderScope(child: MyApp()),
       ),
     ),
   );
@@ -111,14 +115,28 @@ class MyApp extends ConsumerWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      localizationsDelegates: context.localizationDelegates,
+      // material_ui widget'ları (TextField, DatePicker vb.) kendi
+      // MaterialLocalizations sınıfını arar; easy_localization'ın verdiği
+      // delegate'ler eski flutter_localizations'tan geldiği için yetmez.
+      localizationsDelegates: [
+        ...GlobalMaterialLocalizations.delegates,
+        ...context.localizationDelegates,
+      ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       // Uygulama içi bildirim: yeni bildirim gelince tüm sayfaların üstünden
       // kayarak açılan kart (bkz. InAppNotificationHost). InviteHost davet
       // linkiyle gelenleri otomatik arkadaş yapar ve uyum ekranını açar.
-      builder: (context, child) => InviteHost(
-        child: InAppNotificationHost(child: child ?? const SizedBox.shrink()),
+      //
+      // MaterialUiCompatibilityBridge: quickalert, awesome_snackbar_content,
+      // flutter_rating_bar vb. paketler hâlâ package:material_ui/material_ui.dart
+      // kullanıyor. Bridge, material_ui temasını ve lokalizasyonunu bu eski
+      // widget'lara aktarır. Paketler material_ui'ye geçince kaldırılabilir.
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: InviteHost(
+          child: InAppNotificationHost(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

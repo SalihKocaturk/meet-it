@@ -1,7 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -242,7 +242,7 @@ class GuestLockedPanel extends StatelessWidget {
               width: 72,
               height: 72,
               decoration: BoxDecoration(
-                color: Emerald.base.withOpacity(0.15),
+                color: Emerald.base.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, size: 34, color: context.accentStrong),

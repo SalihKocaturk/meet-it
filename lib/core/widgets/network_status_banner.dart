@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/app_colors.dart';
@@ -77,7 +77,7 @@ class _NetworkStatusBannerState extends ConsumerState<NetworkStatusBanner>
 
     return SizeTransition(
       sizeFactor: _size,
-      axisAlignment: -1,
+      alignment: AlignmentDirectional.topCenter,
       child: _BannerContent(status: _displayStatus),
     );
   }
@@ -103,7 +103,7 @@ class _BannerContent extends StatelessWidget {
         color: cfg.bg,
         border: Border(
           bottom: BorderSide(
-            color: (cfg.dotColor ?? c.error).withOpacity(0.35),
+            color: (cfg.dotColor ?? c.error).withValues(alpha: 0.35),
             width: 0.8,
           ),
         ),
@@ -145,25 +145,25 @@ class _BannerContent extends StatelessWidget {
         text: 'Bağlantı kuruldu',
         dotColor: c.success,
         showRedRight: false,
-        bg: c.success.withOpacity(isDark ? 0.15 : 0.10),
+        bg: c.success.withValues(alpha: isDark ? 0.15 : 0.10),
       ),
       NetworkStatus.maintenance => _BannerCfg(
         text: 'Sunucu bakımda',
         dotColor: const Color(0xFFFF8C00),
         showRedRight: false,
-        bg: const Color(0xFFFF8C00).withOpacity(isDark ? 0.15 : 0.10),
+        bg: const Color(0xFFFF8C00).withValues(alpha: isDark ? 0.15 : 0.10),
       ),
       NetworkStatus.noInternet => _BannerCfg(
         text: 'Ağ bağlı, internet yok',
         dotColor: const Color(0xFFFFC107),
         showRedRight: false,
-        bg: const Color(0xFFFFC107).withOpacity(isDark ? 0.13 : 0.08),
+        bg: const Color(0xFFFFC107).withValues(alpha: isDark ? 0.13 : 0.08),
       ),
       NetworkStatus.noConnection => _BannerCfg(
         text: 'İnternet bağlantısı yok',
         dotColor: null,
         showRedRight: true,
-        bg: c.error.withOpacity(isDark ? 0.13 : 0.07),
+        bg: c.error.withValues(alpha: isDark ? 0.13 : 0.07),
       ),
     };
   }
@@ -206,7 +206,7 @@ class _StatusDot extends StatelessWidget {
         boxShadow: glowing
             ? [
                 BoxShadow(
-                  color: color.withOpacity(0.55),
+                  color: color.withValues(alpha: 0.55),
                   blurRadius: 5,
                   spreadRadius: 1,
                 ),

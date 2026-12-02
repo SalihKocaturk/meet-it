@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -545,7 +545,7 @@ class _ReviewsGrid extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.45),
+                    color: Colors.black.withValues(alpha: 0.45),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -926,7 +926,7 @@ class _NavigatedVenuesList extends ConsumerWidget {
                         padding:
                             const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
-                          color: context.colors.primary.withOpacity(0.1),
+                          color: context.colors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -1053,7 +1053,7 @@ class _VenueTile extends StatelessWidget {
                         ),
                         itemCount: 5,
                         itemSize: 10,
-                        unratedColor: Colors.grey.withOpacity(0.3),
+                        unratedColor: Colors.grey.withValues(alpha: 0.3),
                       ),
                       const SizedBox(width: 4),
                       Text(

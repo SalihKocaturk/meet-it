@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -211,7 +211,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                 gradient: LinearGradient(
                   colors: [
                     context.colors.primary,
-                    context.colors.primary.withOpacity(0.75),
+                    context.colors.primary.withValues(alpha: 0.75),
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -256,7 +256,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colors.card.withOpacity(0.2),
+                        color: context.colors.card.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
@@ -310,7 +310,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                       counterText: '',
                       hintText: 'ABC123',
                       hintStyle: TextStyle(
-                        color: context.colors.hint.withOpacity(0.5),
+                        color: context.colors.hint.withValues(alpha: 0.5),
                         letterSpacing: 6,
                         fontSize: 20,
                       ),
@@ -383,14 +383,14 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                   color: context.colors.card,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: context.colors.primary.withOpacity(0.3),
+                    color: context.colors.primary.withValues(alpha: 0.3),
                   ),
                 ),
                 child: Row(
                   children: [
                     CircleAvatar(
                       radius: 26,
-                      backgroundColor: context.colors.primary.withOpacity(0.15),
+                      backgroundColor: context.colors.primary.withValues(alpha: 0.15),
                       backgroundImage: _foundUser!.photoUrl != null
                           ? NetworkImage(_foundUser!.photoUrl!)
                           : null,
@@ -470,10 +470,10 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: context.colors.primary.withOpacity(0.06),
+                color: context.colors.primary.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: context.colors.primary.withOpacity(0.2),
+                  color: context.colors.primary.withValues(alpha: 0.2),
                 ),
               ),
               child: Row(

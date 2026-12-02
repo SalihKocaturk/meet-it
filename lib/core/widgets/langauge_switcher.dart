@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
@@ -127,7 +127,7 @@ void showLanguagePickerSheet(BuildContext context) {
                   width: 36,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Emerald.base.withOpacity(0.1),
+                    color: Emerald.base.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
@@ -208,7 +208,7 @@ class _LangTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: isSelected
-              ? Emerald.base.withOpacity(0.08)
+              ? Emerald.base.withValues(alpha: 0.08)
               : context.colors.scaffold,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
@@ -279,7 +279,7 @@ class _SelectDot extends StatelessWidget {
         boxShadow: selected
             ? [
                 BoxShadow(
-                  color: accent.withOpacity(0.35),
+                  color: accent.withValues(alpha: 0.35),
                   blurRadius: 10,
                   offset: const Offset(0, 3),
                 ),

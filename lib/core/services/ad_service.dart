@@ -174,7 +174,7 @@ class AdService {
         ad.dispose();
         onDismissed();
       },
-      onAdFailedToShowFullScreenContent: (_, __) {
+      onAdFailedToShowFullScreenContent: (_, _) {
         ad.dispose();
         onDismissed();
       },

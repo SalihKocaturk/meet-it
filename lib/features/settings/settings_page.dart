@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,7 +39,7 @@ class SettingsPage extends ConsumerWidget {
       confirmBtnText: 'settings.delete_account_yes'.tr(),
       cancelBtnText: 'common.cancel'.tr(),
       confirmBtnColor: context.colors.error,
-      headerBackgroundColor: context.colors.error.withOpacity(0.1),
+      headerBackgroundColor: context.colors.error.withValues(alpha: 0.1),
       onConfirmBtnTap: () async {
         Navigator.pop(context);
         final error = await ref.read(authProvider.notifier).deleteAccount();
@@ -69,7 +69,7 @@ class SettingsPage extends ConsumerWidget {
       confirmBtnText: 'settings.sign_out_yes'.tr(),
       cancelBtnText: 'common.cancel'.tr(),
       confirmBtnColor: context.colors.error,
-      headerBackgroundColor: context.colors.error.withOpacity(0.1),
+      headerBackgroundColor: context.colors.error.withValues(alpha: 0.1),
       onConfirmBtnTap: () async {
         Navigator.pop(context);
         await ref.read(authProvider.notifier).signOut();
@@ -179,7 +179,7 @@ class SettingsPage extends ConsumerWidget {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: context.colors.primary.withOpacity(0.1),
+                          color: context.colors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -390,7 +390,7 @@ class SettingsPage extends ConsumerWidget {
                       color: context.colors.card,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: context.colors.error.withOpacity(0.3),
+                        color: context.colors.error.withValues(alpha: 0.3),
                       ),
                     ),
                     child: ListTile(

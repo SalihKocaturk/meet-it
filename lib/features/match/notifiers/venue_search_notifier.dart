@@ -285,10 +285,14 @@ class VenueSearchNotifier extends Notifier<VenueSearchState> {
 
     final counts = <String, int>{};
     for (final p in navigated) {
-      for (final t in p.types) counts[t] = (counts[t] ?? 0) + 2;
+      for (final t in p.types) {
+        counts[t] = (counts[t] ?? 0) + 2;
+      }
     }
     for (final p in saved) {
-      for (final t in p.types) counts[t] = (counts[t] ?? 0) + 1;
+      for (final t in p.types) {
+        counts[t] = (counts[t] ?? 0) + 1;
+      }
     }
 
     if (counts.isEmpty) return const {};
@@ -854,7 +858,7 @@ class VenueSearchNotifier extends Notifier<VenueSearchState> {
 
       final participantUids = [
         myUid,
-        if (friendUid != null) friendUid,
+        ?friendUid,
       ];
 
       final record = MeetingRecord(

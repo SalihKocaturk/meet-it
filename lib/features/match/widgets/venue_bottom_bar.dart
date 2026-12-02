@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -51,7 +51,7 @@ class VenueBottomBar extends ConsumerWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -124,7 +124,7 @@ class VenueBottomBar extends ConsumerWidget {
                           errorWidget: (_, _, _) => Container(
                             width: 72,
                             height: 72,
-                            color: context.colors.primary.withOpacity(0.06),
+                            color: context.colors.primary.withValues(alpha: 0.06),
                             child: Icon(
                               Iconsax.gallery_slash,
                               color: context.colors.hint,
@@ -134,7 +134,7 @@ class VenueBottomBar extends ConsumerWidget {
                       : Container(
                           width: 72,
                           height: 72,
-                          color: context.colors.primary.withOpacity(0.06),
+                          color: context.colors.primary.withValues(alpha: 0.06),
                           child: Icon(
                             Iconsax.location,
                             color: context.colors.hint,
@@ -177,7 +177,7 @@ class VenueBottomBar extends ConsumerWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: context.colors.primary.withOpacity(0.08),
+                              color: context.colors.primary.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -201,7 +201,7 @@ class VenueBottomBar extends ConsumerWidget {
                                   ),
                                   itemCount: 5,
                                   itemSize: 10,
-                                  unratedColor: Colors.grey.withOpacity(0.3),
+                                  unratedColor: Colors.grey.withValues(alpha: 0.3),
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
@@ -289,7 +289,7 @@ class VenueBottomBar extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
                       color: isSaved
-                          ? context.colors.primary.withOpacity(0.12)
+                          ? context.colors.primary.withValues(alpha: 0.12)
                           : context.colors.scaffold,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(

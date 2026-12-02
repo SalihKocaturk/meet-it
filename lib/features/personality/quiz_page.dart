@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -148,8 +148,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: progress,
-                            backgroundColor: context.colors.primary.withOpacity(
-                              0.12,
+                            backgroundColor: context.colors.primary.withValues(alpha: 0.12,
                             ),
                             valueColor: AlwaysStoppedAnimation<Color>(
                               context.colors.primary,
@@ -255,7 +254,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                     style: ElevatedButton.styleFrom(
                       backgroundColor: context.colors.primary,
                       disabledBackgroundColor: context.colors.primary
-                          .withOpacity(0.3),
+                          .withValues(alpha: 0.3),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -305,7 +304,7 @@ class _OptionTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           decoration: BoxDecoration(
             color: isSelected
-                ? context.colors.primary.withOpacity(0.08)
+                ? context.colors.primary.withValues(alpha: 0.08)
                 : context.colors.card,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
@@ -418,7 +417,7 @@ class _ResultPage extends ConsumerWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: context.colors.primary.withOpacity(0.08),
+                    color: context.colors.primary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -497,7 +496,7 @@ class _ResultPage extends ConsumerWidget {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: context.colors.primary.withOpacity(0.07),
+                  color: context.colors.primary.withValues(alpha: 0.07),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -544,8 +543,8 @@ class _ResultPage extends ConsumerWidget {
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: Emerald.base.withOpacity(0.15),
-                    side: BorderSide(color: Emerald.base.withOpacity(0.45)),
+                    backgroundColor: Emerald.base.withValues(alpha: 0.15),
+                    side: BorderSide(color: Emerald.base.withValues(alpha: 0.45)),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -684,11 +683,11 @@ class _ScoreBar extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: score,
                 minHeight: 8,
-                backgroundColor: context.colors.primary.withOpacity(0.10),
+                backgroundColor: context.colors.primary.withValues(alpha: 0.10),
                 valueColor: AlwaysStoppedAnimation<Color>(
                   isDominant
                       ? context.colors.primary
-                      : context.colors.primary.withOpacity(0.40),
+                      : context.colors.primary.withValues(alpha: 0.40),
                 ),
               ),
             ),

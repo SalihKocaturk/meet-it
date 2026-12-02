@@ -982,7 +982,7 @@ class AuthNotifier extends Notifier<AuthState> {
       await _firestore.collection('users').doc(user.uid).update({
         'lat': lat,
         'lng': lng,
-        if (address != null) 'location': address,
+        'location': ?address,
       });
     } catch (_) {
       // Firestore hatası session'ı etkilemesin

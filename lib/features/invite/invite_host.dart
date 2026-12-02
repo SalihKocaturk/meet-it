@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/router/app_router.dart';
@@ -43,9 +43,9 @@ class _InviteHostState extends ConsumerState<InviteHost> {
   @override
   void initState() {
     super.initState();
-    ref.listenManual<AuthState>(authProvider, (_, __) => _schedule(),
+    ref.listenManual<AuthState>(authProvider, (_, _) => _schedule(),
         fireImmediately: true);
-    ref.listenManual<InviteState>(inviteProvider, (_, __) => _schedule(),
+    ref.listenManual<InviteState>(inviteProvider, (_, _) => _schedule(),
         fireImmediately: true);
   }
 

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
@@ -113,7 +113,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
       confirmBtnText: 'settings.delete_account_yes'.tr(),
       cancelBtnText: 'common.cancel'.tr(),
       confirmBtnColor: context.colors.error,
-      headerBackgroundColor: context.colors.error.withOpacity(0.1),
+      headerBackgroundColor: context.colors.error.withValues(alpha: 0.1),
       onConfirmBtnTap: () {
         result = true;
         Navigator.pop(context);
@@ -161,7 +161,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   width: 72,
                   height: 72,
                   decoration: BoxDecoration(
-                    color: colors.error.withOpacity(0.1),
+                    color: colors.error.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -302,7 +302,7 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: colors.error.withOpacity(0.7)),
+        Icon(icon, size: 18, color: colors.error.withValues(alpha: 0.7)),
         const SizedBox(width: 10),
         Text(
           text,

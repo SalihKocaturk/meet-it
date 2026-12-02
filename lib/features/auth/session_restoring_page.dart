@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/features/auth/widgets/pulsing_logo.dart';
 
@@ -37,7 +37,7 @@ class SessionRestoringPage extends StatelessWidget {
           Text(
             'Oturum geri yükleniyor...',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.85),
+              color: Colors.white.withValues(alpha: 0.85),
               fontSize: 15,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.3,
@@ -87,7 +87,7 @@ class _BouncingDotsState extends State<_BouncingDots>
         final delay = i * 0.33;
         return AnimatedBuilder(
           animation: _ctrl,
-          builder: (_, __) {
+          builder: (_, _) {
             // 0..1 aralığını gecikme ile döngüye sok
             final t = (_ctrl.value - delay).clamp(0.0, 1.0);
             // Yukarı-aşağı (sin eğrisi)
@@ -99,7 +99,7 @@ class _BouncingDotsState extends State<_BouncingDots>
                 width: 8,
                 height: 8,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.75),
+                  color: Colors.white.withValues(alpha: 0.75),
                   shape: BoxShape.circle,
                 ),
               ),

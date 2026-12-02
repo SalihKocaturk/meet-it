@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -99,7 +99,7 @@ class PersonalityAnalysisPage extends ConsumerWidget {
                         vertical: 10,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colors.primary.withOpacity(0.07),
+                        color: context.colors.primary.withValues(alpha: 0.07),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(

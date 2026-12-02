@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
 import 'package:meetit/core/utils/text_utils.dart';
@@ -92,7 +92,7 @@ class CompatRevealPage extends ConsumerWidget {
                 tween: Tween(begin: 0, end: compat.toDouble()),
                 duration: const Duration(milliseconds: 1400),
                 curve: Curves.easeOutCubic,
-                builder: (_, v, __) => Text(
+                builder: (_, v, _) => Text(
                   '%${v.round()}',
                   style: const TextStyle(
                     fontSize: 72,
@@ -187,8 +187,8 @@ class CompatRevealPage extends ConsumerWidget {
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: Emerald.base.withOpacity(0.15),
-                      side: BorderSide(color: Emerald.base.withOpacity(0.45)),
+                      backgroundColor: Emerald.base.withValues(alpha: 0.15),
+                      side: BorderSide(color: Emerald.base.withValues(alpha: 0.45)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -244,9 +244,9 @@ class _TypeChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withOpacity(0.12)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
       child: Text(
         label,

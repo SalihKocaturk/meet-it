@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -366,7 +366,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
           return ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             itemCount: items.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) => _NotifCard(item: items[i]),
           );
         },
@@ -385,7 +385,7 @@ class _EmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Iconsax.notification,
-              size: 64, color: context.colors.hint.withOpacity(0.35)),
+              size: 64, color: context.colors.hint.withValues(alpha: 0.35)),
           const SizedBox(height: 16),
           Text(
             'notifications.empty'.tr(),
@@ -448,12 +448,12 @@ class _NotifCard extends ConsumerWidget {
       child: Container(
         decoration: BoxDecoration(
           color: unread
-              ? context.colors.primary.withOpacity(0.06)
+              ? context.colors.primary.withValues(alpha: 0.06)
               : context.colors.card,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: unread
-                ? context.colors.primary.withOpacity(0.2)
+                ? context.colors.primary.withValues(alpha: 0.2)
                 : context.colors.border,
           ),
         ),
@@ -465,7 +465,7 @@ class _NotifCard extends ConsumerWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: notificationColor(context, item.type).withOpacity(0.12),
+                color: notificationColor(context, item.type).withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: Icon(notificationIcon(item.type), size: 18, color: notificationColor(context, item.type)),

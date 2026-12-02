@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -174,9 +174,9 @@ class EditProfilePage extends ConsumerWidget {
         final updates = <String, dynamic>{
           'name': name,
           if (location.isNotEmpty) 'location': location,
-          if (age != null) 'age': age,
-          if (gender != null) 'gender': gender,
-          if (photoUrl != null) 'photoUrl': photoUrl,
+          'age': ?age,
+          'gender': ?gender,
+          'photoUrl': ?photoUrl,
         };
         await FirebaseFirestore.instance
             .collection('users')
@@ -425,7 +425,7 @@ class EditProfilePage extends ConsumerWidget {
                   'edit_profile.email_locked'.tr(),
                   style: TextStyle(
                     fontSize: 11,
-                    color: context.colors.hint.withOpacity(0.8),
+                    color: context.colors.hint.withValues(alpha: 0.8),
                   ),
                 ),
               ),
@@ -481,7 +481,7 @@ class EditProfilePage extends ConsumerWidget {
                   SizedBox(height: 6),
                   DropdownButtonFormField<String>(
                     // value: null ise hint gösterilir, items'ta olmayan değer crash yapmaz
-                    value: _genderCodes.contains(selectedGender)
+                    initialValue: _genderCodes.contains(selectedGender)
                         ? selectedGender
                         : null,
                     decoration: _dropdownDecoration(context),

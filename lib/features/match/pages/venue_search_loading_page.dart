@@ -3,13 +3,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/constants/app_colors.dart';
-import 'package:meetit/core/services/ad_service.dart';
-import 'package:meetit/core/widgets/ad_banner_widget.dart';
 import 'package:meetit/features/auth/providers/auth_provider.dart';
 import 'package:meetit/features/match/providers/match_provider.dart';
 import 'package:meetit/features/match/providers/venue_search_provider.dart';
@@ -97,8 +94,8 @@ class _VenueSearchLoadingPageState
   bool _resultsReady     = false; // arama sonucu hazır (geçiş yapılabilir)
   int  _shownPct         = 0;     // ekrandaki yüzde (yalnızca artar)
   Timer? _skipTimer;
-  bool _showInterstitial = false; // bu aramada tam ekran reklam gösterilecek mi?
-  bool _adDismissed      = true;  // reklam yok ya da kapandı → geçişe izin ver
+  final bool _showInterstitial = false; // bu aramada tam ekran reklam gösterilecek mi?
+  final bool _adDismissed      = true;  // reklam yok ya da kapandı → geçişe izin ver
   bool _progressFull     = false; // görsel ilerleme %100'e ulaştı mı
   bool _rawDone          = false; // ham ilerleme 1.0'a ulaştı (arama bitti)
   bool _swapStarted      = false; // aksesuar → büyüteç geçişi başladı mı
@@ -451,9 +448,9 @@ class _VenueSearchLoadingPageState
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: [
-        Color.alphaBlend(primary.withOpacity(0.10), scaffold),
+        Color.alphaBlend(primary.withValues(alpha: 0.10), scaffold),
         scaffold,
-        Color.alphaBlend(primary.withOpacity(0.06), scaffold),
+        Color.alphaBlend(primary.withValues(alpha: 0.06), scaffold),
       ],
     );
 
@@ -483,9 +480,9 @@ class _VenueSearchLoadingPageState
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   decoration: BoxDecoration(
-                    color: primary.withOpacity(0.12),
+                    color: primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: primary.withOpacity(0.30)),
+                    border: Border.all(color: primary.withValues(alpha: 0.30)),
                   ),
                   child: Text(
                     'Önizleme Modu',
@@ -594,7 +591,7 @@ class _VenueSearchLoadingPageState
                     // Durum satırı: metin | akıcı yüzde
                     AnimatedBuilder(
                       animation: _visualCtrl,
-                      builder: (_, __) {
+                      builder: (_, _) {
                         final pct = _displayPct();
                         final label = _progressFull
                             ? 'Mekanlar bulundu!'
@@ -610,7 +607,7 @@ class _VenueSearchLoadingPageState
                                   duration: const Duration(milliseconds: 350),
                                   layoutBuilder: (current, previous) => Stack(
                                     alignment: Alignment.centerLeft,
-                                    children: [...previous, if (current != null) current],
+                                    children: [...previous, ?current],
                                   ),
                                   child: Text(
                                     label,
@@ -644,8 +641,7 @@ class _VenueSearchLoadingPageState
                       builder: (context, _) => _GradientProgressBar(
                         progress: _visualCtrl.value,
                         shimmer: _shimmerCtrl.value,
-                        trackColor: context.colors.textPrimary.withOpacity(
-                            Theme.of(context).brightness == Brightness.dark
+                        trackColor: context.colors.textPrimary.withValues(alpha: Theme.of(context).brightness == Brightness.dark
                                 ? 0.08
                                 : 0.07),
                       ),
@@ -680,11 +676,11 @@ class _VenueSearchLoadingPageState
                                 style: TextButton.styleFrom(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 20, vertical: 10),
-                                  backgroundColor: primary.withOpacity(0.09),
+                                  backgroundColor: primary.withValues(alpha: 0.09),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(24),
                                     side: BorderSide(
-                                        color: primary.withOpacity(0.28)),
+                                        color: primary.withValues(alpha: 0.28)),
                                   ),
                                 ),
                               ),
@@ -810,7 +806,7 @@ class _SearchStage extends StatelessWidget {
       animation: Listenable.merge([
         slideAnim, swapCtrl, walkCtrl, celebrateCtrl, pulseCtrl,
       ]),
-      builder: (_, __) => LayoutBuilder(
+      builder: (_, _) => LayoutBuilder(
         builder: (_, constraints) {
           final w = constraints.maxWidth;
           final h = constraints.maxHeight;
@@ -1034,9 +1030,9 @@ class _ProgressPainter extends CustomPainter {
       shimRect,
       Paint()
         ..shader = LinearGradient(colors: [
-          Colors.white.withOpacity(0),
-          Colors.white.withOpacity(0.28),
-          Colors.white.withOpacity(0),
+          Colors.white.withValues(alpha: 0),
+          Colors.white.withValues(alpha: 0.28),
+          Colors.white.withValues(alpha: 0),
         ]).createShader(shimRect),
     );
     canvas.restore();
@@ -1090,9 +1086,9 @@ class _PersonalityChip extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.11),
+            color: color.withValues(alpha: 0.11),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: color.withOpacity(0.30)),
+            border: Border.all(color: color.withValues(alpha: 0.30)),
           ),
           child: Text(
             _label(type),
@@ -1131,8 +1127,8 @@ class _CityScapePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final buildingP = Paint()..color = color.withOpacity(0.09);
-    final windowP   = Paint()..color = color.withOpacity(0.20);
+    final buildingP = Paint()..color = color.withValues(alpha: 0.09);
+    final windowP   = Paint()..color = color.withValues(alpha: 0.20);
 
     const buildings = [
       [0.02, 0.07, 0.38],
@@ -1193,7 +1189,7 @@ class _PulsingPin extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: pulseCtrl,
-      builder: (_, __) {
+      builder: (_, _) {
         final raw = evenPhase ? pulseCtrl.value : (1.0 - pulseCtrl.value);
         final scale = 0.72 + raw * 0.35;
         final opacity = (0.42 + raw * 0.42).clamp(0.0, 1.0);
@@ -1201,7 +1197,7 @@ class _PulsingPin extends StatelessWidget {
           scale: scale,
           child: Icon(
             Icons.location_on_rounded,
-            color: color.withOpacity(opacity),
+            color: color.withValues(alpha: opacity),
             size: 20,
           ),
         );

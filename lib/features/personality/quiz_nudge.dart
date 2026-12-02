@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
@@ -50,6 +50,7 @@ Future<void> maybeShowQuizNudge(
 
     await prefs.setInt(_kLastShownKey, now.millisecondsSinceEpoch);
     AnalyticsService.quizNudge('shown').ignore();
+    if (!ctx.mounted) return;
 
     final start = await showModalBottomSheet<bool>(
       context: ctx,
@@ -89,7 +90,7 @@ class _QuizNudgeSheet extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: Emerald.base.withOpacity(0.16),
+                  color: Emerald.base.withValues(alpha: 0.16),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, size: 17, color: context.accentStrong),

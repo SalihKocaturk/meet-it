@@ -35,7 +35,7 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Font
-  google_fonts: ^6.2.1
+  google_fonts: ^9.0.0
 
   # State Management
   flutter_riverpod: ^2.6.1
@@ -92,6 +92,8 @@ dependencies:
 
   # Localization
   easy_localization: ^3.0.7
+  material_ui: ^1.12.0
+  duo_kit: ^0.2.0
 
 dev_dependencies:
   flutter_test:

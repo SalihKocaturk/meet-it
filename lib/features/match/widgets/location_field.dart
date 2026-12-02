@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -73,7 +73,7 @@ class LocationField extends ConsumerWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: hasCoords
-                ? context.colors.primary.withOpacity(0.5)
+                ? context.colors.primary.withValues(alpha: 0.5)
                 : context.colors.border,
           ),
         ),

@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/features/personality/models/personality_model.dart';
 import 'package:meetit/features/personality/widgets/personality_character.dart';
@@ -59,7 +59,7 @@ class PersonalityBreakdown extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
-              color: context.colors.primary.withOpacity(0.08),
+              color: context.colors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -221,11 +221,11 @@ class PersonalityScoreBar extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: score,
                 minHeight: 8,
-                backgroundColor: context.colors.primary.withOpacity(0.10),
+                backgroundColor: context.colors.primary.withValues(alpha: 0.10),
                 valueColor: AlwaysStoppedAnimation<Color>(
                   isDominant
                       ? context.colors.primary
-                      : context.colors.primary.withOpacity(0.40),
+                      : context.colors.primary.withValues(alpha: 0.40),
                 ),
               ),
             ),

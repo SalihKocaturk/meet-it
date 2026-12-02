@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -608,7 +608,7 @@ class _PersonalityActionCard extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: _kAccentGreenBase.withOpacity(isDark ? 0.20 : 0.16),
+                    color: _kAccentGreenBase.withValues(alpha: isDark ? 0.20 : 0.16),
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -676,7 +676,7 @@ class _NoFriendsCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: context.colors.primary.withOpacity(0.1),
+              color: context.colors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
@@ -829,10 +829,10 @@ class _HomeFriendCard extends ConsumerWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
               decoration: BoxDecoration(
-                color: _kAccentGreenBase.withOpacity(0.15),
+                color: _kAccentGreenBase.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: _kAccentGreenBase.withOpacity(0.45),
+                  color: _kAccentGreenBase.withValues(alpha: 0.45),
                 ),
               ),
               child: FittedBox(
@@ -1051,7 +1051,7 @@ class _VenueCarouselCard extends StatelessWidget {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [card.withOpacity(0), card],
+                            colors: [card.withValues(alpha: 0), card],
                           ),
                         ),
                       ),
@@ -1146,7 +1146,7 @@ class _LikerAvatar extends StatelessWidget {
         border: Border.all(color: _kAccentGreen, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.35),
+            color: Colors.black.withValues(alpha: 0.35),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -1172,7 +1172,7 @@ class _DistanceBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.65),
+        color: Colors.black.withValues(alpha: 0.65),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -1276,7 +1276,7 @@ class _VenueCardFallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.colors.primary.withOpacity(0.08),
+      color: context.colors.primary.withValues(alpha: 0.08),
       child: Center(
         child: Icon(
           Iconsax.location,
