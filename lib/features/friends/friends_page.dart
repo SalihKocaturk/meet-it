@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/features/auth/widgets/guest_upgrade.dart';
@@ -17,13 +17,14 @@ import 'package:meetit/features/match/providers/match_provider.dart';
 import 'package:meetit/features/personality/models/personality_model.dart';
 import 'package:meetit/core/widgets/app_alert.dart';
 import 'package:meetit/core/widgets/network_status_banner.dart';
+import 'package:meetit/features/share_links/poll_composer_page.dart';
 import 'package:meetit/features/share_links/poll_management_page.dart';
 import 'package:meetit/features/share_links/providers/polls_provider.dart';
 
 // Arkadaşlar sekmesindeki arama metni için provider
 final friendsSearchProvider = StateProvider.autoDispose<String>((ref) => '');
 
-// Tab controller için index provider (Öneri / İstekler / Arkadaşlarım / Oylamalar)
+// Tab controller için index provider (Öneri / İstekler / Arkadaşlarım)
 final friendsTabIndexProvider = StateProvider.autoDispose<int>((ref) => 0);
 
 class FriendsPage extends ConsumerWidget {
@@ -35,9 +36,6 @@ class FriendsPage extends ConsumerWidget {
     final invitationsCount = ref.watch(invitationsCountProvider);
     final sentCount = ref.watch(sentRequestsProvider).length;
     final connectionsCount = ref.watch(connectionsCountProvider);
-    // Sekmedeki rozet tüm oylamaları saysın ki "Canlı" filtresi boşken
-    // sekme sayısı yanıltmasın.
-    final pollsCount = ref.watch(myPollsProvider).valueOrNull?.length ?? 0;
     final requestsBadge = invitationsCount + sentCount;
 
     // Misafir: arkadaşlık hesap gerektirir.
@@ -162,7 +160,7 @@ class FriendsPage extends ConsumerWidget {
               ),
             ),
 
-            // Tabs: Öneri / İstekler / Arkadaşlarım / Oylamalar — tek kapsül
+            // Tabs: Öneri / İstekler / Arkadaşlarım — tek kapsül
             // içinde segmented control; kart rengindeki zemin, seçili olmayan
             // sekmelerin de tıklanabilir olduğunu belli eder.
             Padding(
@@ -201,16 +199,6 @@ class FriendsPage extends ConsumerWidget {
                       onTap: () =>
                           ref.read(friendsTabIndexProvider.notifier).state = 2,
                     ),
-                    _TabButton(
-                      label: pollsCount > 0
-                          ? 'poll.tab_polls'.tr(
-                              namedArgs: {'count': '$pollsCount'},
-                            )
-                          : 'poll.tab_polls_empty'.tr(),
-                      isSelected: tabIndex == 3,
-                      onTap: () =>
-                          ref.read(friendsTabIndexProvider.notifier).state = 3,
-                    ),
                   ],
                 ),
               ),
@@ -225,7 +213,7 @@ class FriendsPage extends ConsumerWidget {
                 backgroundColor: context.colors.card,
                 onRefresh: () async {
                   final uid = ref.read(currentUserProvider)?.uid ?? '';
-                  if (tabIndex == 3) ref.invalidate(myPollsProvider);
+                  ref.invalidate(myPollsProvider);
                   await Future.wait([
                     if (uid.isNotEmpty)
                       ref.read(friendsProvider.notifier).loadAll(uid),
@@ -235,8 +223,7 @@ class FriendsPage extends ConsumerWidget {
                 child: switch (tabIndex) {
                   0 => const _SuggestionsTab(),
                   1 => const _RequestsTab(),
-                  2 => _ConnectionsTab(connectionsCount: connectionsCount),
-                  _ => const PollManagementBody(embedded: true),
+                  _ => _ConnectionsTab(connectionsCount: connectionsCount),
                 },
               ),
             ),
@@ -414,6 +401,8 @@ class _SuggestionsTab extends ConsumerWidget {
                     ),
             ),
           ),
+        const SizedBox(height: 12),
+        const _PollsSection(),
         const SizedBox(height: 20),
       ],
     );
@@ -509,7 +498,187 @@ class _ConnectionsTab extends ConsumerWidget {
               ),
             ),
           ),
+        const SizedBox(height: 12),
+        const _PollsSection(),
         const SizedBox(height: 20),
+      ],
+    );
+  }
+}
+
+// ── Grup Oylamaları ──────────────────────────────────────────────────────────
+//
+// Öneri ve Arkadaşlarım listelerinin altında: başlık + "Tümünü gör",
+// oylamaların özet kartı ve sıfırdan oylama açma butonu. Ayrıntılı liste
+// (filtreler, canlı sonuçlar) PollManagementPage'de.
+class _PollsSection extends ConsumerWidget {
+  const _PollsSection();
+
+  void _openAll(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => const PollManagementPage()),
+  );
+
+  void _openComposer(BuildContext context) => Navigator.of(context).push(
+    MaterialPageRoute<void>(builder: (_) => const PollComposerPage()),
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final polls = ref.watch(myPollsProvider).valueOrNull ?? const [];
+    final total = polls.length;
+    final live = polls.where((p) => p.isActive).length;
+
+    final title = total == 0
+        ? 'poll.summary_empty_title'.tr()
+        : 'poll.summary_count'.tr(namedArgs: {'count': '$total'});
+    final subtitle = total == 0
+        ? 'poll.summary_empty_desc'.tr()
+        : live > 0
+        ? 'poll.summary_live'.tr(namedArgs: {'count': '$live'})
+        : 'poll.summary_all_closed'.tr();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'poll.manage_title'.tr(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: context.colors.textPrimary,
+                  ),
+                ),
+              ),
+              if (total > 0)
+                GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _openAll(context),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'poll.see_all'.tr(),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: context.accentStrong,
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Icon(
+                        Iconsax.arrow_right_3,
+                        size: 14,
+                        color: context.accentStrong,
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        // Özet kart
+        Material(
+          color: context.colors.card,
+          borderRadius: BorderRadius.circular(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () =>
+                total == 0 ? _openComposer(context) : _openAll(context),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: context.colors.border),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: Emerald.base.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Iconsax.chart_21,
+                      size: 22,
+                      color: context.accentStrong,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: context.colors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Iconsax.arrow_right_3,
+                    size: 18,
+                    color: context.colors.textSecondary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        // Sıfırdan oylama aç — mekan aramasına gerek yok.
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => _openComposer(context),
+            child: Container(
+              height: 48,
+              decoration: Emerald.tint(radius: 14),
+              alignment: Alignment.center,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Iconsax.add_circle,
+                    size: 18,
+                    color: context.accentOnTint,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    'poll.create_new'.tr(),
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: context.accentOnTint,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -790,10 +959,10 @@ class _SentRequestTile extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: context.colors.primary.withOpacity(0.08),
+              color: context.colors.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: context.colors.primary.withOpacity(0.25),
+                color: context.colors.primary.withValues(alpha: 0.25),
               ),
             ),
             child: Row(
@@ -837,7 +1006,7 @@ class _SentRequestTile extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.08),
+                color: Colors.red.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -939,10 +1108,10 @@ class _ConnectionTile extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: context.colors.primary.withOpacity(0.1),
+                color: context.colors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: context.colors.primary.withOpacity(0.3),
+                  color: context.colors.primary.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -984,7 +1153,7 @@ class _ConnectionTile extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.08),
+                color: Colors.red.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(

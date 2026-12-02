@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
-import 'package:meetit/features/main/main_page.dart';
 import 'package:meetit/features/share_links/poll.dart';
+import 'package:meetit/features/share_links/poll_composer_page.dart';
 import 'package:meetit/features/share_links/poll_detail_page.dart';
 import 'package:meetit/features/share_links/providers/polls_provider.dart';
 import 'package:meetit/features/share_links/widgets/poll_status_chip.dart';
@@ -76,6 +76,10 @@ class _PollManagementBodyState extends ConsumerState<PollManagementBody> {
             onChanged: (i) => setState(() => _filter = i),
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: _CreatePollButton(onTap: _openComposer),
+        ),
         const SizedBox(height: 8),
         Expanded(
           child: pollsAsync.when(
@@ -98,10 +102,7 @@ class _PollManagementBodyState extends ConsumerState<PollManagementBody> {
                 _ => polls,
               };
               if (filtered.isEmpty) {
-                return _EmptyState(
-                  hasPolls: polls.isNotEmpty,
-                  onExplore: _goToSearch,
-                );
+                return _EmptyState(hasPolls: polls.isNotEmpty);
               }
               final list = ListView.builder(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -140,9 +141,13 @@ class _PollManagementBodyState extends ConsumerState<PollManagementBody> {
     );
   }
 
-  void _goToSearch() {
-    ref.read(mainTabIndexProvider.notifier).state = 1;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+  /// Mekan aramasına gerek kalmadan sıfırdan oylama hazırlama ekranı.
+  /// Seçenekler kaydedilenlerden, gidilenlerden, geçmiş aramalardan,
+  /// Google aramasından ya da serbest metinden eklenebilir.
+  void _openComposer() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const PollComposerPage()),
+    );
   }
 }
 
@@ -360,16 +365,15 @@ class _PollCard extends StatelessWidget {
 class _EmptyState extends StatelessWidget {
   /// Kullanıcının hiç oylaması yok mu? (Filtre boşluğundan ayırmak için)
   final bool hasPolls;
-  final VoidCallback onExplore;
 
-  const _EmptyState({required this.hasPolls, required this.onExplore});
+  const _EmptyState({required this.hasPolls});
 
   @override
   Widget build(BuildContext context) {
     final isFirstRun = !hasPolls;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(32, 48, 32, 32),
+      padding: const EdgeInsets.fromLTRB(32, 40, 32, 32),
       children: [
         Icon(
           Iconsax.people,
@@ -398,39 +402,42 @@ class _EmptyState extends StatelessWidget {
             color: context.colors.textSecondary,
           ),
         ),
-        if (isFirstRun) ...[
-          const SizedBox(height: 20),
-          Center(
-            child: ElevatedButton.icon(
-              onPressed: onExplore,
-              icon: const Icon(
-                Iconsax.search_normal_1,
-                size: 18,
-                color: Colors.white,
-              ),
-              label: Text(
-                'poll.go_search'.tr(),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Emerald.base,
-                elevation: 0,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 12,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ),
-          ),
-        ],
       ],
+    );
+  }
+}
+
+// ── Yeni oylama butonu ──────────────────────────────────────────────────────
+
+class _CreatePollButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _CreatePollButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 48,
+      child: ElevatedButton.icon(
+        onPressed: onTap,
+        icon: const Icon(Iconsax.add_circle, size: 20, color: Colors.white),
+        label: Text(
+          'poll.create_new'.tr(),
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Emerald.base,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
     );
   }
 }
