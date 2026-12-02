@@ -1,7 +1,8 @@
 import 'dart:ui' show ImageFilter;
 
+import 'package:duo_kit/duo_kit.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
@@ -34,6 +35,14 @@ class MainPage extends ConsumerWidget {
     final currentIndex = ref.watch(mainTabIndexProvider);
     final netStatus = ref.watch(networkStatusProvider);
     final isWide = MediaQuery.sizeOf(context).width >= _kTabletBreakpoint;
+    // iPhone Duo: kapakta (dikey/yatay) ve iç ekran yatayken sistem
+    // navigasyonu ekranın kenarındaki dikey şeride, kameranın yanına alır.
+    // Şerit yalnızca Duo'da algılanır (bir yanda inset, üstte yok); diğer
+    // iPhone/iPad'lerde null kalır ve düzen aynen sürer.
+    final geometry = FoldGeometry.of(context);
+    final hasVerticalBar =
+        geometry.strip != null ||
+        geometry.verticalBarEdge != FoldVerticalBarEdge.unspecified;
 
     // Bağlantı yoksa sayfa içi tüm dokunmalar engellenir;
     // nav bar/rail kapsam dışında kalır (tab geçişi yine çalışır).
@@ -45,6 +54,23 @@ class MainPage extends ConsumerWidget {
       absorbing: isOffline,
       child: IndexedStack(index: currentIndex, children: _pages),
     );
+
+    if (hasVerticalBar) {
+      // ── iPhone Duo düzeni: kameranın yanındaki şeritte dikey cam kapsül ──
+      // FoldScaffold şeridi ve kamera/durum adası boşluklarını hesaplar;
+      // gövde şeridin yanında kalır. (Nadir bir geçiş anında şerit henüz
+      // gelmemişse kapsül altta, yatay çizilir.)
+      return Scaffold(
+        backgroundColor: context.colors.scaffold,
+        body: FoldScaffold(
+          body: pageContent,
+          navigationBuilder: (context, placement) => _MainBottomNavBar(
+            currentIndex: currentIndex,
+            axis: placement.axis,
+          ),
+        ),
+      );
+    }
 
     if (isWide) {
       // ── Tablet düzeni: solda NavigationRail ─────────────────────────────
@@ -157,15 +183,27 @@ const _navItems = <_NavSpec>[
   _NavSpec(Iconsax.user, Iconsax.user, 'nav.profile'),
 ];
 
+/// Dikey kapsülde (iPhone Duo şeridi) her sekmenin kapladığı yükseklik.
+const _kNavCellVertical = 60.0;
+
 class _MainBottomNavBar extends ConsumerWidget {
   final int currentIndex;
 
-  const _MainBottomNavBar({required this.currentIndex});
+  /// horizontal: altta yüzen kapsül (normal telefon).
+  /// vertical: iPhone Duo'da kameranın yanındaki şeritte dikey kapsül.
+  final Axis axis;
+
+  const _MainBottomNavBar({
+    required this.currentIndex,
+    this.axis = Axis.horizontal,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final safeBottom = MediaQuery.paddingOf(context).bottom;
+    final isVertical = axis == Axis.vertical;
+    final padding = MediaQuery.paddingOf(context);
+    final safeBottom = padding.bottom;
     // Home indicator'ı olan cihazlarda kapsül biraz aşağı oturur; düz
     // altlı cihazlarda sabit bir boşluk kalır.
     final bottomGap = safeBottom > 0 ? safeBottom * 0.6 + 4 : 14.0;
@@ -177,67 +215,82 @@ class _MainBottomNavBar extends ConsumerWidget {
       ref.read(mainTabIndexProvider.notifier).state = i;
     }
 
+    // Şeritte: FoldScaffold'un verdiği üst boşluk kamera + durum adasını,
+    // alt boşluk home indicator'ı aşar. Kapsül şeridin altına oturur
+    // (başparmağa yakın; Apple'ın sekme çubuğunu koyduğu yer).
+    final EdgeInsets outerPadding = isVertical
+        ? EdgeInsets.only(top: padding.top + 12, bottom: bottomGap)
+        : EdgeInsets.fromLTRB(_kNavSideInset, 0, _kNavSideInset, bottomGap);
+
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        _kNavSideInset,
-        0,
-        _kNavSideInset,
-        bottomGap,
-      ),
-      child: SizedBox(
-        height: _kNavHeight,
-        child: CustomPaint(
-          // Gölge yalnızca kapsülün DIŞINA çizilir; içeri sızsa yarı saydam
-          // cam çamurlu görünürdü.
-          painter: _OuterShadowPainter(
-            radius: _kNavRadius,
-            color: Colors.black.withValues(alpha: isDark ? 0.30 : 0.10),
-          ),
-          child: ClipRRect(
-            borderRadius: radius,
-            child: BackdropFilter(
-              // Sadece bulanıklık — renk/doygunluk filtresi yok.
-              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-              child: DecoratedBox(
-                // Düz, renksiz cam: degrade yok, renk tonu yok; yalnızca
-                // ikonlar okunabilsin diye çok hafif nötr bir katman.
-                decoration: BoxDecoration(
-                  borderRadius: radius,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.04)
-                      : Colors.white.withValues(alpha: 0.30),
-                ),
-                child: LayoutBuilder(
-                  builder: (context, c) {
-                    final cellW = c.maxWidth / _navItems.length;
-                    return Stack(
-                      children: [
-                        // Aktif sekmenin arkasında kayan cam damla
-                        AnimatedPositioned(
-                          duration: const Duration(milliseconds: 340),
-                          curve: Curves.easeOutCubic,
-                          left: cellW * currentIndex + (cellW - _kChip) / 2,
-                          top: (_kNavHeight - _kChip) / 2,
-                          width: _kChip,
-                          height: _kChip,
-                          child: IgnorePointer(
-                            child: _ActiveBlob(isDark: isDark),
+      padding: outerPadding,
+      child: _BottomAlignIf(
+        enabled: isVertical,
+        child: SizedBox(
+          width: isVertical ? _kNavHeight : null,
+          height: isVertical
+              ? _kNavCellVertical * _navItems.length + 8
+              : _kNavHeight,
+          child: CustomPaint(
+            // Gölge yalnızca kapsülün DIŞINA çizilir; içeri sızsa yarı saydam
+            // cam çamurlu görünürdü.
+            painter: _OuterShadowPainter(
+              radius: _kNavRadius,
+              color: Colors.black.withValues(alpha: isDark ? 0.30 : 0.10),
+            ),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: BackdropFilter(
+                // Sadece bulanıklık — renk/doygunluk filtresi yok.
+                filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                child: DecoratedBox(
+                  // Düz, renksiz cam: degrade yok, renk tonu yok; yalnızca
+                  // ikonlar okunabilsin diye çok hafif nötr bir katman.
+                  decoration: BoxDecoration(
+                    borderRadius: radius,
+                    color: isDark
+                        ? Colors.white.withValues(alpha: 0.04)
+                        : Colors.white.withValues(alpha: 0.30),
+                  ),
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      // Kapsülün uzun ekseni boyunca hücre boyu; damla o
+                      // eksende kayar, diğer eksende ortalanır.
+                      final length = isVertical ? c.maxHeight : c.maxWidth;
+                      final cross = isVertical ? c.maxWidth : c.maxHeight;
+                      final cell = length / _navItems.length;
+                      final along = cell * currentIndex + (cell - _kChip) / 2;
+                      final across = (cross - _kChip) / 2;
+                      return Stack(
+                        children: [
+                          // Aktif sekmenin arkasında kayan cam damla
+                          AnimatedPositioned(
+                            duration: const Duration(milliseconds: 340),
+                            curve: Curves.easeOutCubic,
+                            left: isVertical ? across : along,
+                            top: isVertical ? along : across,
+                            width: _kChip,
+                            height: _kChip,
+                            child: IgnorePointer(
+                              child: _ActiveBlob(isDark: isDark),
+                            ),
                           ),
-                        ),
-                        Row(
-                          children: [
-                            for (var i = 0; i < _navItems.length; i++)
-                              _NavItem(
-                                spec: _navItems[i],
-                                isSelected: currentIndex == i,
-                                isDark: isDark,
-                                onTap: () => select(i),
-                              ),
-                          ],
-                        ),
-                      ],
-                    );
-                  },
+                          Flex(
+                            direction: axis,
+                            children: [
+                              for (var i = 0; i < _navItems.length; i++)
+                                _NavItem(
+                                  spec: _navItems[i],
+                                  isSelected: currentIndex == i,
+                                  isDark: isDark,
+                                  onTap: () => select(i),
+                                ),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
@@ -246,6 +299,18 @@ class _MainBottomNavBar extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Dikey şeritte kapsülü şeridin altına yaslar; yatay (normal) düzende
+/// hiçbir şey eklemez ki mevcut alt bar birebir aynı kalsın.
+class _BottomAlignIf extends StatelessWidget {
+  final bool enabled;
+  final Widget child;
+  const _BottomAlignIf({required this.enabled, required this.child});
+
+  @override
+  Widget build(BuildContext context) =>
+      enabled ? Align(alignment: Alignment.bottomCenter, child: child) : child;
 }
 
 class _ActiveBlob extends StatelessWidget {
