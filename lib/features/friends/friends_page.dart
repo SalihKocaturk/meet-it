@@ -74,7 +74,7 @@ class FriendsPage extends ConsumerWidget {
                         Text(
                           'friends.title'.tr(),
                           style: TextStyle(
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
@@ -298,10 +298,10 @@ class _TabButton extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          margin: const EdgeInsets.all(3),
+          margin: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: isSelected ? Emerald.base : Colors.transparent,
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: BorderRadius.circular(10),
           ),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -593,7 +593,7 @@ class _PollsSection extends ConsumerWidget {
             onTap: () =>
                 total == 0 ? _openComposer(context) : _openAll(context),
             child: Container(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: context.colors.border),
@@ -609,7 +609,7 @@ class _PollsSection extends ConsumerWidget {
                     ),
                     child: Icon(
                       Iconsax.chart_21,
-                      size: 22,
+                      size: 20,
                       color: context.accentStrong,
                     ),
                   ),
@@ -875,7 +875,7 @@ class _InvitationTile extends ConsumerWidget {
             tooltip: 'safety.block'.tr(),
             icon: Icon(
               Iconsax.slash,
-              size: 22,
+              size: 20,
               color: context.colors.textSecondary,
             ),
             onPressed: () => _confirmBlock(context, ref),
@@ -967,7 +967,7 @@ class _SentRequestTile extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
               color: context.colors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: context.colors.primary.withValues(alpha: 0.25),
               ),
@@ -1116,7 +1116,7 @@ class _ConnectionTile extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
                 color: context.colors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: context.colors.primary.withValues(alpha: 0.3),
                 ),

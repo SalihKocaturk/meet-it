@@ -39,7 +39,7 @@ class PersonalityBreakdown extends StatelessWidget {
         Text(
           dominant.displayName,
           style: TextStyle(
-            fontSize: 26,
+            fontSize: 24,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -52,7 +52,7 @@ class PersonalityBreakdown extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             decoration: BoxDecoration(
               color: context.colors.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
               'quiz.secondary_type'.tr(
@@ -72,7 +72,7 @@ class PersonalityBreakdown extends StatelessWidget {
         // ── Açıklama kartı ────────────────────────────────────────────────
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: context.colors.card,
             borderRadius: BorderRadius.circular(16),
@@ -94,7 +94,7 @@ class PersonalityBreakdown extends StatelessWidget {
         // ── Radar (Spider) Chart ──────────────────────────────────────────
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 18),
+          padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
             color: context.colors.card,
             borderRadius: BorderRadius.circular(16),
@@ -103,7 +103,7 @@ class PersonalityBreakdown extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -127,7 +127,7 @@ class PersonalityBreakdown extends StatelessWidget {
         // ── Skor Barları ──────────────────────────────────────────────────
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: context.colors.card,
             borderRadius: BorderRadius.circular(16),
@@ -144,7 +144,7 @@ class PersonalityBreakdown extends StatelessWidget {
                   color: context.colors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               ...ranked.map(
                 (entry) => PersonalityScoreBar(
                   type: entry.key,

@@ -62,7 +62,7 @@ class FriendProfilePage extends ConsumerWidget {
                       child: Text(
                         friend.name,
                         style: TextStyle(
-                          fontSize: 18,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
@@ -164,10 +164,10 @@ class FriendProfilePage extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.calendar_today_outlined,
-                                size: 13,
+                                size: 12,
                                 color: context.colors.hint,
                               ),
-                              const SizedBox(width: 3),
+                              const SizedBox(width: 4),
                               Text(
                                 'friend_profile.friends_since'.tr(
                                   namedArgs: {
@@ -235,7 +235,7 @@ class FriendProfilePage extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: context.colors.card,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) => SafeArea(
         child: Padding(
@@ -367,7 +367,7 @@ class _Stat extends StatelessWidget {
         Text(
           '$value',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -409,7 +409,7 @@ class _FriendTabBarDelegate extends SliverPersistentHeaderDelegate {
               ),
               child: Icon(
                 Iconsax.grid_1,
-                size: 22,
+                size: 20,
                 color: context.colors.primary,
               ),
             ),
@@ -510,13 +510,13 @@ class _FriendReviewPlaceholderTile extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.location, color: context.colors.primary, size: 22),
+          Icon(Iconsax.location, color: context.colors.primary, size: 20),
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
               review.venueName,
-              style: TextStyle(fontSize: 9, color: context.colors.primary),
+              style: TextStyle(fontSize: 11, color: context.colors.primary),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

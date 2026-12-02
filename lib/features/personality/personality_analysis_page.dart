@@ -163,10 +163,10 @@ class PersonalityAnalysisPage extends ConsumerWidget {
                           context.push(AppRoutes.quiz);
                         },
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
                           side: BorderSide(color: context.colors.primary),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Text(
@@ -213,7 +213,7 @@ class _EmptyState extends StatelessWidget {
               'match.no_profile'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
@@ -237,7 +237,7 @@ class _EmptyState extends StatelessWidget {
                   vertical: 14,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
               ),
               child: Text(

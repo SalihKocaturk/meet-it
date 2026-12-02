@@ -68,7 +68,7 @@ Future<T?> showAppAlert<T>({
           padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
           decoration: BoxDecoration(
             color: colors.card,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: colors.border),
             boxShadow: [
               BoxShadow(
@@ -97,7 +97,7 @@ Future<T?> showAppAlert<T>({
                 title,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: colors.textPrimary,
                 ),
@@ -114,7 +114,7 @@ Future<T?> showAppAlert<T>({
                   ),
                 ),
               ],
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               Row(
                 children: [
                   if (showCancel) ...[
@@ -128,7 +128,7 @@ Future<T?> showAppAlert<T>({
                           }
                         },
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 13),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
                           side: BorderSide(color: colors.border),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -156,7 +156,7 @@ Future<T?> showAppAlert<T>({
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: accentColor,
-                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

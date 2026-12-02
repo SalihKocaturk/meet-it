@@ -120,7 +120,7 @@ class _MeetingHistoryDetailPageState
             Text(
               'history.detail_title'.tr(),
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
@@ -315,7 +315,7 @@ class _VenueCard extends StatelessWidget {
             // Fotoğraf
             ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(11),
+                top: Radius.circular(10),
               ),
               child: venue.photoUrls.isNotEmpty
                   ? CachedNetworkImage(

@@ -156,10 +156,10 @@ class _BlockedUsersPageState extends ConsumerState<BlockedUsersPage> {
               final name = _displayName(user);
               final busy = _busy.contains(user.uid);
               return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   color: context.colors.card,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: context.colors.border),
                 ),
                 child: Row(

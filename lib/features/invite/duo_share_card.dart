@@ -115,12 +115,12 @@ class _DuoSheetState extends State<_DuoSheet> {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             SizedBox(
               height: h,
               child: FittedBox(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(16),
                   child: RepaintBoundary(
                     key: _key,
                     child: DuoShareCard(
@@ -148,9 +148,9 @@ class _DuoSheetState extends State<_DuoSheet> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Emerald.base,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   elevation: 0,
                 ),
@@ -188,7 +188,7 @@ class DuoShareCard extends StatelessWidget {
     Widget person(UserModel u, PersonalityType? t) => Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(3),
+          padding: const EdgeInsets.all(4),
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
             color: Emerald.base,
@@ -231,13 +231,13 @@ class DuoShareCard extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(26, 28, 26, 26),
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
           child: Column(
             children: [
               Row(
                 children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(10),
                     child: Image.asset(
                       'assets/images/logo_icon.png',
                       width: 28,
@@ -268,7 +268,7 @@ class DuoShareCard extends StatelessWidget {
                   Expanded(child: person(friend, theirType)),
                 ],
               ),
-              const SizedBox(height: 34),
+              const SizedBox(height: 32),
               Text(
                 '%$compat',
                 style: const TextStyle(
@@ -283,7 +283,7 @@ class DuoShareCard extends StatelessWidget {
               Text(
                 'duo.card_caption'.tr(),
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),

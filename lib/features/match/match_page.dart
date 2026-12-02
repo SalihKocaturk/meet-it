@@ -134,7 +134,7 @@ class MatchPage extends ConsumerWidget {
                                     Text(
                                       'match.title'.tr(),
                                       style: TextStyle(
-                                        fontSize: 22,
+                                        fontSize: 20,
                                         fontWeight: FontWeight.w600,
                                         color: context.colors.textPrimary,
                                       ),
@@ -144,7 +144,7 @@ class MatchPage extends ConsumerWidget {
                                       icon: Icon(
                                         Iconsax.clock,
                                         color: context.colors.textSecondary,
-                                        size: 22,
+                                        size: 20,
                                       ),
                                       tooltip: 'settings.meeting_history'.tr(),
                                       onPressed: () =>

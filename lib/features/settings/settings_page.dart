@@ -97,7 +97,7 @@ class SettingsPage extends ConsumerWidget {
                 child: Text(
                   'settings.title'.tr(),
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 20,
                     fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
                   ),
@@ -132,7 +132,7 @@ class SettingsPage extends ConsumerWidget {
                               name: currentUser?.name ?? 'K',
                               radius: 28,
                             ),
-                      SizedBox(width: 14),
+                      SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +140,7 @@ class SettingsPage extends ConsumerWidget {
                             Text(
                               currentUser?.name ?? 'common.user'.tr(),
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: context.colors.textPrimary,
                               ),
@@ -180,7 +180,7 @@ class SettingsPage extends ConsumerWidget {
                         ),
                         decoration: BoxDecoration(
                           color: context.colors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
                           'common.edit'.tr(),
@@ -362,7 +362,7 @@ class SettingsPage extends ConsumerWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: context.colors.card,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: context.colors.border),
                     ),
                     child: ListTile(
@@ -386,7 +386,7 @@ class SettingsPage extends ConsumerWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: context.colors.card,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: context.colors.error.withValues(alpha: 0.3),
                       ),
@@ -440,7 +440,7 @@ class _SettingsSection extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             color: context.colors.card,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: context.colors.border),
           ),
           child: Column(
@@ -482,7 +482,7 @@ class _SettingsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: context.colors.primary, size: 22),
+      leading: Icon(icon, color: context.colors.primary, size: 20),
       title: Text(
         title,
         style: TextStyle(fontSize: 14, color: context.colors.textPrimary),

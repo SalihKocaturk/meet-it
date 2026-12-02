@@ -91,7 +91,7 @@ class PersonalityRadarChart extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(types[i].iconsaxIcon, size: 15, color: labelColor),
+                      Icon(types[i].iconsaxIcon, size: 16, color: labelColor),
                       const SizedBox(height: 2),
                       Text(
                         types[i].displayName,

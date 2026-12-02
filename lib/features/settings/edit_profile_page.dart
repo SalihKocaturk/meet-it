@@ -280,7 +280,7 @@ class EditProfilePage extends ConsumerWidget {
           style: TextStyle(
             color: context.colors.textPrimary,
             fontWeight: FontWeight.w600,
-            fontSize: 18,
+            fontSize: 17,
           ),
         ),
         actions: [
@@ -512,10 +512,10 @@ class EditProfilePage extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: isLoading ? null : () => _onSave(context, ref),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     backgroundColor: context.colors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     elevation: 0,
                   ),
@@ -531,7 +531,7 @@ class EditProfilePage extends ConsumerWidget {
                       : Text(
                           'edit_profile.save_changes'.tr(),
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
@@ -550,17 +550,17 @@ class EditProfilePage extends ConsumerWidget {
     return InputDecoration(
       filled: true,
       fillColor: context.colors.card,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: context.colors.border, width: 1.2),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: context.colors.border, width: 1.2),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: context.colors.primary, width: 1.6),
       ),
     );

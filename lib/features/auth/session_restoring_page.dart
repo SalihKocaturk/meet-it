@@ -95,7 +95,7 @@ class _BouncingDotsState extends State<_BouncingDots>
             return Transform.translate(
               offset: Offset(0, offset),
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 5),
+                margin: const EdgeInsets.symmetric(horizontal: 4),
                 width: 8,
                 height: 8,
                 decoration: BoxDecoration(

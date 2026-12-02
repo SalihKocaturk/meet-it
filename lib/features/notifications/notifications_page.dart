@@ -361,7 +361,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         title: Text(
           'notifications.title'.tr(),
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -474,14 +474,14 @@ class _NotifCard extends ConsumerWidget {
           color: unread
               ? context.colors.primary.withValues(alpha: 0.06)
               : context.colors.card,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: unread
                 ? context.colors.primary.withValues(alpha: 0.2)
                 : context.colors.border,
           ),
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

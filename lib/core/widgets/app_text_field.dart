@@ -116,7 +116,7 @@ class _AppTextFieldState extends State<AppTextField> {
         ? colors.primary
         : colors.border;
 
-    final borderRadius = BorderRadius.circular(14);
+    final borderRadius = BorderRadius.circular(12);
 
     final border = OutlineInputBorder(
       borderRadius: borderRadius,
@@ -263,10 +263,10 @@ class _AppTextFieldState extends State<AppTextField> {
 
           // ── Hata metni ──────────────────────────────────────────────────────
           if (hasError) ...[
-            const SizedBox(height: 5),
+            const SizedBox(height: 4),
             Row(
               children: [
-                Icon(Iconsax.info_circle, size: 13, color: colors.error),
+                Icon(Iconsax.info_circle, size: 12, color: colors.error),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(

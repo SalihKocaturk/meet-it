@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -208,7 +207,7 @@ class _ProfileHeader extends ConsumerWidget {
               Text(
                 titleCaseName(user?.name ?? ''),
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
@@ -260,7 +259,7 @@ class _ProfileHeader extends ConsumerWidget {
                         child: const Icon(
                           Iconsax.edit_2,
                           color: Colors.white,
-                          size: 11,
+                          size: 12,
                         ),
                       ),
                     ),
@@ -319,7 +318,7 @@ class _Stat extends StatelessWidget {
         Text(
           '$value',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -430,7 +429,7 @@ class _Tab extends StatelessWidget {
           ),
           child: Icon(
             icon,
-            size: 22,
+            size: 20,
             color: isSelected ? context.accentStrong : context.colors.hint,
           ),
         ),
@@ -497,9 +496,11 @@ class _ReviewsGrid extends ConsumerWidget {
       );
     }
 
-    // Az yorum varken ızgaranın altı bomboş kalmasın: 2 satırdan azsa
-    // altta kısa bir yönlendirme kartı gösterilir.
-    final showFooter = reviews.length < 6;
+    // Az yorum varken (2 satırdan az) ızgaranın sonuna küçük bir "Yorum ekle"
+    // hücresi eklenir. Eskiden altta boş-durum ekranına benzeyen büyük bir
+    // kart vardı; yorum varken "hiç yorum yok" gibi okunuyordu.
+    final showAdd = reviews.length < 6;
+    void openVisited() => ref.read(profileTabProvider.notifier).state = 2;
 
     return CustomScrollView(
       slivers: [
@@ -511,8 +512,11 @@ class _ReviewsGrid extends ConsumerWidget {
               crossAxisSpacing: 2,
               mainAxisSpacing: 2,
             ),
-            itemCount: reviews.length,
+            itemCount: reviews.length + (showAdd ? 1 : 0),
             itemBuilder: (context, i) {
+              if (i == reviews.length) {
+                return _AddReviewTile(onTap: openVisited);
+              }
               final review = reviews[i];
               // Sadece kullanıcının kendi eklediği fotoğraf gösterilir — mekanın
               // genel/stok fotoğrafı fallback olarak KULLANILMAZ. Aksi halde aynı
@@ -573,251 +577,74 @@ class _ReviewsGrid extends ConsumerWidget {
             },
           ),
         ),
-        if (showFooter)
-          SliverToBoxAdapter(
-            child: _ReviewsGrowHint(
-              onOpenVisited: () =>
-                  ref.read(profileTabProvider.notifier).state = 2,
-            ),
-          ),
       ],
     );
   }
 }
 
-/// Izgaranın altında: gittiği mekanlara yorum bırakmaya yönlendiren kart.
-class _ReviewsGrowHint extends StatelessWidget {
-  final VoidCallback onOpenVisited;
-  const _ReviewsGrowHint({required this.onOpenVisited});
+/// Izgaranın son hücresi: gittiği mekanlara yorum bırakmaya yönlendirir.
+class _AddReviewTile extends StatelessWidget {
+  final VoidCallback onTap;
+  const _AddReviewTile({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkTheme;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-      child: Column(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Iconsax.message_add_1,
-              size: 24,
-              color: context.accentStrong,
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'profile.grow_title'.tr(),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: context.colors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'profile.grow_desc'.tr(),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.4,
-              color: context.colors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 14),
-          TextButton(
-            onPressed: onOpenVisited,
-            style: TextButton.styleFrom(
-              backgroundColor: Emerald.base.withValues(alpha: 0.16),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-              ),
-            ),
-            child: Text(
-              'profile.grow_cta'.tr(),
+    return Material(
+      color: context.colors.card,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Iconsax.add, size: 24, color: context.colors.textSecondary),
+            const SizedBox(height: 8),
+            Text(
+              'profile.add_review_tile'.tr(),
               style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: context.accentOnTint,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: context.colors.textSecondary,
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
+/// Fotoğrafsız yorum: düz kart zemini, solda altta mekan adı.
 class _ReviewPlaceholderTile extends StatelessWidget {
   final VenueReviewModel review;
   const _ReviewPlaceholderTile({required this.review});
 
   @override
   Widget build(BuildContext context) {
-    final isDark = context.isDarkTheme;
-    // Fotoğrafsız yorum: düz yeşil zemin yerine çok hafif, stilize bir
-    // harita dokusu (sokaklar + bir nehir). Her mekan için desen biraz
-    // farklı (placeId'den türetilir) — yan yana kartlar kopya durmaz.
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF12201A) : const Color(0xFFE8F5EE),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          CustomPaint(
-            painter: _MapPatternPainter(
-              seed: review.placeId.hashCode,
-              street: (isDark ? Colors.white : const Color(0xFF0B3D2A))
-                  .withValues(alpha: isDark ? 0.07 : 0.06),
-              water: Emerald.base.withValues(alpha: isDark ? 0.16 : 0.18),
+    return ColoredBox(
+      color: context.colors.card,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Iconsax.location, size: 16, color: context.colors.hint),
+            const Spacer(),
+            Text(
+              review.venueName,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                height: 1.3,
+                color: context.colors.textPrimary,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-          // Okunaklılık için alttan hafif koyulaşma
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  (isDark ? Colors.black : Colors.white).withValues(
-                    alpha: isDark ? 0.45 : 0.55,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                decoration: BoxDecoration(
-                  color: Emerald.base,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.10),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Iconsax.location,
-                  color: Colors.white,
-                  size: 17,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(
-                  review.venueName,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : context.colors.textPrimary,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
-}
-
-/// Stilize harita dokusu: birkaç ana cadde, ara sokaklar ve kıvrımlı bir
-/// nehir. [seed] aynı kaldıkça desen aynı çizilir.
-class _MapPatternPainter extends CustomPainter {
-  final int seed;
-  final Color street;
-  final Color water;
-
-  const _MapPatternPainter({
-    required this.seed,
-    required this.street,
-    required this.water,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Desen kartın dışına taşmasın (eğik ızgara kenarlardan dışarı uzanır).
-    canvas.clipRect(Offset.zero & size);
-    final rnd = math.Random(seed);
-    final w = size.width, h = size.height;
-
-    // Nehir: köşeden köşeye geniş, yumuşak bir eğri
-    final river = Path();
-    final fromLeft = rnd.nextBool();
-    final y0 = h * (0.15 + rnd.nextDouble() * 0.3);
-    final y1 = h * (0.55 + rnd.nextDouble() * 0.35);
-    if (fromLeft) {
-      river.moveTo(-10, y0);
-      river.cubicTo(w * 0.35, y0 - h * 0.2, w * 0.6, y1 + h * 0.2, w + 10, y1);
-    } else {
-      river.moveTo(-10, y1);
-      river.cubicTo(w * 0.4, y1 + h * 0.2, w * 0.65, y0 - h * 0.2, w + 10, y0);
-    }
-    canvas.drawPath(
-      river,
-      Paint()
-        ..color = water
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.09
-        ..strokeCap = StrokeCap.round,
-    );
-
-    // Caddeler: hafif eğik bir ızgara
-    final main = Paint()
-      ..color = street
-      ..strokeWidth = 2.2
-      ..strokeCap = StrokeCap.round;
-    final minor = Paint()
-      ..color = street
-      ..strokeWidth = 1;
-    final angle = (rnd.nextDouble() - 0.5) * 0.5;
-    canvas.save();
-    canvas.translate(w / 2, h / 2);
-    canvas.rotate(angle);
-    canvas.translate(-w / 2, -h / 2);
-    final step = w / (3 + rnd.nextInt(2));
-    for (var x = -w * 0.5 + rnd.nextDouble() * step; x < w * 1.5; x += step) {
-      canvas.drawLine(Offset(x, -h * 0.5), Offset(x, h * 1.5), main);
-      canvas.drawLine(
-        Offset(x + step / 2, -h * 0.5),
-        Offset(x + step / 2, h * 1.5),
-        minor,
-      );
-    }
-    for (var y = -h * 0.5 + rnd.nextDouble() * step; y < h * 1.5; y += step) {
-      canvas.drawLine(Offset(-w * 0.5, y), Offset(w * 1.5, y), main);
-      canvas.drawLine(
-        Offset(-w * 0.5, y + step / 2),
-        Offset(w * 1.5, y + step / 2),
-        minor,
-      );
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_MapPatternPainter old) =>
-      old.seed != seed || old.street != street || old.water != water;
 }
 
 // ── Kaydedilen Mekanlar ───────────────────────────────────────────────────────
@@ -868,7 +695,7 @@ class _SavedVenuesList extends ConsumerWidget {
                     child: Icon(
                       Iconsax.save_add,
                       color: context.colors.primary,
-                      size: 22,
+                      size: 20,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -877,7 +704,7 @@ class _SavedVenuesList extends ConsumerWidget {
                     child: Icon(
                       Iconsax.routing,
                       color: context.colors.primary,
-                      size: 22,
+                      size: 20,
                     ),
                   ),
                 ],
@@ -949,14 +776,14 @@ class _NavigatedVenuesList extends ConsumerWidget {
                         ),
                         decoration: BoxDecoration(
                           color: context.colors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               Iconsax.message_add_1,
-                              size: 13,
+                              size: 12,
                               color: context.colors.primary,
                             ),
                             const SizedBox(width: 4),
@@ -978,7 +805,7 @@ class _NavigatedVenuesList extends ConsumerWidget {
                       child: Icon(
                         Iconsax.routing,
                         color: context.colors.primary,
-                        size: 22,
+                        size: 20,
                       ),
                     ),
                   ],
@@ -1029,7 +856,7 @@ class _VenueTile extends StatelessWidget {
               // Mekan fotoğrafı — kayıtlı foto yoksa, yüklenirken veya
               // yüklenemezse tipin ikonlu kutusu (restoran → çatal-bıçak vb.).
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 child: place.photoUrl != null
                     ? CachedNetworkImage(
                         imageUrl: place.photoUrl!,
@@ -1184,7 +1011,7 @@ class _PersonalityTypeTile extends ConsumerWidget {
             }
           },
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
             child: Row(
               children: [
                 Container(

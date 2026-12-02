@@ -468,21 +468,10 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     final primary = context.colors.primary;
     final scaffold = context.colors.scaffold;
 
-    // Arka plan: soluk yeşil gradyan, light/dark temaya uyumlu
-    final bgGrad = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Color.alphaBlend(primary.withValues(alpha: 0.10), scaffold),
-        scaffold,
-        Color.alphaBlend(primary.withValues(alpha: 0.06), scaffold),
-      ],
-    );
-
     return Scaffold(
       backgroundColor: scaffold,
       body: Container(
-        decoration: BoxDecoration(gradient: bgGrad),
+        color: scaffold,
         child: SafeArea(
           child: Column(
             children: [
@@ -490,12 +479,11 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
 
               // ── Başlık ─────────────────────────────────────────────────────
               Text(
-                isSolo ? 'Mekan Aranıyor' : 'Buluşma Noktası Aranıyor',
+                isSolo ? 'Mekan aranıyor' : 'Buluşma noktası aranıyor',
                 style: TextStyle(
-                  fontSize: 21,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
-                  letterSpacing: -0.3,
                 ),
               ),
 
@@ -509,11 +497,11 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                   ),
                   decoration: BoxDecoration(
                     color: primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: primary.withValues(alpha: 0.30)),
                   ),
                   child: Text(
-                    'Önizleme Modu',
+                    'Önizleme modu',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -556,7 +544,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
 
               // ── Kişilik tipi rozetleri: arama boyunca hep görünür ──────────
               Padding(
-                padding: const EdgeInsets.only(top: 14),
+                padding: const EdgeInsets.only(top: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -653,7 +641,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                               Text(
                                 '%$pct',
                                 style: const TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: _kEmerald,
                                   fontFeatures: [FontFeature.tabularFigures()],
@@ -700,7 +688,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                                     color: primary,
                                   ),
                                   label: Text(
-                                    'Animasyonu Atla',
+                                    'Animasyonu atla',
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -929,7 +917,7 @@ class _SearchStage extends StatelessWidget {
                 walk: suWalk,
                 celebrate: celebrate,
               ),
-              const SizedBox(height: 3),
+              const SizedBox(height: 4),
               _nameLabel(((me?.name ?? 'Sen') as String).split(' ').first),
             ],
           );
@@ -990,7 +978,7 @@ class _SearchStage extends StatelessWidget {
                               walk: sfWalk,
                               celebrate: celebrate,
                             ),
-                            const SizedBox(height: 3),
+                            const SizedBox(height: 4),
                             _nameLabel(
                               ((friend?.name ?? '') as String).split(' ').first,
                             ),
@@ -1177,10 +1165,10 @@ class _PersonalityChip extends StatelessWidget {
           ),
         const SizedBox(height: 4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.11),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: color.withValues(alpha: 0.30)),
           ),
           child: Text(

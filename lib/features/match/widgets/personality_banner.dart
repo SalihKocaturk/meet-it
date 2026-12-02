@@ -13,7 +13,7 @@ class PersonalityBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: context.colors.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),

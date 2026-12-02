@@ -48,7 +48,7 @@ class VenueCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: BorderRadius.circular(16),
@@ -74,7 +74,7 @@ class VenueCard extends ConsumerWidget {
           if (place.photoUrl != null)
             ClipRRect(
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(15),
+                top: Radius.circular(12),
               ),
               child: CachedNetworkImage(
                 imageUrl: place.photoUrl!,
@@ -107,7 +107,7 @@ class VenueCard extends ConsumerWidget {
 
           // ── İçerik ──────────────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -179,7 +179,7 @@ class VenueCard extends ConsumerWidget {
                           ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFE8F5E9),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: context.colors.primary.withValues(
                                 alpha: 0.35,
@@ -191,7 +191,7 @@ class VenueCard extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.favorite_rounded,
-                                size: 11,
+                                size: 12,
                                 color: context.colors.primary,
                               ),
                               const SizedBox(width: 4),
@@ -309,10 +309,10 @@ class VenueCard extends ConsumerWidget {
                         children: [
                           Icon(
                             Iconsax.export_2,
-                            size: 13,
+                            size: 12,
                             color: context.colors.hint,
                           ),
-                          SizedBox(width: 3),
+                          SizedBox(width: 4),
                           Text(
                             'match.open_maps'.tr(),
                             style: TextStyle(
@@ -399,14 +399,14 @@ class VenueCard extends ConsumerWidget {
                                 .toggle(place),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(vertical: 9),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                               decoration: BoxDecoration(
                                 color: isSaved
                                     ? context.colors.primary.withValues(
                                         alpha: 0.12,
                                       )
                                     : context.colors.card,
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: isSaved
                                       ? context.colors.primary
@@ -418,12 +418,12 @@ class VenueCard extends ConsumerWidget {
                                 children: [
                                   Icon(
                                     isSaved ? Iconsax.save_add : Iconsax.save_2,
-                                    size: 15,
+                                    size: 16,
                                     color: isSaved
                                         ? context.colors.primary
                                         : context.colors.textSecondary,
                                   ),
-                                  SizedBox(width: 5),
+                                  SizedBox(width: 4),
                                   Text(
                                     isSaved
                                         ? 'match.saved'.tr()
@@ -447,20 +447,20 @@ class VenueCard extends ConsumerWidget {
                           child: GestureDetector(
                             onTap: () => _openInMaps(ref),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 9),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                               decoration: BoxDecoration(
                                 color: context.colors.primary,
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   const Icon(
                                     Iconsax.send_2,
-                                    size: 15,
+                                    size: 16,
                                     color: Colors.white,
                                   ),
-                                  const SizedBox(width: 5),
+                                  const SizedBox(width: 4),
                                   Text(
                                     'match.navigate'.tr(),
                                     style: const TextStyle(
@@ -492,7 +492,7 @@ class VenueCard extends ConsumerWidget {
                           shape: BoxShape.circle,
                         ),
                       ),
-                      const SizedBox(width: 5),
+                      const SizedBox(width: 4),
                       Text(
                         'match.now_open'.tr(),
                         style: TextStyle(

@@ -161,12 +161,13 @@ class _SideRail extends ConsumerWidget {
 // barın toplam yüksekliğine eşitler.
 
 const _kNavHeight = 64.0;
-const _kNavRadius = 28.0;
+const _kNavRadius = 24.0;
 const _kNavSideInset = 22.0;
 
-/// Aktif sekme ikonunun arkasındaki yuvarlak (ana sayfadaki ikon
-/// rozetleriyle aynı dil).
-const _kChip = 46.0;
+/// Aktif sekme ikonunun arkasındaki kutu. Kapsülden her yönde 8 px içeride;
+/// köşesi de 24 - 8 = 16 (kartlarla aynı), böylece iç ve dış köşe eş merkezli.
+const _kChip = 48.0;
+const _kChipRadius = 16.0;
 
 class _NavSpec {
   final IconData icon;
@@ -319,11 +320,10 @@ class _ActiveBlob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ana sayfadaki "Kişiliğini Yönet" kartlarının ikon rozetiyle aynı:
-    // kenarsız, zümrüt tonlu daire.
+    // Kenarsız, zümrüt tonlu kutu; köşesi kartlarla aynı.
     return DecoratedBox(
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(_kChipRadius),
         color: Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
       ),
     );

@@ -84,16 +84,9 @@ class VenueResultsView extends ConsumerWidget {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      context.colors.primary.withValues(alpha: 0.08),
-                      context.colors.primary.withValues(alpha: 0.03),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: context.colors.primary.withValues(alpha: 0.2),
-                  ),
+                  color: context.colors.card,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: context.colors.border),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -252,7 +245,7 @@ class VenueResultsView extends ConsumerWidget {
                       ),
                       decoration: BoxDecoration(
                         color: context.colors.primary,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -335,7 +328,7 @@ class VenueResultsView extends ConsumerWidget {
                         ),
                         decoration: BoxDecoration(
                           color: context.colors.primary.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: context.colors.primary.withValues(
                               alpha: 0.3,
@@ -398,7 +391,7 @@ class VenueResultsView extends ConsumerWidget {
                             ref.read(venueSearchProvider.notifier).prevPage(),
                         icon: Icon(
                           Iconsax.arrow_left_2,
-                          size: 13,
+                          size: 12,
                           color: context.colors.primary,
                         ),
                         label: Text(
@@ -416,7 +409,7 @@ class VenueResultsView extends ConsumerWidget {
                         searchState.totalPages,
                         (i) => AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                          margin: const EdgeInsets.symmetric(horizontal: 4),
                           width: i == searchState.currentPage ? 16 : 6,
                           height: 6,
                           decoration: BoxDecoration(
@@ -436,7 +429,7 @@ class VenueResultsView extends ConsumerWidget {
                             ref.read(venueSearchProvider.notifier).nextPage(),
                         icon: Icon(
                           Iconsax.arrow_right_3,
-                          size: 13,
+                          size: 12,
                           color: context.colors.primary,
                         ),
                         label: Text(

@@ -24,7 +24,7 @@ class TravelChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: context.colors.textSecondary),
+          Icon(icon, size: 12, color: context.colors.textSecondary),
           const SizedBox(width: 4),
           Text(
             label,

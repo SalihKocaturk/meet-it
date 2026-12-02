@@ -26,10 +26,10 @@ class CompatibilityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: context.colors.border),
       ),
       child: Row(
@@ -68,7 +68,7 @@ class CompatibilityCard extends StatelessWidget {
               Text(
                 '%$score',
                 style: TextStyle(
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                   color: _scoreColor(context),
                 ),

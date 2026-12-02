@@ -161,7 +161,7 @@ class CompleteProfilePage extends ConsumerWidget {
               Text(
                 'auth.complete_profile_heading'.tr(),
                 style: TextStyle(
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
@@ -255,10 +255,10 @@ class CompleteProfilePage extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: isLoading ? null : () => _onSubmit(context, ref),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                     backgroundColor: context.colors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     elevation: 0,
                   ),
@@ -274,7 +274,7 @@ class CompleteProfilePage extends ConsumerWidget {
                       : Text(
                           'auth.complete_profile_button'.tr(),
                           style: const TextStyle(
-                            fontSize: 18,
+                            fontSize: 17,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

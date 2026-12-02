@@ -52,7 +52,7 @@ class DistanceFilter extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: isSelected ? Emerald.base : context.colors.card,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: isSelected ? Emerald.base : context.colors.border,
                   ),

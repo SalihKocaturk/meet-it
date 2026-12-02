@@ -138,7 +138,7 @@ class ForgotPasswordPage extends ConsumerWidget {
           child: ElevatedButton(
             onPressed: isLoading ? null : () => _onSend(context, ref),
             style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               backgroundColor: context.colors.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
@@ -157,7 +157,7 @@ class ForgotPasswordPage extends ConsumerWidget {
                 : Text(
                     'auth.send_link'.tr(),
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
@@ -194,16 +194,16 @@ class ForgotPasswordPage extends ConsumerWidget {
           child: OutlinedButton(
             onPressed: () => context.pop(),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: 16),
               side: BorderSide(color: context.colors.primary),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             child: Text(
               'auth.back_to_sign_in'.tr(),
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 color: context.colors.primary,
                 fontWeight: FontWeight.w600,
               ),

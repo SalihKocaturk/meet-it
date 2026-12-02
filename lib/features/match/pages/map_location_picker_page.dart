@@ -371,7 +371,7 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                             color: selected
                                 ? context.colors.primary
                                 : context.colors.card,
-                            borderRadius: BorderRadius.circular(17),
+                            borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.10),
@@ -419,7 +419,7 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                 ),
                 child: Icon(
                   Iconsax.gps,
-                  size: 22,
+                  size: 20,
                   color: context.colors.primary,
                 ),
               ),
@@ -504,7 +504,7 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                         Text(
                           'map_picker.confirm'.tr(),
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

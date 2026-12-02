@@ -49,7 +49,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
         title: Text(
           'poll.detail_title'.tr(),
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -130,7 +130,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                           label: Text(
                             'poll.share_again'.tr(),
                             style: const TextStyle(
-                              fontSize: 14.5,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
@@ -142,7 +142,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                             ),
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                         ),
@@ -158,12 +158,12 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                           padding: EdgeInsets.zero,
                           side: BorderSide(color: context.colors.border),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Icon(
                           Iconsax.copy,
-                          size: 19,
+                          size: 18,
                           color: context.colors.textPrimary,
                         ),
                       ),
@@ -196,7 +196,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.colors.card,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: context.colors.border.withValues(alpha: 0.7),
               ),
@@ -232,7 +232,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                 Text(
                   poll.title.isEmpty ? 'poll.untitled'.tr() : poll.title,
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 17,
                     fontWeight: FontWeight.w600,
                     height: 1.3,
                     color: context.colors.textPrimary,
@@ -245,10 +245,10 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
 
           // ── Özet sayılar ──────────────────────────────────────────────
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 14),
+            padding: const EdgeInsets.symmetric(vertical: 16),
             decoration: BoxDecoration(
               color: context.colors.card,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: context.colors.border.withValues(alpha: 0.7),
               ),
@@ -520,7 +520,7 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
@@ -577,7 +577,7 @@ class _OptionResultCard extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: BorderRadius.circular(16),
@@ -643,7 +643,7 @@ class _OptionResultCard extends StatelessWidget {
               Text(
                 '$count',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: context.accentStrong,
                 ),
@@ -714,7 +714,7 @@ class _OptionResultCard extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: context.colors.border.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
                       name,
@@ -769,7 +769,7 @@ class _WinnerCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Emerald.base.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Emerald.base.withValues(alpha: 0.35)),
       ),
       child: Column(
@@ -822,7 +822,7 @@ class _WinnerCard extends StatelessWidget {
                 onPressed: onMaps,
                 icon: Icon(
                   Iconsax.map_1,
-                  size: 17,
+                  size: 16,
                   color: context.accentStrong,
                 ),
                 label: Text('poll.open_maps'.tr()),
@@ -846,7 +846,7 @@ class _WinnerCard extends StatelessWidget {
                 onPressed: onSave,
                 icon: const Icon(
                   Iconsax.calendar_add,
-                  size: 17,
+                  size: 16,
                   color: Colors.white,
                 ),
                 label: Text('poll.save_to_history'.tr()),

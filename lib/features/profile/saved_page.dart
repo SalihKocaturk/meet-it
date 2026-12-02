@@ -242,7 +242,7 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                   Text(
                     'profile.menu'.tr(),
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 17,
                       fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
@@ -509,7 +509,7 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                         Container(
                           decoration: BoxDecoration(
                             color: context.colors.card,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: context.colors.border),
                           ),
                           child: ListTile(
@@ -566,7 +566,7 @@ class _MenuSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: context.colors.border),
       ),
       child: Column(
@@ -607,7 +607,7 @@ class _MenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconColor = color ?? context.colors.primary;
     return ListTile(
-      leading: Icon(icon, color: iconColor, size: 22),
+      leading: Icon(icon, color: iconColor, size: 20),
       title: Text(
         title,
         style: TextStyle(
@@ -628,7 +628,7 @@ class _MenuItem extends StatelessWidget {
           : null,
       trailing: badge != null
           ? Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: context.colors.primary,
                 borderRadius: BorderRadius.circular(10),
@@ -715,7 +715,7 @@ class _ReviewListPage extends StatelessWidget {
         title: Text(
           title,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -802,7 +802,7 @@ class _LegalBottomSheet extends StatelessWidget {
       builder: (_, controller) => Container(
         decoration: BoxDecoration(
           color: context.colors.scaffold,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(
           children: [
@@ -825,7 +825,7 @@ class _LegalBottomSheet extends StatelessWidget {
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
@@ -923,13 +923,13 @@ class _GridPlaceholder extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Iconsax.location, color: context.colors.primary, size: 22),
+          Icon(Iconsax.location, color: context.colors.primary, size: 20),
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Text(
               review.venueName,
-              style: TextStyle(fontSize: 9, color: context.colors.primary),
+              style: TextStyle(fontSize: 11, color: context.colors.primary),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

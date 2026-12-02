@@ -34,7 +34,7 @@ class CompleteProfileAvatarRow extends ConsumerWidget {
             child: Text(
               user.name,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),

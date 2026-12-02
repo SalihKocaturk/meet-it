@@ -63,7 +63,7 @@ class FriendChip extends ConsumerWidget {
           if (friend.personalityProfile != null)
             Icon(
               friend.personalityProfile!.dominantType.iconsaxIcon,
-              size: 13,
+              size: 12,
               // Koyu temada eski "hint" grisi neredeyse görünmüyordu
               color: isSelected
                   ? context.accentStrong

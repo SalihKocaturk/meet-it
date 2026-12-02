@@ -67,7 +67,7 @@ class LocationField extends ConsumerWidget {
     return GestureDetector(
       onTap: pickLocation,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           color: context.colors.card,
           borderRadius: BorderRadius.circular(12),

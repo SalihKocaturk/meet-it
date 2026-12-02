@@ -28,7 +28,7 @@ class PersonalityHistoryChart extends StatelessWidget {
     if (history.length < 2) {
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: context.colors.card,
           borderRadius: BorderRadius.circular(16),
@@ -77,7 +77,7 @@ class PersonalityHistoryChart extends StatelessWidget {
             ),
             style: TextStyle(fontSize: 11, color: context.colors.textSecondary),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           // ── Sol: çizgi grafik │ Sağ: tip + renk + artış/azalış lejantı ──
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +94,7 @@ class PersonalityHistoryChart extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 16),
               SizedBox(
                 width: 118,
                 child: Column(
@@ -185,7 +185,7 @@ class _HistoryLegendRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            margin: const EdgeInsets.only(top: 3),
+            margin: const EdgeInsets.only(top: 4),
             width: 8,
             height: 8,
             decoration: BoxDecoration(

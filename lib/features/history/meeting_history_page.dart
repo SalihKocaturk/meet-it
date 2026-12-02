@@ -33,7 +33,7 @@ class MeetingHistoryPage extends ConsumerWidget {
         title: Text(
           'history.title'.tr(),
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -181,7 +181,7 @@ class _HistoryCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: context.colors.border),
         ),
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -234,15 +234,15 @@ class _HistoryCard extends StatelessWidget {
                   children: [
                     Icon(
                       Iconsax.arrow_right_3,
-                      size: 13,
+                      size: 12,
                       color: context.colors.hint,
                     ),
                     if (record.venues.isNotEmpty) ...[
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
                         '${record.venues.length} mekan',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 11,
                           color: context.colors.hint,
                         ),
                       ),
@@ -346,10 +346,10 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: context.colors.primary.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
         label,

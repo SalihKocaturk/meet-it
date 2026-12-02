@@ -148,7 +148,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
           style: TextStyle(
             color: colors.textPrimary,
             fontWeight: FontWeight.w600,
-            fontSize: 18,
+            fontSize: 17,
           ),
         ),
       ),
@@ -231,7 +231,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                     backgroundColor: colors.error,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: _isLoading
@@ -265,7 +265,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     side: BorderSide(color: colors.border),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: Text(
