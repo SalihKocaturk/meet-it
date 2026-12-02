@@ -36,10 +36,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     // key.properties yoksa (ör. yeni bir bilgisayarda) derleme çökmesin:
     // release imzası atlanır ve debug anahtarıyla imzalanır. Mağazaya
     // yüklenecek sürüm için key.properties + .jks mutlaka gerekli.
@@ -68,6 +64,11 @@ android {
 
     buildTypes {
         release {
+            // Flutter'ın varsayılan kurallarına ek: bkz. proguard-rules.pro
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
             signingConfig = if (hasReleaseKey) {
                 signingConfigs.getByName("release")
             } else {
@@ -78,6 +79,12 @@ android {
                 signingConfigs.getByName("debug")
             }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

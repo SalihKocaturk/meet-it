@@ -77,7 +77,9 @@ SUNUM_NOTLARI.md
 # Node modules (Cloud Functions + nested web projects)
 functions/node_modules/
 functions/package-lock.json
-meetit/
+# Yalnızca kökteki iç içe proje klasörü; "meetit/" tek başına
+# android/.../com/kocaturksalih/meetit/MainActivity.kt dosyasını da yutuyordu.
+/meetit/
 
 # Flutter generated / lock files
 pubspec.lock
