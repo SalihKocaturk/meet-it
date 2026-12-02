@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 class CircularAvatar extends StatelessWidget {
   final String? name;
-  final String? photoUrl;   // network URL — öncelikli
+  final String? photoUrl; // network URL — öncelikli
   final ImageProvider? image;
   final double radius;
 
@@ -19,13 +19,15 @@ class CircularAvatar extends StatelessWidget {
     this.outline = true,
   });
 
+  // Kısık, toprak tonları: kişileri ayırt ettirir ama zümrüt vurguyla
+  // yarışmaz. Beyaz baş harfler üzerlerinde ~4:1 kontrastla okunur.
   static const _colors = [
-    Colors.blue,
-    Colors.green,
-    Colors.orange,
-    Colors.purple,
-    Colors.teal,
-    Colors.indigo,
+    Color(0xFF6F8F7F), // adaçayı
+    Color(0xFF8C7A5E), // kum
+    Color(0xFF6E7F94), // arduvaz
+    Color(0xFF9A6F63), // kil
+    Color(0xFF77805F), // yosun
+    Color(0xFF7E7393), // alacakaranlık
   ];
 
   Color _pickColor(String seed) =>
@@ -83,10 +85,8 @@ class CircularAvatar extends StatelessWidget {
           backgroundImage: provider,
           backgroundColor: Colors.grey[200],
         ),
-        placeholder: (_, _) => CircleAvatar(
-          radius: radius,
-          backgroundColor: Colors.grey[200],
-        ),
+        placeholder: (_, _) =>
+            CircleAvatar(radius: radius, backgroundColor: Colors.grey[200]),
         errorWidget: (_, _, _) => _letterAvatar(name ?? ''),
       );
     }

@@ -98,7 +98,7 @@ class SettingsPage extends ConsumerWidget {
                   'settings.title'.tr(),
                   style: TextStyle(
                     fontSize: 22,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
                   ),
                 ),
@@ -305,13 +305,6 @@ class SettingsPage extends ConsumerWidget {
                           children: [
                             Text(
                               context.locale.languageCode == 'tr'
-                                  ? '🇹🇷'
-                                  : '🇬🇧',
-                              style: const TextStyle(fontSize: 18),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              context.locale.languageCode == 'tr'
                                   ? 'Türkçe'
                                   : 'English',
                               style: TextStyle(
@@ -356,7 +349,9 @@ class SettingsPage extends ConsumerWidget {
                         icon: Iconsax.shield_tick,
                         title: 'legal.privacy_title'.tr(),
                         onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const PrivacyPolicyPage()),
+                          MaterialPageRoute(
+                            builder: (_) => const PrivacyPolicyPage(),
+                          ),
                         ),
                       ),
                     ],
@@ -371,7 +366,10 @@ class SettingsPage extends ConsumerWidget {
                       border: Border.all(color: context.colors.border),
                     ),
                     child: ListTile(
-                      leading: Icon(Iconsax.logout, color: context.colors.error),
+                      leading: Icon(
+                        Iconsax.logout,
+                        color: context.colors.error,
+                      ),
                       title: Text(
                         'settings.sign_out'.tr(),
                         style: TextStyle(
@@ -431,12 +429,11 @@ class _SettingsSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(
-            title.toUpperCase(),
+            title,
             style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
               color: context.colors.textSecondary,
-              letterSpacing: 0.8,
             ),
           ),
         ),

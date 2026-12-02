@@ -66,7 +66,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
                   label,
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
                 ),
@@ -122,7 +122,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -131,7 +131,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
               'guest.upgrade_desc'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 14,
                 height: 1.45,
                 color: context.colors.textSecondary,
               ),
@@ -207,7 +207,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
               Text(
                 auth.errorMessage!.tr(),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12.5, color: context.colors.error),
+                style: TextStyle(fontSize: 13, color: context.colors.error),
               ),
             ],
           ],
@@ -253,7 +253,7 @@ class GuestLockedPanel extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -272,8 +272,10 @@ class GuestLockedPanel extends StatelessWidget {
               onPressed: () => showGuestUpgradeSheet(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Emerald.base,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 14,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -283,7 +285,7 @@ class GuestLockedPanel extends StatelessWidget {
                 'guest.create_account'.tr(),
                 style: const TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),

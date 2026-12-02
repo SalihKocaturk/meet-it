@@ -25,11 +25,14 @@ class CompleteProfilePage extends ConsumerWidget {
   const CompleteProfilePage({super.key});
 
   Future<void> _onSubmit(BuildContext context, WidgetRef ref) async {
-    final needsName =
-        (ref.read(currentUserProvider)?.name ?? '').trim().isEmpty;
+    final needsName = (ref.read(currentUserProvider)?.name ?? '')
+        .trim()
+        .isEmpty;
     final name = ref.read(completeProfileNameControllerProvider).text.trim();
-    final location =
-        ref.read(completeProfileLocationControllerProvider).text.trim();
+    final location = ref
+        .read(completeProfileLocationControllerProvider)
+        .text
+        .trim();
     final pickedLocation = ref.read(completeProfilePickedLocationProvider);
     final ageText = ref.read(completeProfileAgeControllerProvider).text.trim();
     final gender = ref.read(completeProfileGenderProvider);
@@ -93,7 +96,9 @@ class CompleteProfilePage extends ConsumerWidget {
       return;
     }
 
-    await ref.read(authProvider.notifier).completeProfile(
+    await ref
+        .read(authProvider.notifier)
+        .completeProfile(
           location: location.isEmpty ? null : location,
           age: age,
           gender: gender,
@@ -131,8 +136,10 @@ class CompleteProfilePage extends ConsumerWidget {
     final currentUser = ref.watch(currentUserProvider);
     final needsName = (currentUser?.name ?? '').trim().isEmpty;
     final nameCtrl = ref.watch(completeProfileNameControllerProvider);
-    final isApple = FirebaseAuth.instance.currentUser?.providerData
-            .any((p) => p.providerId == 'apple.com') ??
+    final isApple =
+        FirebaseAuth.instance.currentUser?.providerData.any(
+          (p) => p.providerId == 'apple.com',
+        ) ??
         false;
     final selectedGender = ref.watch(completeProfileGenderProvider);
     final ageCtrl = ref.watch(completeProfileAgeControllerProvider);
@@ -145,14 +152,17 @@ class CompleteProfilePage extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Iconsax.profile_circle,
-                  size: 56, color: context.colors.primary),
+              Icon(
+                Iconsax.profile_circle,
+                size: 56,
+                color: context.colors.primary,
+              ),
               const SizedBox(height: 16),
               Text(
                 'auth.complete_profile_heading'.tr(),
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -197,9 +207,8 @@ class CompleteProfilePage extends ConsumerWidget {
 
               GenderDropdown(
                 value: selectedGender,
-                onChanged: (v) => ref
-                    .read(completeProfileGenderProvider.notifier)
-                    .state = v,
+                onChanged: (v) =>
+                    ref.read(completeProfileGenderProvider.notifier).state = v,
               ),
               const SizedBox(height: 16),
 
@@ -209,9 +218,11 @@ class CompleteProfilePage extends ConsumerWidget {
                     Checkbox(
                       value: ref.watch(completeProfileAdultProvider),
                       activeColor: context.colors.primary,
-                      onChanged: (v) => ref
-                          .read(completeProfileAdultProvider.notifier)
-                          .state = v ?? false,
+                      onChanged: (v) =>
+                          ref
+                                  .read(completeProfileAdultProvider.notifier)
+                                  .state =
+                              v ?? false,
                     ),
                     Expanded(
                       child: Text(
@@ -227,15 +238,14 @@ class CompleteProfilePage extends ConsumerWidget {
               if (!(currentUser?.isAdultConfirmed ?? false)) ...[
                 LegalConsentCheckbox.terms(
                   value: ref.watch(completeProfileEulaProvider),
-                  onChanged: (v) => ref
-                      .read(completeProfileEulaProvider.notifier)
-                      .state = v,
+                  onChanged: (v) =>
+                      ref.read(completeProfileEulaProvider.notifier).state = v,
                 ),
                 LegalConsentCheckbox.privacy(
                   value: ref.watch(completeProfilePrivacyProvider),
-                  onChanged: (v) => ref
-                      .read(completeProfilePrivacyProvider.notifier)
-                      .state = v,
+                  onChanged: (v) =>
+                      ref.read(completeProfilePrivacyProvider.notifier).state =
+                          v,
                 ),
               ],
               const SizedBox(height: 16),
@@ -243,8 +253,7 @@ class CompleteProfilePage extends ConsumerWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed:
-                      isLoading ? null : () => _onSubmit(context, ref),
+                  onPressed: isLoading ? null : () => _onSubmit(context, ref),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     backgroundColor: context.colors.primary,

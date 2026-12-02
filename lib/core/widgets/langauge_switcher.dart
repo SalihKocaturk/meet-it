@@ -4,9 +4,36 @@ import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
 
-// ── Dil bayrakları — emoji ile, asset gerektirmez ─────────────────────────────
-const _trFlag = '🇹🇷';
-const _enFlag = '🇬🇧';
+// ── Dil kodları — bayrak emojisi yerine sakin, küçük bir etiket ──────────────
+const _trFlag = 'TR';
+const _enFlag = 'EN';
+
+/// Dil kodunu küçük, nötr bir etiket olarak çizer.
+class _LangCode extends StatelessWidget {
+  final String code;
+  const _LangCode(this.code);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 28,
+      height: 20,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: context.colors.border),
+      ),
+      child: Text(
+        code,
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textSecondary,
+        ),
+      ),
+    );
+  }
+}
 
 class LanguageSwitcher extends StatelessWidget {
   const LanguageSwitcher({super.key});
@@ -20,10 +47,7 @@ class LanguageSwitcher extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            isTurkish ? _trFlag : _enFlag,
-            style: const TextStyle(fontSize: 20),
-          ),
+          _LangCode(isTurkish ? _trFlag : _enFlag),
           const SizedBox(width: 6),
           Text(
             isTurkish ? 'Türkçe' : 'English',
@@ -62,10 +86,7 @@ class LanguageSwitcherCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Bayrak
-              Text(
-                isTurkish ? _trFlag : _enFlag,
-                style: const TextStyle(fontSize: 20),
-              ),
+              _LangCode(isTurkish ? _trFlag : _enFlag),
               const SizedBox(width: 8),
               // Dil adı
               Text(
@@ -78,11 +99,7 @@ class LanguageSwitcherCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               // Dil değiştir ikonu
-              Icon(
-                Iconsax.global,
-                color: Emerald.base,
-                size: 17,
-              ),
+              Icon(Iconsax.global, color: Emerald.base, size: 17),
             ],
           ),
         ),
@@ -130,18 +147,14 @@ void showLanguagePickerSheet(BuildContext context) {
                     color: Emerald.base.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(
-                    Iconsax.global,
-                    color: Emerald.base,
-                    size: 18,
-                  ),
+                  child: Icon(Iconsax.global, color: Emerald.base, size: 18),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   'settings.language_select'.tr(),
                   style: TextStyle(
                     fontSize: 17,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
                   ),
                 ),
@@ -218,8 +231,7 @@ class _LangTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Emoji bayrak
-            Text(flag, style: const TextStyle(fontSize: 28)),
+            _LangCode(flag),
             const SizedBox(width: 14),
             // İsim + alt yazı
             Expanded(
@@ -231,8 +243,9 @@ class _LangTile extends StatelessWidget {
                     label,
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w500,
                       color: isSelected
                           ? context.accentStrong
                           : context.colors.textPrimary,
@@ -240,10 +253,7 @@ class _LangTile extends StatelessWidget {
                   ),
                   Text(
                     sublabel,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: context.colors.hint,
-                    ),
+                    style: TextStyle(fontSize: 12, color: context.colors.hint),
                   ),
                 ],
               ),
@@ -279,7 +289,7 @@ class _SelectDot extends StatelessWidget {
         boxShadow: selected
             ? [
                 BoxShadow(
-                  color: accent.withValues(alpha: 0.35),
+                  color: Colors.black.withValues(alpha: 0.10),
                   blurRadius: 10,
                   offset: const Offset(0, 3),
                 ),

@@ -121,7 +121,7 @@ class _MeetingHistoryDetailPageState
               'history.detail_title'.tr(),
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -302,7 +302,7 @@ class _VenueCard extends StatelessWidget {
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: context.colors.primary.withValues(alpha: 0.15),
+                    color: Colors.black.withValues(alpha: 0.10),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),

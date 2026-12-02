@@ -1,3 +1,4 @@
+import 'package:iconsax/iconsax.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/features/personality/models/personality_model.dart';
@@ -12,7 +13,11 @@ class PersonalityPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(type?.emoji ?? '❓', style: TextStyle(fontSize: 24)),
+        Icon(
+          type?.icon ?? Iconsax.user,
+          size: 24,
+          color: context.colors.textSecondary,
+        ),
         SizedBox(height: 4),
         Text(
           name,

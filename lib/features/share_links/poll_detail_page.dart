@@ -50,7 +50,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
           'poll.detail_title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -131,7 +131,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                             'poll.share_again'.tr(),
                             style: const TextStyle(
                               fontSize: 14.5,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
                           ),
@@ -211,7 +211,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                     Text(
                       _statusDetail(poll),
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: context.colors.textSecondary,
                       ),
@@ -233,7 +233,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                   poll.title.isEmpty ? 'poll.untitled'.tr() : poll.title,
                   style: TextStyle(
                     fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     height: 1.3,
                     color: context.colors.textPrimary,
                   ),
@@ -287,7 +287,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
             'poll.options_title'.tr(),
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),
@@ -521,7 +521,7 @@ class _Stat extends StatelessWidget {
             value,
             style: TextStyle(
               fontSize: 18,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),
@@ -529,10 +529,7 @@ class _Stat extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 11.5,
-              color: context.colors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 12, color: context.colors.textSecondary),
           ),
         ],
       ),
@@ -609,7 +606,7 @@ class _OptionResultCard extends StatelessWidget {
                   '${index + 1}',
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.accentStrong,
                   ),
                 ),
@@ -635,7 +632,7 @@ class _OptionResultCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: context.colors.textSecondary,
                         ),
                       ),
@@ -647,7 +644,7 @@ class _OptionResultCard extends StatelessWidget {
                 '$count',
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: context.accentStrong,
                 ),
               ),
@@ -669,8 +666,8 @@ class _OptionResultCard extends StatelessWidget {
               Text(
                 '%$percent',
                 style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textSecondary,
                 ),
               ),
@@ -687,8 +684,8 @@ class _OptionResultCard extends StatelessWidget {
                           namedArgs: {'count': '${voters.length}'},
                         ),
                         style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                           color: context.accentStrong,
                         ),
                       ),
@@ -722,7 +719,7 @@ class _OptionResultCard extends StatelessWidget {
                     child: Text(
                       name,
                       style: TextStyle(
-                        fontSize: 11.5,
+                        fontSize: 12,
                         color: context.colors.textPrimary,
                       ),
                     ),
@@ -786,7 +783,7 @@ class _WinnerCard extends StatelessWidget {
                 'poll.winner'.tr(),
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   letterSpacing: 0.4,
                   color: context.accentStrong,
                 ),
@@ -796,7 +793,7 @@ class _WinnerCard extends StatelessWidget {
                 '%$percent',
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: context.accentStrong,
                 ),
               ),
@@ -807,7 +804,7 @@ class _WinnerCard extends StatelessWidget {
             option.name,
             style: TextStyle(
               fontSize: 17,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               height: 1.3,
               color: context.colors.textPrimary,
             ),
@@ -896,7 +893,7 @@ class _MessageState extends StatelessWidget {
               text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.5,
+                fontSize: 14,
                 height: 1.4,
                 color: context.colors.textSecondary,
               ),

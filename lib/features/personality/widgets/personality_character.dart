@@ -157,11 +157,16 @@ class _PersonalityCharacterWidgetState extends State<PersonalityCharacterWidget>
 
   static Color _colorFor(PersonalityType type) {
     switch (type) {
-      case PersonalityType.sosyalKelebek:  return const Color(0xFFFF6B6B);
-      case PersonalityType.sakinRuh:       return const Color(0xFF4ECDC4);
-      case PersonalityType.maceraperest:   return const Color(0xFF45B7D1);
-      case PersonalityType.entelektuel:    return const Color(0xFF96CEB4);
-      case PersonalityType.gurme:          return const Color(0xFFFFD93D);
+      case PersonalityType.sosyalKelebek:
+        return const Color(0xFFFF6B6B);
+      case PersonalityType.sakinRuh:
+        return const Color(0xFF4ECDC4);
+      case PersonalityType.maceraperest:
+        return const Color(0xFF45B7D1);
+      case PersonalityType.entelektuel:
+        return const Color(0xFF96CEB4);
+      case PersonalityType.gurme:
+        return const Color(0xFFFFD93D);
     }
   }
 
@@ -237,15 +242,16 @@ class _CharacterPainter extends CustomPainter {
   final CharacterGender gender;
   final double anim; // 0.0 → 1.0 (sinüzoid, Curves.easeInOut)
   final Color typeColor;
-  final bool landed;     // maceraperest: iniş tamamlandı mı?
+  final bool landed; // maceraperest: iniş tamamlandı mı?
   final bool searchMode; // tüm tipler: yürüyerek büyüteçle arama
-  final double pickup;   // 0..1: aksesuar → büyüteç geçişi (searchMode)
-  final bool showBackground; // kişilik arka planı (dağ, kitaplık vb.) çizilsin mi
-  final double time;       // sürekli zaman (sn) — nefes, kırpma, buhar vb.
-  final double seed;       // örnek başına faz kayması
+  final double pickup; // 0..1: aksesuar → büyüteç geçişi (searchMode)
+  final bool
+  showBackground; // kişilik arka planı (dağ, kitaplık vb.) çizilsin mi
+  final double time; // sürekli zaman (sn) — nefes, kırpma, buhar vb.
+  final double seed; // örnek başına faz kayması
   final double walkAmount; // 0..1: adım atma yoğunluğu (searchMode)
-  final double celebrate;  // 0..1: sevinç pozu (searchMode)
-  final bool highFive;     // sevinçte iç kolla beşlik
+  final double celebrate; // 0..1: sevinç pozu (searchMode)
+  final bool highFive; // sevinçte iç kolla beşlik
 
   _CharacterPainter({
     required this.type,
@@ -267,7 +273,7 @@ class _CharacterPainter extends CustomPainter {
   // Kubbe tamamen dairesel çerçevenin içinde kalacak şekilde ayarlandı
   // (eskiden tepe y=-0.03'teydi → üstten kesiliyordu). Tepe artık y≈0.07.
   static const _domeCY = 0.270; // kubbenin alt merkezi (ip bağlantı hizası)
-  static const _domeR  = 0.200; // yarıçap
+  static const _domeR = 0.200; // yarıçap
 
   // ── Zaman tabanlı yardımcılar ─────────────────────────────────────────────
 
@@ -278,10 +284,10 @@ class _CharacterPainter extends CustomPainter {
   /// Paraşüt sarkacı (radyan): iniş boyunca söner, yere değince 0.
   double get _parachuteSwing =>
       (type == PersonalityType.maceraperest && !landed && !searchMode)
-          ? 0.09 *
-              math.sin(2 * math.pi * time / 2.4) *
-              math.sqrt((1 - anim).clamp(0.0, 1.0))
-          : 0.0;
+      ? 0.09 *
+            math.sin(2 * math.pi * time / 2.4) *
+            math.sqrt((1 - anim).clamp(0.0, 1.0))
+      : 0.0;
 
   /// Gurme: çatal sallarken kafa keyifle sağa-sola.
   double get _headTilt => (type == PersonalityType.gurme && !searchMode)
@@ -319,8 +325,7 @@ class _CharacterPainter extends CustomPainter {
     return (ph - 0.15) / 0.47;
   }
 
-  double get _forkWave =>
-      _gurmeAnim ? math.sin(2 * math.pi * time / 1.3) : 0.0;
+  double get _forkWave => _gurmeAnim ? math.sin(2 * math.pi * time / 1.3) : 0.0;
 
   static Offset _rotAround(Offset p, Offset c, double a) {
     if (a == 0) return p;
@@ -343,7 +348,9 @@ class _CharacterPainter extends CustomPainter {
     // Dururken (yan yana beklerken) yumuşak sağa-sola tarama salınımı
     final idle = (1 - walkAmount) * (1 - celebrate);
     hand = hand.translate(
-        math.sin(time * 2 * math.pi / 3.2) * s * 0.018 * idle, 0);
+      math.sin(time * 2 * math.pi / 3.2) * s * 0.018 * idle,
+      0,
+    );
     if (celebrate > 0) {
       final Offset target;
       if (highFive) {
@@ -355,7 +362,10 @@ class _CharacterPainter extends CustomPainter {
         target = Offset(s * 0.768, s * 0.385);
       }
       hand = Offset.lerp(
-          hand, target, Curves.easeInOutCubic.transform(celebrate))!;
+        hand,
+        target,
+        Curves.easeInOutCubic.transform(celebrate),
+      )!;
     }
     return hand;
   }
@@ -366,15 +376,15 @@ class _CharacterPainter extends CustomPainter {
 
   // ── Sabit renkler ──────────────────────────────────────────────────────────
 
-  static const _skin     = Color(0xFFFFCBA4);
+  static const _skin = Color(0xFFFFCBA4);
   static const _hairDark = Color(0xFF3B2012);
   // Kadın saçı: koyu arka planda kaybolmasın diye daha sıcak/parlak kestane
   static const _hairWarm = Color(0xFF8B4A2B);
-  static const _hairRim  = Color(0xFFF2C29A); // saç dış kenarı ışık konturu
-  static const _gold     = Color(0xFFF4C542);
-  static const _pants    = Color(0xFF3D5A80);
-  static const _shoe     = Color(0xFF2C1A0E);
-  static const _white    = Color(0xFFFFF9F0);
+  static const _hairRim = Color(0xFFF2C29A); // saç dış kenarı ışık konturu
+  static const _gold = Color(0xFFF4C542);
+  static const _pants = Color(0xFF3D5A80);
+  static const _shoe = Color(0xFF2C1A0E);
+  static const _white = Color(0xFFFFF9F0);
   static const _bookSpine = Color(0xFF7A4F2E);
 
   // ── Paint yardımcıları ────────────────────────────────────────────────────
@@ -505,7 +515,14 @@ class _CharacterPainter extends CustomPainter {
   void _drawMountains(Canvas canvas, double s) {
     final p = _fill(typeColor.withValues(alpha: 0.12));
 
-    void triangle(double x1, double y1, double x2, double y2, double x3, double y3) {
+    void triangle(
+      double x1,
+      double y1,
+      double x2,
+      double y2,
+      double x3,
+      double y3,
+    ) {
       final path = Path()
         ..moveTo(s * x1, s * y1)
         ..lineTo(s * x2, s * y2)
@@ -553,10 +570,10 @@ class _CharacterPainter extends CustomPainter {
 
       // Alt çift yaprak
       leaf(-s * 0.042, -s * 0.088, -0.65, s * 0.092, s * 0.038);
-      leaf( s * 0.042, -s * 0.088,  0.65, s * 0.092, s * 0.038);
+      leaf(s * 0.042, -s * 0.088, 0.65, s * 0.092, s * 0.038);
       // Üst çift yaprak (biraz daha küçük)
       leaf(-s * 0.030, -s * 0.158, -0.52, s * 0.072, s * 0.030);
-      leaf( s * 0.030, -s * 0.158,  0.52, s * 0.072, s * 0.030);
+      leaf(s * 0.030, -s * 0.158, 0.52, s * 0.072, s * 0.030);
       // Tepe yaprak (dikine — bitkinin ucunda)
       leaf(0, -s * 0.225, 0.0, s * 0.034, s * 0.068);
     }
@@ -585,13 +602,18 @@ class _CharacterPainter extends CustomPainter {
     ];
 
     void shelf(double lx, double by) {
-      canvas.drawRect(Rect.fromLTRB(s * lx, s * (by - 0.02), s * (lx + 0.22), s * by), shelfP);
+      canvas.drawRect(
+        Rect.fromLTRB(s * lx, s * (by - 0.02), s * (lx + 0.22), s * by),
+        shelfP,
+      );
       for (var i = 0; i < 3; i++) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromLTRB(
-              s * (lx + 0.01 + i * 0.07), s * (by - 0.13),
-              s * (lx + 0.06 + i * 0.07), s * (by - 0.025),
+              s * (lx + 0.01 + i * 0.07),
+              s * (by - 0.13),
+              s * (lx + 0.06 + i * 0.07),
+              s * (by - 0.025),
             ),
             const Radius.circular(2),
           ),
@@ -616,13 +638,21 @@ class _CharacterPainter extends CustomPainter {
       // ── Kadın: belden aşağı hafif genişleyen zarif kesim + V-yaka ─────────
       final blouse = Path()
         ..moveTo(cx - s * 0.098, bodyTop)
-        ..quadraticBezierTo(cx - s * 0.120, bodyTop + s * 0.004,
-            cx - s * 0.120, bodyTop + s * 0.034)          // yuvarlak omuz
-        ..lineTo(cx - s * 0.104, s * 0.652)              // bel (hafif içe)
+        ..quadraticBezierTo(
+          cx - s * 0.120,
+          bodyTop + s * 0.004,
+          cx - s * 0.120,
+          bodyTop + s * 0.034,
+        ) // yuvarlak omuz
+        ..lineTo(cx - s * 0.104, s * 0.652) // bel (hafif içe)
         ..lineTo(cx + s * 0.104, s * 0.652)
         ..lineTo(cx + s * 0.120, bodyTop + s * 0.034)
-        ..quadraticBezierTo(cx + s * 0.120, bodyTop + s * 0.004,
-            cx + s * 0.098, bodyTop)
+        ..quadraticBezierTo(
+          cx + s * 0.120,
+          bodyTop + s * 0.004,
+          cx + s * 0.098,
+          bodyTop,
+        )
         ..close();
       canvas.drawPath(blouse, _fill(typeColor));
 
@@ -630,9 +660,19 @@ class _CharacterPainter extends CustomPainter {
       final skirtPath = Path()
         ..moveTo(cx - s * 0.106, s * 0.646)
         ..lineTo(cx + s * 0.106, s * 0.646)
-        ..quadraticBezierTo(cx + s * 0.150, s * 0.720, cx + s * 0.172, s * 0.808)
+        ..quadraticBezierTo(
+          cx + s * 0.150,
+          s * 0.720,
+          cx + s * 0.172,
+          s * 0.808,
+        )
         ..lineTo(cx - s * 0.172, s * 0.808)
-        ..quadraticBezierTo(cx - s * 0.150, s * 0.720, cx - s * 0.106, s * 0.646)
+        ..quadraticBezierTo(
+          cx - s * 0.150,
+          s * 0.720,
+          cx - s * 0.106,
+          s * 0.646,
+        )
         ..close();
       canvas.drawPath(skirtPath, _fill(typeColor.withValues(alpha: 0.80)));
 
@@ -654,30 +694,58 @@ class _CharacterPainter extends CustomPainter {
       // İnce kolye + küçük pandantif
       final necklace = Path()
         ..moveTo(cx - s * 0.034, bodyTop + s * 0.002)
-        ..quadraticBezierTo(cx, bodyTop + s * 0.060, cx + s * 0.034, bodyTop + s * 0.002);
-      canvas.drawPath(necklace, _stroke(_gold.withValues(alpha: 0.9), s * 0.006));
-      canvas.drawCircle(Offset(cx, bodyTop + s * 0.034), s * 0.009, _fill(_gold));
-      canvas.drawCircle(Offset(cx - s * 0.003, bodyTop + s * 0.031), s * 0.003,
-          _fill(Colors.white.withValues(alpha: 0.8)));
+        ..quadraticBezierTo(
+          cx,
+          bodyTop + s * 0.060,
+          cx + s * 0.034,
+          bodyTop + s * 0.002,
+        );
+      canvas.drawPath(
+        necklace,
+        _stroke(_gold.withValues(alpha: 0.9), s * 0.006),
+      );
+      canvas.drawCircle(
+        Offset(cx, bodyTop + s * 0.034),
+        s * 0.009,
+        _fill(_gold),
+      );
+      canvas.drawCircle(
+        Offset(cx - s * 0.003, bodyTop + s * 0.031),
+        s * 0.003,
+        _fill(Colors.white.withValues(alpha: 0.8)),
+      );
     } else {
       // ── Erkek / nötr: geniş omuzlu, bisiklet yaka tişört ─────────────────
       final shirt = Path()
         ..moveTo(cx - s * 0.100, bodyTop)
-        ..quadraticBezierTo(cx - s * 0.142, bodyTop + s * 0.002,
-            cx - s * 0.142, bodyTop + s * 0.042)          // geniş, yuvarlak omuz
+        ..quadraticBezierTo(
+          cx - s * 0.142,
+          bodyTop + s * 0.002,
+          cx - s * 0.142,
+          bodyTop + s * 0.042,
+        ) // geniş, yuvarlak omuz
         ..lineTo(cx - s * 0.126, s * 0.788)
         ..lineTo(cx + s * 0.126, s * 0.788)
         ..lineTo(cx + s * 0.142, bodyTop + s * 0.042)
-        ..quadraticBezierTo(cx + s * 0.142, bodyTop + s * 0.002,
-            cx + s * 0.100, bodyTop)
+        ..quadraticBezierTo(
+          cx + s * 0.142,
+          bodyTop + s * 0.002,
+          cx + s * 0.100,
+          bodyTop,
+        )
         ..close();
       canvas.drawPath(shirt, _fill(typeColor));
 
       // Bisiklet yaka (boyun altında koyu bant)
       canvas.drawArc(
         Rect.fromCenter(
-            center: Offset(cx, bodyTop), width: s * 0.080, height: s * 0.056),
-        0, math.pi, false,
+          center: Offset(cx, bodyTop),
+          width: s * 0.080,
+          height: s * 0.056,
+        ),
+        0,
+        math.pi,
+        false,
         _stroke(Color.lerp(typeColor, Colors.black, 0.28)!, s * 0.013),
       );
     }
@@ -688,7 +756,8 @@ class _CharacterPainter extends CustomPainter {
     canvas.drawRect(
       Rect.fromCenter(
         center: Offset(s * _cx, s * 0.475),
-        width: s * 0.068, height: s * 0.080,
+        width: s * 0.068,
+        height: s * 0.080,
       ),
       _fill(_skin),
     );
@@ -720,7 +789,7 @@ class _CharacterPainter extends CustomPainter {
         liftL = 0.0;
         liftR = 0.0;
       }
-      final leftFoot  = Offset(s * 0.400 - walk, s * 0.912 - liftL);
+      final leftFoot = Offset(s * 0.400 - walk, s * 0.912 - liftL);
       final rightFoot = Offset(s * 0.580 + walk, s * 0.912 - liftR);
 
       // Diz: kalça ile ayağın tam orta noktası (düz bacak görünümü).
@@ -733,14 +802,50 @@ class _CharacterPainter extends CustomPainter {
       canvas.drawLine(kneeL, leftFoot, legP);
       canvas.drawLine(hipR, kneeR, legP);
       canvas.drawLine(kneeR, rightFoot, legP);
-      canvas.drawOval(Rect.fromCenter(center: Offset(leftFoot.dx,  leftFoot.dy  + s * 0.022), width: s * 0.11, height: s * 0.044), shoeP);
-      canvas.drawOval(Rect.fromCenter(center: Offset(rightFoot.dx, rightFoot.dy + s * 0.022), width: s * 0.11, height: s * 0.044), shoeP);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(leftFoot.dx, leftFoot.dy + s * 0.022),
+          width: s * 0.11,
+          height: s * 0.044,
+        ),
+        shoeP,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(rightFoot.dx, rightFoot.dy + s * 0.022),
+          width: s * 0.11,
+          height: s * 0.044,
+        ),
+        shoeP,
+      );
     } else {
       // Bacak ucu y=0.900, ayakkabı merkezi y=0.942 → ayakkabı tam bacak ucunun ALTINDA
-      canvas.drawLine(Offset(s * 0.445, s * 0.747), Offset(s * 0.405, s * 0.900), legP);
-      canvas.drawLine(Offset(s * 0.555, s * 0.747), Offset(s * 0.590, s * 0.900), legP);
-      canvas.drawOval(Rect.fromCenter(center: Offset(s * 0.400, s * 0.942), width: s * 0.115, height: s * 0.046), shoeP);
-      canvas.drawOval(Rect.fromCenter(center: Offset(s * 0.592, s * 0.942), width: s * 0.115, height: s * 0.046), shoeP);
+      canvas.drawLine(
+        Offset(s * 0.445, s * 0.747),
+        Offset(s * 0.405, s * 0.900),
+        legP,
+      );
+      canvas.drawLine(
+        Offset(s * 0.555, s * 0.747),
+        Offset(s * 0.590, s * 0.900),
+        legP,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(s * 0.400, s * 0.942),
+          width: s * 0.115,
+          height: s * 0.046,
+        ),
+        shoeP,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(s * 0.592, s * 0.942),
+          width: s * 0.115,
+          height: s * 0.046,
+        ),
+        shoeP,
+      );
     }
   }
 
@@ -761,8 +866,11 @@ class _CharacterPainter extends CustomPainter {
       var lHand = Offset(s * 0.285 - swing, s * 0.660);
       // Sevinç: dış kol yumuşakça havaya kalkar (taşma / zıplama yok).
       if (celebrate > 0) {
-        lHand = Offset.lerp(lHand, Offset(s * 0.230, s * 0.385),
-            Curves.easeInOutCubic.transform(celebrate))!;
+        lHand = Offset.lerp(
+          lHand,
+          Offset(s * 0.230, s * 0.385),
+          Curves.easeInOutCubic.transform(celebrate),
+        )!;
       }
       canvas.drawLine(ls, lHand, armP);
       return;
@@ -774,7 +882,8 @@ class _CharacterPainter extends CustomPainter {
         // hafifçe sağa-sola eğilir (ağırlık hissi).
         final pivot = Offset(s * 0.5, s * 0.675);
         final a = _bookTilt;
-        Offset r(double x, double y) => _rotAround(Offset(s * x, s * y), pivot, a);
+        Offset r(double x, double y) =>
+            _rotAround(Offset(s * x, s * y), pivot, a);
         canvas.drawLine(ls, r(0.285, 0.625), armP);
         canvas.drawLine(r(0.285, 0.625), r(0.295, 0.660), armP);
         canvas.drawLine(rs, r(0.715, 0.625), armP);
@@ -791,7 +900,11 @@ class _CharacterPainter extends CustomPainter {
       case PersonalityType.sakinRuh:
         // Sol el kupa tutuyor
         canvas.drawLine(ls, Offset(s * 0.270, s * 0.625), armP);
-        canvas.drawLine(Offset(s * 0.270, s * 0.625), Offset(s * 0.260, s * 0.645), armP);
+        canvas.drawLine(
+          Offset(s * 0.270, s * 0.625),
+          Offset(s * 0.260, s * 0.645),
+          armP,
+        );
         // Sağ el serbest sarkıyor
         canvas.drawLine(rs, Offset(s * 0.700, s * 0.660), armP);
         break;
@@ -807,7 +920,11 @@ class _CharacterPainter extends CustomPainter {
         // Sağ el çatalı sallıyor (yukarı)
         canvas.drawLine(rs, _gurmeForkHand(s), armP);
         // Sol el tabağı tutuyor — lokmayı fırlatırken yukarı kalkar
-        canvas.drawLine(ls, Offset(s * 0.255, s * 0.625 - s * 0.05 * _plateLift), armP);
+        canvas.drawLine(
+          ls,
+          Offset(s * 0.255, s * 0.625 - s * 0.05 * _plateLift),
+          armP,
+        );
         break;
     }
   }
@@ -846,26 +963,32 @@ class _CharacterPainter extends CustomPainter {
       // Topuz tokası
       canvas.drawArc(
         Rect.fromCircle(center: bunC, radius: bunR * 0.98),
-        math.pi * 0.55, math.pi * 0.45, false,
+        math.pi * 0.55,
+        math.pi * 0.45,
+        false,
         _stroke(typeColor, s * 0.012),
       );
     }
 
     // ── Saç şapkası (clipRect + drawCircle güvenilir dolgu) ──────────────────
     canvas.save();
-    canvas.clipRect(Rect.fromLTRB(
-      cx - r - s * 0.01,
-      headCY - r - s * 0.01,
-      cx + r + s * 0.01,
-      hairlineY,
-    ));
+    canvas.clipRect(
+      Rect.fromLTRB(
+        cx - r - s * 0.01,
+        headCY - r - s * 0.01,
+        cx + r + s * 0.01,
+        hairlineY,
+      ),
+    );
     canvas.drawCircle(Offset(cx, headCY), r, hairP);
     canvas.restore();
 
     // ── Erkek: üstte hafif dokulu / hacimli kısa kesim ───────────────────────
     if (gender == CharacterGender.male) {
       for (final t in const [
-        (-0.62, 0.10, 0.30), (-0.25, 0.16, 0.34), (0.15, 0.17, 0.34),
+        (-0.62, 0.10, 0.30),
+        (-0.25, 0.16, 0.34),
+        (0.15, 0.17, 0.34),
         (0.52, 0.12, 0.30),
       ]) {
         canvas.drawCircle(
@@ -885,33 +1008,48 @@ class _CharacterPainter extends CustomPainter {
       if (isFemale) {
         // Omuz hizasında dışa kıvrılan uçlar
         path.cubicTo(
-          cx + dir * (hairlineX + s * 0.020), headCY,
-          cx + dir * (r + s * 0.040),          headCY + r * 0.55,
-          cx + dir * (r + s * 0.028),          headCY + r * 1.02,
+          cx + dir * (hairlineX + s * 0.020),
+          headCY,
+          cx + dir * (r + s * 0.040),
+          headCY + r * 0.55,
+          cx + dir * (r + s * 0.028),
+          headCY + r * 1.02,
         );
         path.quadraticBezierTo(
-          cx + dir * (r + s * 0.030), headCY + r * 1.22,
-          cx + dir * (r + s * 0.062), headCY + r * 1.20,
+          cx + dir * (r + s * 0.030),
+          headCY + r * 1.22,
+          cx + dir * (r + s * 0.062),
+          headCY + r * 1.20,
         );
         path.quadraticBezierTo(
-          cx + dir * (r + s * 0.030), headCY + r * 1.34,
-          cx + dir * (r + s * 0.002), headCY + r * 1.10,
+          cx + dir * (r + s * 0.030),
+          headCY + r * 1.34,
+          cx + dir * (r + s * 0.002),
+          headCY + r * 1.10,
         );
       } else {
         path.cubicTo(
-          cx + dir * (hairlineX + s * 0.020), headCY,
-          cx + dir * (r + s * 0.042),          headCY + r * 0.55,
-          cx + dir * (r + s * 0.026),          headCY + r * 1.00,
+          cx + dir * (hairlineX + s * 0.020),
+          headCY,
+          cx + dir * (r + s * 0.042),
+          headCY + r * 0.55,
+          cx + dir * (r + s * 0.026),
+          headCY + r * 1.00,
         );
         path.quadraticBezierTo(
-          cx + dir * (r + s * 0.008), headCY + r * 1.16,
-          cx + dir * r,               headCY + r * 0.98,
+          cx + dir * (r + s * 0.008),
+          headCY + r * 1.16,
+          cx + dir * r,
+          headCY + r * 0.98,
         );
       }
       path.cubicTo(
-        cx + dir * r, headCY + r * 0.60,
-        cx + dir * r, headCY - r * 0.05,
-        cx + dir * topX, topY,
+        cx + dir * r,
+        headCY + r * 0.60,
+        cx + dir * r,
+        headCY - r * 0.05,
+        cx + dir * topX,
+        topY,
       );
       path.close();
       return path;
@@ -927,10 +1065,18 @@ class _CharacterPainter extends CustomPainter {
     // ── Kadın: alına yana doğru savrulan perçem ──────────────────────────────
     final bangs = Path()
       ..moveTo(cx - r * 0.95, hairlineY - r * 0.10)
-      ..quadraticBezierTo(cx - r * 0.20, hairlineY + r * 0.24,
-          cx + r * 0.78, hairlineY - r * 0.02)
-      ..quadraticBezierTo(cx + r * 0.10, hairlineY - r * 0.30,
-          cx - r * 0.95, hairlineY - r * 0.10)
+      ..quadraticBezierTo(
+        cx - r * 0.20,
+        hairlineY + r * 0.24,
+        cx + r * 0.78,
+        hairlineY - r * 0.02,
+      )
+      ..quadraticBezierTo(
+        cx + r * 0.10,
+        hairlineY - r * 0.30,
+        cx - r * 0.95,
+        hairlineY - r * 0.10,
+      )
       ..close();
     canvas.drawPath(bangs, hairP);
 
@@ -939,10 +1085,14 @@ class _CharacterPainter extends CustomPainter {
     // kenarlar boyanır (yüzün üstüne çizgi düşmez).
     final rimP = _stroke(_hairRim.withValues(alpha: 0.55), s * 0.007);
     canvas.save();
-    canvas.clipPath(Path()
-      ..fillType = PathFillType.evenOdd
-      ..addRect(Rect.fromLTWH(0, 0, s, s))
-      ..addOval(Rect.fromCircle(center: Offset(cx, headCY), radius: r * 0.995)));
+    canvas.clipPath(
+      Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(Rect.fromLTWH(0, 0, s, s))
+        ..addOval(
+          Rect.fromCircle(center: Offset(cx, headCY), radius: r * 0.995),
+        ),
+    );
     canvas.drawPath(sideHairPath(-1), rimP);
     canvas.drawPath(sideHairPath(1), rimP);
     canvas.drawCircle(bunC, bunR, rimP);
@@ -951,15 +1101,21 @@ class _CharacterPainter extends CustomPainter {
     const a0 = math.pi + 0.4334; // asin(kH)
     canvas.drawArc(
       Rect.fromCircle(center: Offset(cx, headCY), radius: r + s * 0.002),
-      a0, math.pi - 2 * 0.4334, false, rimP,
+      a0,
+      math.pi - 2 * 0.4334,
+      false,
+      rimP,
     );
 
     // ── Küpeler: kulak hizasında küçük parlak noktalar ───────────────────────
     for (final dir in const [-1.0, 1.0]) {
       final e = Offset(cx + dir * (r + s * 0.006), headCY + r * 0.60);
       canvas.drawCircle(e, s * 0.011, _fill(_gold));
-      canvas.drawCircle(e.translate(-s * 0.003, -s * 0.003), s * 0.004,
-          _fill(Colors.white.withValues(alpha: 0.9)));
+      canvas.drawCircle(
+        e.translate(-s * 0.003, -s * 0.003),
+        s * 0.004,
+        _fill(Colors.white.withValues(alpha: 0.9)),
+      );
     }
   }
 
@@ -973,47 +1129,93 @@ class _CharacterPainter extends CustomPainter {
     // ── Kaşlar (her cinsiyet, şekil farklı) ──────────────────────────────────
     // Kadın: ince ve kavisli; erkek: daha kalın ve düz kaş
     final browP = _stroke(
-      isFemale ? _hairWarm.withValues(alpha: 0.95) : _hairDark.withValues(alpha: 0.90),
-      isFemale ? s * 0.009 : (gender == CharacterGender.male ? s * 0.016 : s * 0.012),
+      isFemale
+          ? _hairWarm.withValues(alpha: 0.95)
+          : _hairDark.withValues(alpha: 0.90),
+      isFemale
+          ? s * 0.009
+          : (gender == CharacterGender.male ? s * 0.016 : s * 0.012),
     );
     if (isFemale) {
       // Kadın: kavisli, yüksek kaş
       final leftBrow = Path()
         ..moveTo(cx - s * 0.063, cy - s * 0.040)
-        ..quadraticBezierTo(cx - s * 0.042, cy - s * 0.054, cx - s * 0.022, cy - s * 0.040);
+        ..quadraticBezierTo(
+          cx - s * 0.042,
+          cy - s * 0.054,
+          cx - s * 0.022,
+          cy - s * 0.040,
+        );
       final rightBrow = Path()
         ..moveTo(cx + s * 0.022, cy - s * 0.040)
-        ..quadraticBezierTo(cx + s * 0.042, cy - s * 0.054, cx + s * 0.063, cy - s * 0.040);
+        ..quadraticBezierTo(
+          cx + s * 0.042,
+          cy - s * 0.054,
+          cx + s * 0.063,
+          cy - s * 0.040,
+        );
       canvas.drawPath(leftBrow, browP);
       canvas.drawPath(rightBrow, browP);
     } else {
       // Erkek/nötr: düz, hafif kalın kaş
-      canvas.drawLine(Offset(cx - s * 0.063, cy - s * 0.037), Offset(cx - s * 0.022, cy - s * 0.037), browP);
-      canvas.drawLine(Offset(cx + s * 0.022, cy - s * 0.037), Offset(cx + s * 0.063, cy - s * 0.037), browP);
+      canvas.drawLine(
+        Offset(cx - s * 0.063, cy - s * 0.037),
+        Offset(cx - s * 0.022, cy - s * 0.037),
+        browP,
+      );
+      canvas.drawLine(
+        Offset(cx + s * 0.022, cy - s * 0.037),
+        Offset(cx + s * 0.063, cy - s * 0.037),
+        browP,
+      );
     }
 
     // ── Gözler ───────────────────────────────────────────────────────────────
-    final eyeR = isFemale ? s * 0.018 : s * 0.015; // kadın gözü biraz daha büyük
+    final eyeR = isFemale
+        ? s * 0.018
+        : s * 0.015; // kadın gözü biraz daha büyük
     // Doğal göz kırpma: göz yüksekliği 150 ms içinde 0'a inip açılır.
     final open = _eyeOpen;
     final eyeH = eyeR * 2 * math.max(open, 0.12);
-    canvas.drawOval(Rect.fromCenter(center: Offset(cx - s * 0.042, cy - s * 0.008), width: eyeR * 2, height: eyeH), _fill(_hairDark));
-    canvas.drawOval(Rect.fromCenter(center: Offset(cx + s * 0.042, cy - s * 0.008), width: eyeR * 2, height: eyeH), _fill(_hairDark));
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx - s * 0.042, cy - s * 0.008),
+        width: eyeR * 2,
+        height: eyeH,
+      ),
+      _fill(_hairDark),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx + s * 0.042, cy - s * 0.008),
+        width: eyeR * 2,
+        height: eyeH,
+      ),
+      _fill(_hairDark),
+    );
 
     // Göz parıltısı (göz kapalıyken görünmez)
     if (open > 0.6) {
-      canvas.drawCircle(Offset(cx - s * 0.038, cy - s * 0.014), s * 0.006, _fill(Colors.white.withValues(alpha: 0.8)));
-      canvas.drawCircle(Offset(cx + s * 0.046, cy - s * 0.014), s * 0.006, _fill(Colors.white.withValues(alpha: 0.8)));
+      canvas.drawCircle(
+        Offset(cx - s * 0.038, cy - s * 0.014),
+        s * 0.006,
+        _fill(Colors.white.withValues(alpha: 0.8)),
+      );
+      canvas.drawCircle(
+        Offset(cx + s * 0.046, cy - s * 0.014),
+        s * 0.006,
+        _fill(Colors.white.withValues(alpha: 0.8)),
+      );
     }
 
     // ── Gözlük (sadece entelektüel) ──────────────────────────────────────────
     if (type == PersonalityType.entelektuel) {
-      const frameR  = 0.024;           // yarıçap katsayısı
-      final eyeXL   = cx - s * 0.042;
-      final eyeXR   = cx + s * 0.042;
-      final eyeYG   = cy - s * 0.008;
-      final glassP  = _stroke(_hairDark.withValues(alpha: 0.72), s * 0.012);
-      final trimP   = _stroke(_hairDark.withValues(alpha: 0.50), s * 0.009);
+      const frameR = 0.024; // yarıçap katsayısı
+      final eyeXL = cx - s * 0.042;
+      final eyeXR = cx + s * 0.042;
+      final eyeYG = cy - s * 0.008;
+      final glassP = _stroke(_hairDark.withValues(alpha: 0.72), s * 0.012);
+      final trimP = _stroke(_hairDark.withValues(alpha: 0.50), s * 0.009);
       // Sol ve sağ çerçeve (dolgu yok, sadece kontur)
       canvas.drawCircle(Offset(eyeXL, eyeYG), s * frameR, glassP);
       canvas.drawCircle(Offset(eyeXR, eyeYG), s * frameR, glassP);
@@ -1041,11 +1243,15 @@ class _CharacterPainter extends CustomPainter {
       if (gp < 1.0) {
         final lensR = s * frameR;
         final glintP = _stroke(
-            Colors.white.withValues(alpha: 0.85 * math.sin(math.pi * gp)), s * 0.007);
+          Colors.white.withValues(alpha: 0.85 * math.sin(math.pi * gp)),
+          s * 0.007,
+        );
         for (final ex in [eyeXL, eyeXR]) {
           final c = Offset(ex, eyeYG);
           canvas.save();
-          canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: lensR)));
+          canvas.clipPath(
+            Path()..addOval(Rect.fromCircle(center: c, radius: lensR)),
+          );
           // Çizgi (1,-1) yönünde; (1,1) normali boyunca camı süpürür
           final off = (-1.4 + 2.8 * gp) * lensR / math.sqrt2;
           final mid = c.translate(off, off);
@@ -1062,9 +1268,12 @@ class _CharacterPainter extends CustomPainter {
       void lashes(double ex, double ey, double outward) {
         final top = ey - eyeR * open;
         for (final k in const [0.0, 1.0]) {
-          final start = Offset(ex + outward * eyeR * (0.35 + 0.45 * k), top + eyeR * 0.15 * k);
-          final ctrl  = start.translate(outward * s * 0.006, -s * 0.012);
-          final end   = start.translate(outward * s * 0.016, -s * 0.010);
+          final start = Offset(
+            ex + outward * eyeR * (0.35 + 0.45 * k),
+            top + eyeR * 0.15 * k,
+          );
+          final ctrl = start.translate(outward * s * 0.006, -s * 0.012);
+          final end = start.translate(outward * s * 0.016, -s * 0.010);
           canvas.drawPath(
             Path()
               ..moveTo(start.dx, start.dy)
@@ -1073,6 +1282,7 @@ class _CharacterPainter extends CustomPainter {
           );
         }
       }
+
       lashes(cx - s * 0.042, cy - s * 0.008, -1);
       lashes(cx + s * 0.042, cy - s * 0.008, 1);
     }
@@ -1093,11 +1303,16 @@ class _CharacterPainter extends CustomPainter {
       // Üst dişler
       canvas.save();
       canvas.clipPath(mouth);
-      canvas.drawRect(Rect.fromLTRB(cx - w, y0, cx + w, y0 + s * 0.010),
-          _fill(Colors.white.withValues(alpha: 0.95)));
+      canvas.drawRect(
+        Rect.fromLTRB(cx - w, y0, cx + w, y0 + s * 0.010),
+        _fill(Colors.white.withValues(alpha: 0.95)),
+      );
       // Dil
-      canvas.drawCircle(Offset(cx, y0 + s * 0.034), s * 0.016,
-          _fill(const Color(0xFFE57373)));
+      canvas.drawCircle(
+        Offset(cx, y0 + s * 0.034),
+        s * 0.016,
+        _fill(const Color(0xFFE57373)),
+      );
       canvas.restore();
     } else {
       final smilePath = Path();
@@ -1112,11 +1327,27 @@ class _CharacterPainter extends CustomPainter {
       final blush = Paint()
         ..color = const Color(0xFFFF8A80).withValues(alpha: 0.55)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, s * 0.010);
-      canvas.drawCircle(Offset(cx - s * 0.066, cy + s * 0.022), s * 0.020, blush);
-      canvas.drawCircle(Offset(cx + s * 0.066, cy + s * 0.022), s * 0.020, blush);
+      canvas.drawCircle(
+        Offset(cx - s * 0.066, cy + s * 0.022),
+        s * 0.020,
+        blush,
+      );
+      canvas.drawCircle(
+        Offset(cx + s * 0.066, cy + s * 0.022),
+        s * 0.020,
+        blush,
+      );
     } else {
-      canvas.drawCircle(Offset(cx - s * 0.068, cy + s * 0.022), s * 0.021, _fill(const Color(0xFFFFAA88).withValues(alpha: 0.30)));
-      canvas.drawCircle(Offset(cx + s * 0.068, cy + s * 0.022), s * 0.021, _fill(const Color(0xFFFFAA88).withValues(alpha: 0.30)));
+      canvas.drawCircle(
+        Offset(cx - s * 0.068, cy + s * 0.022),
+        s * 0.021,
+        _fill(const Color(0xFFFFAA88).withValues(alpha: 0.30)),
+      );
+      canvas.drawCircle(
+        Offset(cx + s * 0.068, cy + s * 0.022),
+        s * 0.021,
+        _fill(const Color(0xFFFFAA88).withValues(alpha: 0.30)),
+      );
     }
   }
 
@@ -1130,11 +1361,20 @@ class _CharacterPainter extends CustomPainter {
       return;
     }
     switch (type) {
-      case PersonalityType.entelektuel: _drawBook(canvas, s); break;
-      case PersonalityType.gurme:       _drawForkAndPlate(canvas, s); break;
-      case PersonalityType.sakinRuh:    _drawMug(canvas, s); break;
-      case PersonalityType.maceraperest: _drawHikingStick(canvas, s); break;
-      case PersonalityType.sosyalKelebek: break; // kelebekler accent'ta
+      case PersonalityType.entelektuel:
+        _drawBook(canvas, s);
+        break;
+      case PersonalityType.gurme:
+        _drawForkAndPlate(canvas, s);
+        break;
+      case PersonalityType.sakinRuh:
+        _drawMug(canvas, s);
+        break;
+      case PersonalityType.maceraperest:
+        _drawHikingStick(canvas, s);
+        break;
+      case PersonalityType.sosyalKelebek:
+        break; // kelebekler accent'ta
     }
   }
 
@@ -1153,7 +1393,10 @@ class _CharacterPainter extends CustomPainter {
     final handleBase = _searchRightHand(s);
     final lensC = handleBase.translate(-s * 0.072, -s * 0.062);
     if (fade < 1.0) {
-      canvas.saveLayer(null, Paint()..color = Colors.white.withValues(alpha: fade));
+      canvas.saveLayer(
+        null,
+        Paint()..color = Colors.white.withValues(alpha: fade),
+      );
       _paintMagnifier(canvas, s, handleBase, lensC);
       canvas.restore();
     } else {
@@ -1162,14 +1405,22 @@ class _CharacterPainter extends CustomPainter {
   }
 
   void _paintMagnifier(
-      Canvas canvas, double s, Offset handleBase, Offset lensC) {
+    Canvas canvas,
+    double s,
+    Offset handleBase,
+    Offset lensC,
+  ) {
     final lensR = s * 0.062;
     const wood = Color(0xFF7A5230);
 
     // Sap
     canvas.drawLine(handleBase, lensC, _stroke(wood, s * 0.026));
     // Mercek cam alanı (hafif şeffaf)
-    canvas.drawCircle(lensC, lensR, _fill(Colors.white.withValues(alpha: 0.14)));
+    canvas.drawCircle(
+      lensC,
+      lensR,
+      _fill(Colors.white.withValues(alpha: 0.14)),
+    );
     // Mercek çerçevesi
     canvas.drawCircle(lensC, lensR, _stroke(wood, s * 0.024));
     // Cam yansıması: sabit, yumuşak bir ışık (yanıp sönmez)
@@ -1190,11 +1441,16 @@ class _CharacterPainter extends CustomPainter {
   /// Aksesuarın normal duruştaki yaklaşık merkezi (ölçekleme pivotu).
   Offset _propAnchor(double s) {
     switch (type) {
-      case PersonalityType.entelektuel:   return Offset(s * 0.500, s * 0.675);
-      case PersonalityType.gurme:         return Offset(s * 0.450, s * 0.550);
-      case PersonalityType.sakinRuh:      return Offset(s * 0.252, s * 0.640);
-      case PersonalityType.maceraperest:  return Offset(s * 0.270, s * 0.780);
-      case PersonalityType.sosyalKelebek: return Offset(s * 0.500, s * 0.600);
+      case PersonalityType.entelektuel:
+        return Offset(s * 0.500, s * 0.675);
+      case PersonalityType.gurme:
+        return Offset(s * 0.450, s * 0.550);
+      case PersonalityType.sakinRuh:
+        return Offset(s * 0.252, s * 0.640);
+      case PersonalityType.maceraperest:
+        return Offset(s * 0.270, s * 0.780);
+      case PersonalityType.sosyalKelebek:
+        return Offset(s * 0.500, s * 0.600);
     }
   }
 
@@ -1205,16 +1461,28 @@ class _CharacterPainter extends CustomPainter {
     if (opacity <= 0.01) return;
     final anchor = _propAnchor(s);
     final k = 1.0 - 0.08 * t; // çok hafif küçülme, yerinde (öteleme yok)
-    canvas.saveLayer(null, Paint()..color = Colors.white.withValues(alpha: opacity));
+    canvas.saveLayer(
+      null,
+      Paint()..color = Colors.white.withValues(alpha: opacity),
+    );
     canvas.translate(anchor.dx, anchor.dy);
     canvas.scale(k, k);
     canvas.translate(-anchor.dx, -anchor.dy);
     switch (type) {
-      case PersonalityType.entelektuel:  _drawBook(canvas, s); break;
-      case PersonalityType.gurme:        _drawForkAndPlate(canvas, s); break;
-      case PersonalityType.sakinRuh:     _drawMug(canvas, s); break;
-      case PersonalityType.maceraperest: _drawHikingStick(canvas, s); break;
-      case PersonalityType.sosyalKelebek: break;
+      case PersonalityType.entelektuel:
+        _drawBook(canvas, s);
+        break;
+      case PersonalityType.gurme:
+        _drawForkAndPlate(canvas, s);
+        break;
+      case PersonalityType.sakinRuh:
+        _drawMug(canvas, s);
+        break;
+      case PersonalityType.maceraperest:
+        _drawHikingStick(canvas, s);
+        break;
+      case PersonalityType.sosyalKelebek:
+        break;
     }
     canvas.restore();
   }
@@ -1243,7 +1511,8 @@ class _CharacterPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndCorners(
         Rect.fromLTRB(bL, bT, cx - s * 0.010, bB),
-        topLeft: const Radius.circular(3), bottomLeft: const Radius.circular(3),
+        topLeft: const Radius.circular(3),
+        bottomLeft: const Radius.circular(3),
       ),
       _fill(_white),
     );
@@ -1251,25 +1520,38 @@ class _CharacterPainter extends CustomPainter {
     final lineP = _stroke(const Color(0xFFCCBBAA), s * 0.010);
     for (var i = 1; i <= 3; i++) {
       final y = bT + (bB - bT) * i / 4.0;
-      canvas.drawLine(Offset(bL + s * 0.020, y), Offset(cx - s * 0.022, y), lineP);
+      canvas.drawLine(
+        Offset(bL + s * 0.020, y),
+        Offset(cx - s * 0.022, y),
+        lineP,
+      );
     }
 
     // Sağ sayfa
     canvas.drawRRect(
       RRect.fromRectAndCorners(
         Rect.fromLTRB(cx + s * 0.010, bT, bR, bB),
-        topRight: const Radius.circular(3), bottomRight: const Radius.circular(3),
+        topRight: const Radius.circular(3),
+        bottomRight: const Radius.circular(3),
       ),
       _fill(const Color(0xFFF5EDD8)),
     );
     for (var i = 1; i <= 3; i++) {
       final y = bT + (bB - bT) * i / 4.0;
-      canvas.drawLine(Offset(cx + s * 0.022, y), Offset(bR - s * 0.020, y), lineP);
+      canvas.drawLine(
+        Offset(cx + s * 0.022, y),
+        Offset(bR - s * 0.020, y),
+        lineP,
+      );
     }
 
     // Sırt
     canvas.drawRect(
-      Rect.fromCenter(center: Offset(cx, (bT + bB) / 2), width: s * 0.022, height: bB - bT),
+      Rect.fromCenter(
+        center: Offset(cx, (bT + bB) / 2),
+        width: s * 0.022,
+        height: bB - bT,
+      ),
       _fill(_bookSpine),
     );
   }
@@ -1296,16 +1578,32 @@ class _CharacterPainter extends CustomPainter {
     final lift = s * 0.05 * _plateLift;
     final plateC = Offset(s * 0.255, s * 0.645 - lift);
     canvas.drawCircle(plateC, s * 0.090, _fill(const Color(0xFFF0F0F0)));
-    canvas.drawCircle(plateC, s * 0.090, _stroke(const Color(0xFFCCCCCC), s * 0.012));
+    canvas.drawCircle(
+      plateC,
+      s * 0.090,
+      _stroke(const Color(0xFFCCCCCC), s * 0.012),
+    );
     // Küçük yemekler tabakta kalır
-    canvas.drawCircle(Offset(plateC.dx + s * 0.030, plateC.dy + s * 0.018), s * 0.022, _fill(typeColor.withValues(alpha: 0.5)));
-    canvas.drawCircle(Offset(plateC.dx - s * 0.028, plateC.dy + s * 0.018), s * 0.018, _fill(typeColor.withValues(alpha: 0.4)));
+    canvas.drawCircle(
+      Offset(plateC.dx + s * 0.030, plateC.dy + s * 0.018),
+      s * 0.022,
+      _fill(typeColor.withValues(alpha: 0.5)),
+    );
+    canvas.drawCircle(
+      Offset(plateC.dx - s * 0.028, plateC.dy + s * 0.018),
+      s * 0.018,
+      _fill(typeColor.withValues(alpha: 0.4)),
+    );
 
     // Ana lokma: parabolik yörüngeyle havaya fırlar, dönerek tabağa düşer
     final restFood = Offset(plateC.dx, s * 0.645 - s * 0.012);
     final u = _morselFlight;
     if (u == null) {
-      canvas.drawCircle(Offset(plateC.dx, plateC.dy - s * 0.012), s * 0.038, _fill(typeColor.withValues(alpha: 0.7)));
+      canvas.drawCircle(
+        Offset(plateC.dx, plateC.dy - s * 0.012),
+        s * 0.038,
+        _fill(typeColor.withValues(alpha: 0.7)),
+      );
     } else {
       final y0 = restFood.dy - s * 0.05; // fırlatıldığı an tabak yukarıdaydı
       final y1 = restFood.dy;
@@ -1315,11 +1613,19 @@ class _CharacterPainter extends CustomPainter {
       canvas.translate(x, y);
       canvas.rotate(u * 1.5 * math.pi);
       canvas.drawOval(
-        Rect.fromCenter(center: Offset.zero, width: s * 0.080, height: s * 0.064),
+        Rect.fromCenter(
+          center: Offset.zero,
+          width: s * 0.080,
+          height: s * 0.064,
+        ),
         _fill(typeColor.withValues(alpha: 0.75)),
       );
       // Dönüşün görünmesi için küçük parlak nokta
-      canvas.drawCircle(Offset(s * 0.018, -s * 0.012), s * 0.008, _fill(Colors.white.withValues(alpha: 0.7)));
+      canvas.drawCircle(
+        Offset(s * 0.018, -s * 0.012),
+        s * 0.008,
+        _fill(Colors.white.withValues(alpha: 0.7)),
+      );
       canvas.restore();
     }
   }
@@ -1339,14 +1645,24 @@ class _CharacterPainter extends CustomPainter {
 
     // İçecek yüzeyi
     canvas.drawOval(
-      Rect.fromCenter(center: Offset(mugC.dx, mugC.dy - mH * 0.36), width: mW * 0.82, height: mH * 0.22),
+      Rect.fromCenter(
+        center: Offset(mugC.dx, mugC.dy - mH * 0.36),
+        width: mW * 0.82,
+        height: mH * 0.22,
+      ),
       _fill(typeColor.withValues(alpha: 0.55)),
     );
 
     // Kulp
     canvas.drawArc(
-      Rect.fromCenter(center: Offset(mugC.dx + mW * 0.62, mugC.dy), width: mW * 0.65, height: mH * 0.60),
-      -math.pi / 2, math.pi, false,
+      Rect.fromCenter(
+        center: Offset(mugC.dx + mW * 0.62, mugC.dy),
+        width: mW * 0.65,
+        height: mH * 0.60,
+      ),
+      -math.pi / 2,
+      math.pi,
+      false,
       _stroke(const Color(0xFFDDDDDD), s * 0.020),
     );
 
@@ -1358,17 +1674,24 @@ class _CharacterPainter extends CustomPainter {
     for (var i = 0; i < 2; i++) {
       final baseX = mugC.dx + (i == 0 ? -s * 0.018 : s * 0.018);
       Offset pt(double f) => Offset(
-            baseX + math.sin(f * 3 * math.pi - time * 3.0 + i * 1.7) *
-                s * 0.014 * (0.5 + f),
-            topY - f * h,
-          );
+        baseX +
+            math.sin(f * 3 * math.pi - time * 3.0 + i * 1.7) *
+                s *
+                0.014 *
+                (0.5 + f),
+        topY - f * h,
+      );
       for (var k = 0; k < segs; k++) {
         final f0 = k / segs, f1 = (k + 1) / segs;
         final opacity = 1.0 - f1; // tabanda ~1.0, tepede 0
         if (opacity <= 0.01) continue;
         canvas.drawLine(
-          pt(f0), pt(f1),
-          _stroke(Colors.white.withValues(alpha: opacity), s * 0.013 * (1 - 0.4 * f0)),
+          pt(f0),
+          pt(f1),
+          _stroke(
+            Colors.white.withValues(alpha: opacity),
+            s * 0.013 * (1 - 0.4 * f0),
+          ),
         );
       }
     }
@@ -1388,7 +1711,11 @@ class _CharacterPainter extends CustomPainter {
       _stroke(const Color(0xFF8B5E3C), s * 0.022),
     );
     // Metal uç
-    canvas.drawCircle(Offset(tipX, tipY), s * 0.013, _fill(const Color(0xFF555555)));
+    canvas.drawCircle(
+      Offset(tipX, tipY),
+      s * 0.013,
+      _fill(const Color(0xFF555555)),
+    );
   }
 
   // ── Animasyonlu aksesuarlar ────────────────────────────────────────────────
@@ -1428,24 +1755,26 @@ class _CharacterPainter extends CustomPainter {
     final opacity = ((1.0 - anim) / 0.15).clamp(0.0, 1.0);
     if (opacity < 0.02) return;
 
-    const domeRed   = Color(0xFFE53935); // kırmızı panel
+    const domeRed = Color(0xFFE53935); // kırmızı panel
     const domeWhite = Color(0xFFF5F5F5); // beyaz panel
     const numPanels = 6;
 
     final domeCY = s * _domeCY; // kubbenin alt merkezi (ip bağlantı hizası)
-    final domeR  = s * _domeR;  // yarıçap — tamamı dairesel çerçeve içinde
+    final domeR = s * _domeR; // yarıçap — tamamı dairesel çerçeve içinde
 
     // ── 6 dilimli kubbe ───────────────────────────────────────────────────────
     // sweepAngle pozitif → saat yönü → sol(π)→ tepe(3π/2)→ sağ(0): ÜST YAY ✓
     for (var i = 0; i < numPanels; i++) {
       final pStart = math.pi + i * (math.pi / numPanels);
       final pSweep = math.pi / numPanels;
-      final color  = (i % 2 == 0) ? domeRed : domeWhite;
+      final color = (i % 2 == 0) ? domeRed : domeWhite;
 
       final p = Path()..moveTo(cx, domeCY);
       p.arcTo(
         Rect.fromCircle(center: Offset(cx, domeCY), radius: domeR),
-        pStart, pSweep, false,
+        pStart,
+        pSweep,
+        false,
       );
       p.close();
       canvas.drawPath(p, _fill(color.withValues(alpha: opacity * 0.92)));
@@ -1454,7 +1783,9 @@ class _CharacterPainter extends CustomPainter {
     // Dış hat
     canvas.drawArc(
       Rect.fromCircle(center: Offset(cx, domeCY), radius: domeR),
-      math.pi, math.pi, false, // sol → tepe → sağ (pozitif sweep)
+      math.pi,
+      math.pi,
+      false, // sol → tepe → sağ (pozitif sweep)
       _stroke(_hairDark.withValues(alpha: opacity * 0.35), s * 0.009),
     );
 
@@ -1482,12 +1813,36 @@ class _CharacterPainter extends CustomPainter {
     );
     const hY = 0.555; // göğüs / harness hizası
 
-    canvas.drawLine(Offset(cx - domeR,        domeCY), Offset(s * 0.378, s * hY), stringP);
-    canvas.drawLine(Offset(cx - domeR * 0.52, domeCY), Offset(s * 0.442, s * hY), stringP);
-    canvas.drawLine(Offset(cx - domeR * 0.08, domeCY), Offset(s * 0.492, s * hY), stringP);
-    canvas.drawLine(Offset(cx + domeR * 0.08, domeCY), Offset(s * 0.508, s * hY), stringP);
-    canvas.drawLine(Offset(cx + domeR * 0.52, domeCY), Offset(s * 0.558, s * hY), stringP);
-    canvas.drawLine(Offset(cx + domeR,        domeCY), Offset(s * 0.622, s * hY), stringP);
+    canvas.drawLine(
+      Offset(cx - domeR, domeCY),
+      Offset(s * 0.378, s * hY),
+      stringP,
+    );
+    canvas.drawLine(
+      Offset(cx - domeR * 0.52, domeCY),
+      Offset(s * 0.442, s * hY),
+      stringP,
+    );
+    canvas.drawLine(
+      Offset(cx - domeR * 0.08, domeCY),
+      Offset(s * 0.492, s * hY),
+      stringP,
+    );
+    canvas.drawLine(
+      Offset(cx + domeR * 0.08, domeCY),
+      Offset(s * 0.508, s * hY),
+      stringP,
+    );
+    canvas.drawLine(
+      Offset(cx + domeR * 0.52, domeCY),
+      Offset(s * 0.558, s * hY),
+      stringP,
+    );
+    canvas.drawLine(
+      Offset(cx + domeR, domeCY),
+      Offset(s * 0.622, s * hY),
+      stringP,
+    );
   }
 
   void _drawButterflies(Canvas canvas, double s) {
@@ -1522,13 +1877,45 @@ class _CharacterPainter extends CustomPainter {
   void _butterfly(Canvas canvas, Offset center, double r, Color color) {
     final p = _fill(color);
     // Üst kanatlar
-    canvas.drawOval(Rect.fromCenter(center: Offset(center.dx - r, center.dy - r * 0.45), width: r * 1.35, height: r), p);
-    canvas.drawOval(Rect.fromCenter(center: Offset(center.dx + r, center.dy - r * 0.45), width: r * 1.35, height: r), p);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(center.dx - r, center.dy - r * 0.45),
+        width: r * 1.35,
+        height: r,
+      ),
+      p,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(center.dx + r, center.dy - r * 0.45),
+        width: r * 1.35,
+        height: r,
+      ),
+      p,
+    );
     // Alt kanatlar (daha küçük)
-    canvas.drawOval(Rect.fromCenter(center: Offset(center.dx - r * 0.7, center.dy + r * 0.30), width: r * 0.90, height: r * 0.65), _fill(color.withValues(alpha: color.a * 0.65)));
-    canvas.drawOval(Rect.fromCenter(center: Offset(center.dx + r * 0.7, center.dy + r * 0.30), width: r * 0.90, height: r * 0.65), _fill(color.withValues(alpha: color.a * 0.65)));
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(center.dx - r * 0.7, center.dy + r * 0.30),
+        width: r * 0.90,
+        height: r * 0.65,
+      ),
+      _fill(color.withValues(alpha: color.a * 0.65)),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(center.dx + r * 0.7, center.dy + r * 0.30),
+        width: r * 0.90,
+        height: r * 0.65,
+      ),
+      _fill(color.withValues(alpha: color.a * 0.65)),
+    );
     // Gövde
-    canvas.drawCircle(center, r * 0.13, _fill(_hairDark.withValues(alpha: 0.55)));
+    canvas.drawCircle(
+      center,
+      r * 0.13,
+      _fill(_hairDark.withValues(alpha: 0.55)),
+    );
   }
 
   void _drawIdeaBubbles(Canvas canvas, double s) {
@@ -1565,10 +1952,15 @@ class _CharacterPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _CharacterPainter old) =>
-      old.anim != anim || old.type != type || old.gender != gender ||
-      old.landed != landed || old.searchMode != searchMode ||
+      old.anim != anim ||
+      old.type != type ||
+      old.gender != gender ||
+      old.landed != landed ||
+      old.searchMode != searchMode ||
       old.pickup != pickup ||
-      old.showBackground != showBackground || old.time != time ||
-      old.walkAmount != walkAmount || old.celebrate != celebrate ||
+      old.showBackground != showBackground ||
+      old.time != time ||
+      old.walkAmount != walkAmount ||
+      old.celebrate != celebrate ||
       old.highFive != highFive;
 }

@@ -49,7 +49,7 @@ class ProfilePage extends ConsumerWidget {
     // Toplam alınan beğeni
     final totalLikes = myReviews.fold(0, (sum, r) => sum + r.likeCount);
 
-    final savedVenues     = ref.watch(savedVenuesProvider);
+    final savedVenues = ref.watch(savedVenuesProvider);
     final navigatedVenues = ref.watch(navigatedVenuesProvider);
 
     // Kaydedilenler (1) / Tarifi Alınanlar (2) sekmeleri için ortak veri.
@@ -64,7 +64,8 @@ class ProfilePage extends ConsumerWidget {
     );
     // Harita görünümü: sekmede en az bir mekan varsa. Boş sekmede her
     // zaman liste düzenindeki "henüz mekan yok" mesajı gösterilir.
-    final isMapMode = isVenueTab &&
+    final isMapMode =
+        isVenueTab &&
         tabVenues.isNotEmpty &&
         ref.watch(venueCollectionMapModeProvider);
     // ÖNEMLİ: Ana sekmeler IndexedStack içinde — Profil sekmesi başka bir
@@ -81,8 +82,7 @@ class ProfilePage extends ConsumerWidget {
       friendsCount: connections.length,
       totalLikes: totalLikes,
     );
-    void onTabChanged(int i) =>
-        ref.read(profileTabProvider.notifier).state = i;
+    void onTabChanged(int i) => ref.read(profileTabProvider.notifier).state = i;
 
     return Scaffold(
       body: SafeArea(
@@ -146,16 +146,21 @@ class ProfilePage extends ConsumerWidget {
                             right: 0,
                             bottom: 0,
                             child: Container(
-                              padding: const EdgeInsets.only(top: 14, bottom: 6),
+                              padding: const EdgeInsets.only(
+                                top: 14,
+                                bottom: 6,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
                                   colors: [
-                                    context.colors.scaffold
-                                        .withValues(alpha: 0),
-                                    context.colors.scaffold
-                                        .withValues(alpha: 0.95),
+                                    context.colors.scaffold.withValues(
+                                      alpha: 0,
+                                    ),
+                                    context.colors.scaffold.withValues(
+                                      alpha: 0.95,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -204,7 +209,7 @@ class _ProfileHeader extends ConsumerWidget {
                 titleCaseName(user?.name ?? ''),
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -215,8 +220,7 @@ class _ProfileHeader extends ConsumerWidget {
                   size: 26,
                 ),
                 onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                      builder: (_) => const ProfileMenuPage()),
+                  MaterialPageRoute(builder: (_) => const ProfileMenuPage()),
                 ),
                 padding: EdgeInsets.zero,
               ),
@@ -248,7 +252,10 @@ class _ProfileHeader extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: Emerald.base,
                           shape: BoxShape.circle,
-                          border: Border.all(color: context.colors.card, width: 2),
+                          border: Border.all(
+                            color: context.colors.card,
+                            width: 2,
+                          ),
                         ),
                         child: const Icon(
                           Iconsax.edit_2,
@@ -313,7 +320,7 @@ class _Stat extends StatelessWidget {
           '$value',
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -442,7 +449,11 @@ class _ReviewsGrid extends ConsumerWidget {
 
   const _ReviewsGrid({required this.reviews});
 
-  void _confirmDelete(BuildContext context, WidgetRef ref, VenueReviewModel review) {
+  void _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    VenueReviewModel review,
+  ) {
     final uid = ref.read(currentUserProvider)?.uid;
     showAppAlert(
       context: context,
@@ -471,15 +482,14 @@ class _ReviewsGrid extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Iconsax.gallery,
-                size: 48,
-                color: context.colors.hint,
-              ),
+              Icon(Iconsax.gallery, size: 48, color: context.colors.hint),
               SizedBox(height: 12),
               Text(
                 'profile.no_reviews'.tr(),
-                style: TextStyle(fontSize: 14, color: context.colors.textSecondary),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: context.colors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -496,69 +506,71 @@ class _ReviewsGrid extends ConsumerWidget {
         SliverPadding(
           padding: const EdgeInsets.all(2),
           sliver: SliverGrid.builder(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 2,
-        mainAxisSpacing: 2,
-      ),
-      itemCount: reviews.length,
-      itemBuilder: (context, i) {
-        final review = reviews[i];
-        // Sadece kullanıcının kendi eklediği fotoğraf gösterilir — mekanın
-        // genel/stok fotoğrafı fallback olarak KULLANILMAZ. Aksi halde aynı
-        // mekana birden fazla yorum yapıldığında profilde aynı fotoğraf
-        // tekrar tekrar görünüyordu (ki bu fotoğraf kullanıcıya ait değildi).
-        final imgUrl = review.photoUrl;
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            GestureDetector(
-              // Hücreye dokununca bu mekanın tüm yorumlarını gösteren
-              // VenueDetailPage açılır (tek bir yorum değil).
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => VenueDetailPage(
-                    placeId: review.placeId,
-                    venueName: review.venueName,
-                    venueAddress: review.venueAddress,
-                    venuePhotoUrl: review.displayPhotoUrl,
-                    lat: review.lat,
-                    lng: review.lng,
-                  ),
-                ),
-              ),
-              onLongPress: () => _confirmDelete(context, ref, review),
-              child: imgUrl != null
-                  ? CachedNetworkImage(
-                      imageUrl: imgUrl,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => Container(color: context.colors.border),
-                      errorWidget: (_, _, _) => _ReviewPlaceholderTile(review: review),
-                    )
-                  : _ReviewPlaceholderTile(review: review),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 2,
+              mainAxisSpacing: 2,
             ),
-            Positioned(
-              top: 4,
-              right: 4,
-              child: GestureDetector(
-                onTap: () => _confirmDelete(context, ref, review),
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.45),
-                    shape: BoxShape.circle,
+            itemCount: reviews.length,
+            itemBuilder: (context, i) {
+              final review = reviews[i];
+              // Sadece kullanıcının kendi eklediği fotoğraf gösterilir — mekanın
+              // genel/stok fotoğrafı fallback olarak KULLANILMAZ. Aksi halde aynı
+              // mekana birden fazla yorum yapıldığında profilde aynı fotoğraf
+              // tekrar tekrar görünüyordu (ki bu fotoğraf kullanıcıya ait değildi).
+              final imgUrl = review.photoUrl;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  GestureDetector(
+                    // Hücreye dokununca bu mekanın tüm yorumlarını gösteren
+                    // VenueDetailPage açılır (tek bir yorum değil).
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => VenueDetailPage(
+                          placeId: review.placeId,
+                          venueName: review.venueName,
+                          venueAddress: review.venueAddress,
+                          venuePhotoUrl: review.displayPhotoUrl,
+                          lat: review.lat,
+                          lng: review.lng,
+                        ),
+                      ),
+                    ),
+                    onLongPress: () => _confirmDelete(context, ref, review),
+                    child: imgUrl != null
+                        ? CachedNetworkImage(
+                            imageUrl: imgUrl,
+                            fit: BoxFit.cover,
+                            placeholder: (_, _) =>
+                                Container(color: context.colors.border),
+                            errorWidget: (_, _, _) =>
+                                _ReviewPlaceholderTile(review: review),
+                          )
+                        : _ReviewPlaceholderTile(review: review),
                   ),
-                  child: const Icon(
-                    Iconsax.note_remove,
-                    size: 14,
-                    color: Colors.white,
+                  Positioned(
+                    top: 4,
+                    right: 4,
+                    child: GestureDetector(
+                      onTap: () => _confirmDelete(context, ref, review),
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.45),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Iconsax.note_remove,
+                          size: 14,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+                ],
+              );
+            },
           ),
         ),
         if (showFooter)
@@ -604,7 +616,7 @@ class _ReviewsGrowHint extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),
@@ -676,8 +688,9 @@ class _ReviewPlaceholderTile extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   Colors.transparent,
-                  (isDark ? Colors.black : Colors.white)
-                      .withValues(alpha: isDark ? 0.45 : 0.55),
+                  (isDark ? Colors.black : Colors.white).withValues(
+                    alpha: isDark ? 0.45 : 0.55,
+                  ),
                 ],
               ),
             ),
@@ -693,7 +706,7 @@ class _ReviewPlaceholderTile extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Emerald.deep.withValues(alpha: 0.35),
+                      color: Colors.black.withValues(alpha: 0.10),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -711,8 +724,8 @@ class _ReviewPlaceholderTile extends StatelessWidget {
                 child: Text(
                   review.venueName,
                   style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white : context.colors.textPrimary,
                   ),
                   maxLines: 2,
@@ -849,16 +862,23 @@ class _SavedVenuesList extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   GestureDetector(
-                    onTap: () =>
-                        ref.read(savedVenuesProvider.notifier).toggle(venues[i]),
-                    child: Icon(Iconsax.save_add,
-                        color: context.colors.primary, size: 22),
+                    onTap: () => ref
+                        .read(savedVenuesProvider.notifier)
+                        .toggle(venues[i]),
+                    child: Icon(
+                      Iconsax.save_add,
+                      color: context.colors.primary,
+                      size: 22,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   GestureDetector(
                     onTap: () => launchVenueDirections(venues[i]),
-                    child: Icon(Iconsax.routing,
-                        color: context.colors.primary, size: 22),
+                    child: Icon(
+                      Iconsax.routing,
+                      color: context.colors.primary,
+                      size: 22,
+                    ),
                   ),
                 ],
               ),
@@ -923,8 +943,10 @@ class _NavigatedVenuesList extends ConsumerWidget {
                     GestureDetector(
                       onTap: () => showAddReviewSheet(context, ref, place),
                       child: Container(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: context.colors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
@@ -932,15 +954,19 @@ class _NavigatedVenuesList extends ConsumerWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Iconsax.message_add_1,
-                                size: 13, color: context.colors.primary),
+                            Icon(
+                              Iconsax.message_add_1,
+                              size: 13,
+                              color: context.colors.primary,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               'profile.add_review'.tr(),
                               style: TextStyle(
-                                  fontSize: 12,
-                                  color: context.colors.primary,
-                                  fontWeight: FontWeight.w600),
+                                fontSize: 12,
+                                color: context.colors.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ],
                         ),
@@ -949,8 +975,11 @@ class _NavigatedVenuesList extends ConsumerWidget {
                     const SizedBox(width: 10),
                     GestureDetector(
                       onTap: () => launchVenueDirections(place),
-                      child: Icon(Iconsax.routing,
-                          color: context.colors.primary, size: 22),
+                      child: Icon(
+                        Iconsax.routing,
+                        color: context.colors.primary,
+                        size: 22,
+                      ),
                     ),
                   ],
                 ),
@@ -990,90 +1019,92 @@ class _VenueTile extends StatelessWidget {
       child: InkWell(
         onTap: () => openVenueDetail(context, place),
         child: Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: context.colors.border),
-      ),
-      child: Row(
-        children: [
-          // Mekan fotoğrafı — kayıtlı foto yoksa, yüklenirken veya
-          // yüklenemezse tipin ikonlu kutusu (restoran → çatal-bıçak vb.).
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: place.photoUrl != null
-                ? CachedNetworkImage(
-                    imageUrl: place.photoUrl!,
-                    width: 52,
-                    height: 52,
-                    fit: BoxFit.cover,
-                    placeholder: (_, _) => _PlaceholderBox(place),
-                    errorWidget: (_, _, _) => _PlaceholderBox(place),
-                  )
-                : _PlaceholderBox(place),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: context.colors.border),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  place.name,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.textPrimary,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (place.vicinity != null)
-                  Text(
-                    place.vicinity!,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: context.colors.textSecondary,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                const SizedBox(height: 2),
-                Row(
+          child: Row(
+            children: [
+              // Mekan fotoğrafı — kayıtlı foto yoksa, yüklenirken veya
+              // yüklenemezse tipin ikonlu kutusu (restoran → çatal-bıçak vb.).
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: place.photoUrl != null
+                    ? CachedNetworkImage(
+                        imageUrl: place.photoUrl!,
+                        width: 52,
+                        height: 52,
+                        fit: BoxFit.cover,
+                        placeholder: (_, _) => _PlaceholderBox(place),
+                        errorWidget: (_, _, _) => _PlaceholderBox(place),
+                      )
+                    : _PlaceholderBox(place),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: VenueTypeBadge(style: VenueTypeStyle.of(place)),
-                    ),
-                    if (showRating && place.rating != null) ...[
-                      const SizedBox(width: 6),
-                      RatingBarIndicator(
-                        rating: place.rating!,
-                        itemBuilder: (context, _) => const Icon(
-                          Icons.star_rounded,
-                          color: Color(0xFFFFB800),
-                        ),
-                        itemCount: 5,
-                        itemSize: 10,
-                        unratedColor: Colors.grey.withValues(alpha: 0.3),
+                    Text(
+                      place.name,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.textPrimary,
                       ),
-                      const SizedBox(width: 4),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (place.vicinity != null)
                       Text(
-                        place.ratingText,
+                        place.vicinity!,
                         style: TextStyle(
                           fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: context.colors.textPrimary,
+                          color: context.colors.textSecondary,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ],
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: VenueTypeBadge(
+                            style: VenueTypeStyle.of(place),
+                          ),
+                        ),
+                        if (showRating && place.rating != null) ...[
+                          const SizedBox(width: 6),
+                          RatingBarIndicator(
+                            rating: place.rating!,
+                            itemBuilder: (context, _) => const Icon(
+                              Icons.star_rounded,
+                              color: Color(0xFFFFB800),
+                            ),
+                            itemCount: 5,
+                            itemSize: 10,
+                            unratedColor: Colors.grey.withValues(alpha: 0.3),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            place.ratingText,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: context.colors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 8),
+              trailing,
+            ],
           ),
-          const SizedBox(width: 8),
-          trailing,
-        ],
-      ),
         ),
       ),
     );
@@ -1109,10 +1140,7 @@ class _EmptyTab extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             message,
-            style: TextStyle(
-              fontSize: 14,
-              color: context.colors.textSecondary,
-            ),
+            style: TextStyle(fontSize: 14, color: context.colors.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],
@@ -1197,7 +1225,7 @@ class _PersonalityTypeTile extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
                       ),

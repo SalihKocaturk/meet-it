@@ -29,7 +29,7 @@ class PollManagementPage extends StatelessWidget {
           'poll.manage_title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -145,9 +145,9 @@ class _PollManagementBodyState extends ConsumerState<PollManagementBody> {
   /// Seçenekler kaydedilenlerden, gidilenlerden, geçmiş aramalardan,
   /// Google aramasından ya da serbest metinden eklenebilir.
   void _openComposer() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const PollComposerPage()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const PollComposerPage()));
   }
 }
 
@@ -195,7 +195,7 @@ class _FilterTabs extends StatelessWidget {
                       labels[i],
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: i == index
                             ? Colors.white
@@ -258,7 +258,7 @@ class _PollCard extends StatelessWidget {
                           context.locale.languageCode,
                         ).format(poll.createdAt!),
                         style: TextStyle(
-                          fontSize: 11.5,
+                          fontSize: 12,
                           color: context.colors.textSecondary,
                         ),
                       ),
@@ -278,7 +278,7 @@ class _PollCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     height: 1.3,
                     color: context.colors.textPrimary,
                   ),
@@ -300,7 +300,7 @@ class _PollCard extends StatelessWidget {
                   Text(
                     'poll.no_votes_yet'.tr(),
                     style: TextStyle(
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: context.colors.textSecondary,
                     ),
@@ -313,7 +313,7 @@ class _PollCard extends StatelessWidget {
                           'poll.leader'.tr(),
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             letterSpacing: 0.3,
                             color: context.colors.textSecondary,
                           ),
@@ -327,7 +327,7 @@ class _PollCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.accentStrong,
                           ),
                         ),
@@ -386,7 +386,7 @@ class _EmptyState extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 15,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -426,7 +426,7 @@ class _CreatePollButton extends StatelessWidget {
           'poll.create_new'.tr(),
           style: const TextStyle(
             fontSize: 14,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: Colors.white,
           ),
         ),

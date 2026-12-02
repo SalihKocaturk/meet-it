@@ -33,8 +33,10 @@ class CompatRevealPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final me = ref.watch(currentUserProvider);
     final tr = context.locale.languageCode == 'tr';
-    final inviterName =
-        titleCaseName(inviter.name.split(' ').first, turkish: tr);
+    final inviterName = titleCaseName(
+      inviter.name.split(' ').first,
+      turkish: tr,
+    );
     final myType = me?.personalityProfile?.dominantType;
     final theirType = inviter.personalityProfile?.dominantType;
 
@@ -96,7 +98,7 @@ class CompatRevealPage extends ConsumerWidget {
                   '%${v.round()}',
                   style: const TextStyle(
                     fontSize: 72,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w600,
                     color: Emerald.light,
                     letterSpacing: -2,
                     fontFeatures: [FontFeature.tabularFigures()],
@@ -108,7 +110,7 @@ class CompatRevealPage extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),
@@ -119,16 +121,16 @@ class CompatRevealPage extends ConsumerWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _TypeChip(label: '${myType.emoji} ${myType.displayName}'),
-                    _TypeChip(
-                      label: '${theirType.emoji} ${theirType.displayName}',
-                    ),
+                    _TypeChip(label: myType.displayName),
+                    _TypeChip(label: theirType.displayName),
                   ],
                 ),
               ],
               const Spacer(),
               Text(
-                'invite.reveal_friends_now'.tr(namedArgs: {'name': inviterName}),
+                'invite.reveal_friends_now'.tr(
+                  namedArgs: {'name': inviterName},
+                ),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 13, color: Colors.white54),
               ),
@@ -156,7 +158,7 @@ class CompatRevealPage extends ConsumerWidget {
                     'invite.reveal_cta'.tr(),
                     style: const TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
                   ),
@@ -182,13 +184,15 @@ class CompatRevealPage extends ConsumerWidget {
                       'duo.share_entry'.tr(),
                       style: const TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: Emerald.pale,
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
                       backgroundColor: Emerald.base.withValues(alpha: 0.15),
-                      side: BorderSide(color: Emerald.base.withValues(alpha: 0.45)),
+                      side: BorderSide(
+                        color: Emerald.base.withValues(alpha: 0.45),
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

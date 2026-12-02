@@ -64,43 +64,46 @@ class VenueSearchLoadingPage extends ConsumerStatefulWidget {
       _VenueSearchLoadingPageState();
 }
 
-class _VenueSearchLoadingPageState
-    extends ConsumerState<VenueSearchLoadingPage>
+class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     with TickerProviderStateMixin {
   // ── Animasyonlar ─────────────────────────────────────────────────────────────
-  late final AnimationController _slideCtrl;   // sahneye giriş (1.2 sn)
-  late final AnimationController _progressCtrl; // ham ilerleme (zamanlayıcı + arama)
+  late final AnimationController _slideCtrl; // sahneye giriş (1.2 sn)
+  late final AnimationController
+  _progressCtrl; // ham ilerleme (zamanlayıcı + arama)
   /// visualProgress: ekranda görünen, yumuşatılmış ilerleme. Karakter
   /// yürüyüşü, aksesuar geçişi, faz metni, % göstergesi ve bar BUNU dinler.
   late final AnimationController _visualCtrl;
+
   /// Aksesuar → büyüteç geçişi (2 sn, zamanla sürülür).
   late final AnimationController _swapCtrl;
+
   /// Ortaya yürüyüş (6.5 sn) — ilerleme yüzdesinden tamamen bağımsız:
   /// yüzde ne kadar sıçrarsa sıçrasın karakterler sabit hızda yürür.
   late final AnimationController _walkCtrl;
-  late final AnimationController _shimmerCtrl;  // progress bar shimmer
-  late final AnimationController _pulseCtrl;    // merkez pin nabzı
+  late final AnimationController _shimmerCtrl; // progress bar shimmer
+  late final AnimationController _pulseCtrl; // merkez pin nabzı
   late final AnimationController _celebrateCtrl; // %100: beşlik + sevinç pozu
 
   late final Animation<double> _slideAnim;
 
   // ── State ─────────────────────────────────────────────────────────────────
-  bool _searchStarted    = false;
-  bool _popping          = false;
-  bool _navigated        = false; // çifte pop koruması (Atla + oto-geçiş yarışı)
-  bool _searchDone       = false;
-  bool _skipVisible      = false; // aramanın 2. sn'sinden itibaren görünür
-  bool _skipRequested    = false; // kullanıcı "Animasyonu Atla"ya bastı
-  bool _resultsReady     = false; // arama sonucu hazır (geçiş yapılabilir)
-  int  _shownPct         = 0;     // ekrandaki yüzde (yalnızca artar)
+  bool _searchStarted = false;
+  bool _popping = false;
+  bool _navigated = false; // çifte pop koruması (Atla + oto-geçiş yarışı)
+  bool _searchDone = false;
+  bool _skipVisible = false; // aramanın 2. sn'sinden itibaren görünür
+  bool _skipRequested = false; // kullanıcı "Animasyonu Atla"ya bastı
+  bool _resultsReady = false; // arama sonucu hazır (geçiş yapılabilir)
+  int _shownPct = 0; // ekrandaki yüzde (yalnızca artar)
   Timer? _skipTimer;
-  final bool _showInterstitial = false; // bu aramada tam ekran reklam gösterilecek mi?
-  final bool _adDismissed      = true;  // reklam yok ya da kapandı → geçişe izin ver
-  bool _progressFull     = false; // görsel ilerleme %100'e ulaştı mı
-  bool _rawDone          = false; // ham ilerleme 1.0'a ulaştı (arama bitti)
-  bool _swapStarted      = false; // aksesuar → büyüteç geçişi başladı mı
-  bool _walkStarted      = false; // ortaya yürüyüş başladı mı
-  double _visualTarget   = 0.0;   // visualProgress'in son hedefi
+  final bool _showInterstitial =
+      false; // bu aramada tam ekran reklam gösterilecek mi?
+  final bool _adDismissed = true; // reklam yok ya da kapandı → geçişe izin ver
+  bool _progressFull = false; // görsel ilerleme %100'e ulaştı mı
+  bool _rawDone = false; // ham ilerleme 1.0'a ulaştı (arama bitti)
+  bool _swapStarted = false; // aksesuar → büyüteç geçişi başladı mı
+  bool _walkStarted = false; // ortaya yürüyüş başladı mı
+  double _visualTarget = 0.0; // visualProgress'in son hedefi
 
   /// Görsel ilerlemenin yumuşaklığı: kritik sönümlü yay, bir sıçramayı
   /// ~2.2 sn'de easeInOut benzeri bir eğriyle kapatır. animateTo her karede
@@ -136,7 +139,10 @@ class _VenueSearchLoadingPageState
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
-    _slideAnim = CurvedAnimation(parent: _slideCtrl, curve: Curves.easeOutBack);
+    _slideAnim = CurvedAnimation(
+      parent: _slideCtrl,
+      curve: Curves.easeOutCubic,
+    );
     _slideCtrl.forward();
 
     // "Animasyonu Atla" aramanın 2. saniyesinde yumuşakça belirir.
@@ -151,22 +157,28 @@ class _VenueSearchLoadingPageState
     //   Arama bitince : kalan yol doğal hızda tamamlanır → %100'de kutlama
     _progressCtrl = AnimationController(vsync: this, value: 0);
     _progressCtrl
-        .animateTo(0.40,
-            duration: const Duration(milliseconds: 4000),
-            curve: Curves.easeInOut)
+        .animateTo(
+          0.40,
+          duration: const Duration(milliseconds: 4000),
+          curve: Curves.easeInOut,
+        )
         .then((_) {
-      if (!mounted || _searchDone) return;
-      _progressCtrl
-          .animateTo(0.90,
-              duration: const Duration(milliseconds: 3500),
-              curve: Curves.easeInOut)
-          .then((_) {
-        if (!mounted || _searchDone) return;
-        _progressCtrl.animateTo(0.96,
-            duration: const Duration(milliseconds: 9000),
-            curve: Curves.linear);
-      });
-    });
+          if (!mounted || _searchDone) return;
+          _progressCtrl
+              .animateTo(
+                0.90,
+                duration: const Duration(milliseconds: 3500),
+                curve: Curves.easeInOut,
+              )
+              .then((_) {
+                if (!mounted || _searchDone) return;
+                _progressCtrl.animateTo(
+                  0.96,
+                  duration: const Duration(milliseconds: 9000),
+                  curve: Curves.linear,
+                );
+              });
+        });
 
     // Ham ilerleme ne kadar ani değişirse değişsin, ekrandaki ilerleme ona
     // yavaşça (≈2.2 sn) yetişir — karakterler hiçbir zaman sıçramaz.
@@ -177,18 +189,20 @@ class _VenueSearchLoadingPageState
     // %12'de aksesuar 2 sn'de solar / büyüteç belirir; karakterler bu sırada
     // köşelerinde sabit durur. Geçiş bitip ilerleme %25'i geçince yürüyüş
     // başlar (6.5 sn, easeInOutSine).
-    _swapCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    )..addStatusListener((s) {
-        if (s == AnimationStatus.completed) _maybeStartWalk();
-      });
-    _walkCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 6500),
-    )..addStatusListener((s) {
-        if (s == AnimationStatus.completed) _maybeCelebrate();
-      });
+    _swapCtrl =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 2000),
+        )..addStatusListener((s) {
+          if (s == AnimationStatus.completed) _maybeStartWalk();
+        });
+    _walkCtrl =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 6500),
+        )..addStatusListener((s) {
+          if (s == AnimationStatus.completed) _maybeCelebrate();
+        });
 
     // Shimmer şeridi
     _shimmerCtrl = AnimationController(
@@ -263,16 +277,18 @@ class _VenueSearchLoadingPageState
     if (!mounted || _searchStarted) return;
     _searchStarted = true;
 
-    await ref.read(venueSearchProvider.notifier).searchVenues(
-      userProfile: widget.userProfile,
-      friendProfile: widget.friendProfile,
-      selectedActivities: widget.selectedActivities,
-      friendUid: widget.friendUid,
-      priceLevel: widget.priceLevel,
-      userLat: widget.userLat,
-      userLng: widget.userLng,
-      maxVenueDistanceKm: widget.maxVenueDistanceKm,
-    );
+    await ref
+        .read(venueSearchProvider.notifier)
+        .searchVenues(
+          userProfile: widget.userProfile,
+          friendProfile: widget.friendProfile,
+          selectedActivities: widget.selectedActivities,
+          friendUid: widget.friendUid,
+          priceLevel: widget.priceLevel,
+          userLat: widget.userLat,
+          userLng: widget.userLng,
+          maxVenueDistanceKm: widget.maxVenueDistanceKm,
+        );
 
     if (!mounted) return;
     _finishAndPop();
@@ -290,7 +306,7 @@ class _VenueSearchLoadingPageState
     }
 
     // Minimum 6 saniye animasyon süresi garantisi
-    final elapsed  = DateTime.now().difference(_startTime).inMilliseconds;
+    final elapsed = DateTime.now().difference(_startTime).inMilliseconds;
     final waitLeft = math.max(0, 6000 - elapsed);
 
     Future.delayed(Duration(milliseconds: waitLeft), () {
@@ -301,17 +317,19 @@ class _VenueSearchLoadingPageState
       final remaining = 1.0 - _progressCtrl.value;
       final ms = (remaining * 6000).clamp(600, 3500).round();
       _progressCtrl
-          .animateTo(1.0,
-              duration: Duration(milliseconds: ms),
-              curve: Curves.easeInOut)
+          .animateTo(
+            1.0,
+            duration: Duration(milliseconds: ms),
+            curve: Curves.easeInOut,
+          )
           .then((_) {
-        if (!mounted) return;
-        // Ham ilerleme %100 — atla butonu / kutlama, visualProgress de
-        // %100'e yetiştiğinde (_onVisualProgress) tetiklenir.
-        _rawDone = true;
-        _onRawProgress();
-        _onVisualProgress();
-      });
+            if (!mounted) return;
+            // Ham ilerleme %100 — atla butonu / kutlama, visualProgress de
+            // %100'e yetiştiğinde (_onVisualProgress) tetiklenir.
+            _rawDone = true;
+            _onRawProgress();
+            _onVisualProgress();
+          });
     });
   }
 
@@ -321,12 +339,14 @@ class _VenueSearchLoadingPageState
     if (target < 1.0 && (target - _visualTarget).abs() < 0.002) return;
     if (target == _visualTarget) return;
     _visualTarget = target;
-    _visualCtrl.animateWith(SpringSimulation(
-      _visualSpring,
-      _visualCtrl.value,
-      target,
-      _visualCtrl.velocity,
-    ));
+    _visualCtrl.animateWith(
+      SpringSimulation(
+        _visualSpring,
+        _visualCtrl.value,
+        target,
+        _visualCtrl.velocity,
+      ),
+    );
   }
 
   /// visualProgress değişti: geçiş / yürüyüş tetikleri ve %100 sonu.
@@ -352,9 +372,14 @@ class _VenueSearchLoadingPageState
         _swapCtrl.forward();
       }
       _walkStarted = true;
-      final ms = ((1.0 - _walkCtrl.value) * 6500 * 0.35).clamp(500, 2000).round();
-      _walkCtrl.animateTo(1.0,
-          duration: Duration(milliseconds: ms), curve: Curves.linear);
+      final ms = ((1.0 - _walkCtrl.value) * 6500 * 0.35)
+          .clamp(500, 2000)
+          .round();
+      _walkCtrl.animateTo(
+        1.0,
+        duration: Duration(milliseconds: ms),
+        curve: Curves.linear,
+      );
     }
     _maybeCelebrate();
   }
@@ -432,15 +457,15 @@ class _VenueSearchLoadingPageState
   // ── Build ─────────────────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    final me        = ref.watch(currentUserProvider);
-    final friend    = ref.watch(selectedFriendProvider);
+    final me = ref.watch(currentUserProvider);
+    final friend = ref.watch(selectedFriendProvider);
     // final isPremium = ref.watch(isPremiumProvider); // Reklamlar devre dışı — kullanılmıyor
     final isSolo = widget.friendUid == null;
 
-    final myType     = widget.userProfile.dominantType;
+    final myType = widget.userProfile.dominantType;
     final friendType = widget.friendProfile.dominantType;
 
-    final primary  = context.colors.primary;
+    final primary = context.colors.primary;
     final scaffold = context.colors.scaffold;
 
     // Arka plan: soluk yeşil gradyan, light/dark temaya uyumlu
@@ -468,7 +493,7 @@ class _VenueSearchLoadingPageState
                 isSolo ? 'Mekan Aranıyor' : 'Buluşma Noktası Aranıyor',
                 style: TextStyle(
                   fontSize: 21,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                   letterSpacing: -0.3,
                 ),
@@ -478,7 +503,10 @@ class _VenueSearchLoadingPageState
               if (widget.simulationMode) ...[
                 const SizedBox(height: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(20),
@@ -488,7 +516,7 @@ class _VenueSearchLoadingPageState
                     'Önizleme Modu',
                     style: TextStyle(
                       fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: primary,
                     ),
                   ),
@@ -500,54 +528,54 @@ class _VenueSearchLoadingPageState
               AnimatedBuilder(
                 animation: _visualCtrl,
                 builder: (context, _) => SizedBox(
-                height: 20,
-                // Eski metin önce tamamen söner, yeni metin sonra belirir —
-                // geçişte iki metin asla üst üste binmez.
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 420),
-                  transitionBuilder: (child, anim) => FadeTransition(
-                    opacity: CurvedAnimation(
-                      parent: anim,
-                      curve: const Interval(0.5, 1.0, curve: Curves.easeOut),
+                  height: 20,
+                  // Eski metin önce tamamen söner, yeni metin sonra belirir —
+                  // geçişte iki metin asla üst üste binmez.
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 420),
+                    transitionBuilder: (child, anim) => FadeTransition(
+                      opacity: CurvedAnimation(
+                        parent: anim,
+                        curve: const Interval(0.5, 1.0, curve: Curves.easeOut),
+                      ),
+                      child: child,
                     ),
-                    child: child,
-                  ),
-                  child: Text(
-                    _phaseFor(_visualCtrl.value),
-                    key: ValueKey<String>(_phaseFor(_visualCtrl.value)),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.colors.textSecondary,
-                      fontWeight: FontWeight.w500,
+                    child: Text(
+                      _phaseFor(_visualCtrl.value),
+                      key: ValueKey<String>(_phaseFor(_visualCtrl.value)),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: context.colors.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ),
-              ),
 
               // ── Kişilik tipi rozetleri: arama boyunca hep görünür ──────────
               Padding(
-                        padding: const EdgeInsets.only(top: 14),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _PersonalityChip(
-                              name: (me?.name ?? 'Sen').split(' ').first,
-                              type: myType,
-                              color: primary,
-                            ),
-                            if (!isSolo) ...[
-                              const SizedBox(width: 20),
-                              _PersonalityChip(
-                                name: (friend?.name ?? '').split(' ').first,
-                                type: friendType,
-                                color: primary,
-                              ),
-                            ],
-                          ],
-                        ),
+                padding: const EdgeInsets.only(top: 14),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _PersonalityChip(
+                      name: (me?.name ?? 'Sen').split(' ').first,
+                      type: myType,
+                      color: primary,
+                    ),
+                    if (!isSolo) ...[
+                      const SizedBox(width: 20),
+                      _PersonalityChip(
+                        name: (friend?.name ?? '').split(' ').first,
+                        type: friendType,
+                        color: primary,
                       ),
+                    ],
+                  ],
+                ),
+              ),
 
               const Spacer(),
 
@@ -596,8 +624,8 @@ class _VenueSearchLoadingPageState
                         final label = _progressFull
                             ? 'Mekanlar bulundu!'
                             : widget.simulationMode
-                                ? 'Simülasyon çalışıyor...'
-                                : 'Aranıyor...';
+                            ? 'Simülasyon çalışıyor...'
+                            : 'Aranıyor...';
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Row(
@@ -626,7 +654,7 @@ class _VenueSearchLoadingPageState
                                 '%$pct',
                                 style: const TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   color: _kEmerald,
                                   fontFeatures: [FontFeature.tabularFigures()],
                                 ),
@@ -641,54 +669,66 @@ class _VenueSearchLoadingPageState
                       builder: (context, _) => _GradientProgressBar(
                         progress: _visualCtrl.value,
                         shimmer: _shimmerCtrl.value,
-                        trackColor: context.colors.textPrimary.withValues(alpha: Theme.of(context).brightness == Brightness.dark
-                                ? 0.08
-                                : 0.07),
+                        trackColor: context.colors.textPrimary.withValues(
+                          alpha: Theme.of(context).brightness == Brightness.dark
+                              ? 0.08
+                              : 0.07,
+                        ),
                       ),
                     ),
 
                     // ── Animasyonu Atla: aramanın 2. sn'sinden itibaren
                     // görünür, %100'de (zaten geçiş yapılacağı için) gizlenir.
-                    Builder(builder: (_) {
-                      final visible =
-                          _skipVisible && !_progressFull && !_skipRequested;
-                      return IgnorePointer(
-                        ignoring: !visible,
-                        child: AnimatedOpacity(
-                          opacity: visible ? 1.0 : 0.0,
-                          duration: const Duration(milliseconds: 450),
-                          curve: Curves.easeInOut,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 20),
-                            child: Center(
-                              child: TextButton.icon(
-                                onPressed: _onSkipPressed,
-                                icon: Icon(Icons.skip_next_rounded,
-                                    size: 18, color: primary),
-                                label: Text(
-                                  'Animasyonu Atla',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
+                    Builder(
+                      builder: (_) {
+                        final visible =
+                            _skipVisible && !_progressFull && !_skipRequested;
+                        return IgnorePointer(
+                          ignoring: !visible,
+                          child: AnimatedOpacity(
+                            opacity: visible ? 1.0 : 0.0,
+                            duration: const Duration(milliseconds: 450),
+                            curve: Curves.easeInOut,
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 20),
+                              child: Center(
+                                child: TextButton.icon(
+                                  onPressed: _onSkipPressed,
+                                  icon: Icon(
+                                    Icons.skip_next_rounded,
+                                    size: 18,
                                     color: primary,
                                   ),
-                                ),
-                                style: TextButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 10),
-                                  backgroundColor: primary.withValues(alpha: 0.09),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(24),
-                                    side: BorderSide(
-                                        color: primary.withValues(alpha: 0.28)),
+                                  label: Text(
+                                    'Animasyonu Atla',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: primary,
+                                    ),
+                                  ),
+                                  style: TextButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 10,
+                                    ),
+                                    backgroundColor: primary.withValues(
+                                      alpha: 0.09,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(24),
+                                      side: BorderSide(
+                                        color: primary.withValues(alpha: 0.28),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    }),
+                        );
+                      },
+                    ),
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -780,31 +820,48 @@ class _SearchStage extends StatelessWidget {
       child: inSearchMode
           ? PersonalityCharacterWidget(
               key: const ValueKey('search'),
-              type: type, gender: gender,
-              size: _charSize, searchMode: true, flipX: flip,
+              type: type,
+              gender: gender,
+              size: _charSize,
+              searchMode: true,
+              flipX: flip,
               pickup: pickupT,
-              walkAmount: walk, celebrate: celebrate, highFive: !isSolo)
+              walkAmount: walk,
+              celebrate: celebrate,
+              highFive: !isSolo,
+            )
           : PersonalityCharacterWidget(
               key: const ValueKey('intro'),
-              type: type, gender: gender,
-              size: _charSize, searchMode: false, flipX: flip,
+              type: type,
+              gender: gender,
+              size: _charSize,
+              searchMode: false,
+              flipX: flip,
               // Kişilik arka planı (dağ, kitaplık vb.) çizilmez — dekor
               // en baştan şehir silüeti, geçişte hiçbir dekor kaybolmaz.
-              showBackground: false),
+              showBackground: false,
+            ),
     );
   }
 
   Widget _nameLabel(String name) => Text(
-        name,
-        style: TextStyle(
-            fontSize: 11, fontWeight: FontWeight.w700, color: accentColor),
-      );
+    name,
+    style: TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.w600,
+      color: accentColor,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: Listenable.merge([
-        slideAnim, swapCtrl, walkCtrl, celebrateCtrl, pulseCtrl,
+        slideAnim,
+        swapCtrl,
+        walkCtrl,
+        celebrateCtrl,
+        pulseCtrl,
       ]),
       builder: (_, _) => LayoutBuilder(
         builder: (_, constraints) {
@@ -846,75 +903,104 @@ class _SearchStage extends StatelessWidget {
           const friendEndOffset = _meetGap;
           final userX =
               userStartC + (userEndC - userStartC) * su0.pos - _charSize / 2;
-          final friendX = friendStartC +
+          final friendX =
+              friendStartC +
               (centerX + friendEndOffset - friendStartC) * sf0.pos -
               _charSize / 2;
 
           const pins = [
-            (0.06, 44.0, true), (0.22, 54.0, false), (0.38, 44.0, true),
-            (0.54, 56.0, false), (0.70, 46.0, true), (0.84, 52.0, false),
+            (0.06, 44.0, true),
+            (0.22, 54.0, false),
+            (0.38, 44.0, true),
+            (0.54, 56.0, false),
+            (0.70, 46.0, true),
+            (0.84, 52.0, false),
           ];
 
-          final userWidget = Column(mainAxisSize: MainAxisSize.min, children: [
-            _characterSwitcher(
-              inSearchMode: inSearchMode,
-              type: myType, gender: me?.gender as String?,
-              flip: false,
-              pickupT: pickupT,
-              walk: suWalk,
-              celebrate: celebrate),
-            const SizedBox(height: 3),
-            _nameLabel(((me?.name ?? 'Sen') as String).split(' ').first),
-          ]);
+          final userWidget = Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _characterSwitcher(
+                inSearchMode: inSearchMode,
+                type: myType,
+                gender: me?.gender as String?,
+                flip: false,
+                pickupT: pickupT,
+                walk: suWalk,
+                celebrate: celebrate,
+              ),
+              const SizedBox(height: 3),
+              _nameLabel(((me?.name ?? 'Sen') as String).split(' ').first),
+            ],
+          );
 
           return SizedBox(
-            width: w, height: h,
-            child: Stack(clipBehavior: Clip.none, children: [
-              Positioned.fill(
-                child: Opacity(
-                  opacity: slide,
-                  child: _CityScapeWidget(color: accentColor))),
-
-              for (final p in pins)
-                Positioned(left: w * p.$1, bottom: p.$2,
+            width: w,
+            height: h,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
                   child: Opacity(
-                    opacity: pinT * (1 - celebrate),
-                    child: _PulsingPin(
-                      pulseCtrl: pulseCtrl, color: accentColor,
-                      evenPhase: p.$3))),
-
-              Positioned(
-                left: userX, bottom: _ground,
-                child: Transform.translate(
-                  offset: Offset(-160 * (1 - slide), 0),
-                  child: Opacity(opacity: slide, child: userWidget),
-                ),
-              ),
-
-              if (!isSolo)
-                Positioned(
-                  left: friendX, bottom: _ground,
-                  child: Transform.translate(
-                    offset: Offset(160 * (1 - slide), 0),
-                    child: Opacity(
-                      opacity: slide,
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        _characterSwitcher(
-                          inSearchMode: inSearchMode,
-                          type: friendType, gender: friend?.gender as String?,
-                          flip: true,
-                          pickupT: pickupT,
-                          walk: sfWalk,
-                          celebrate: celebrate),
-                        const SizedBox(height: 3),
-                        _nameLabel(
-                            ((friend?.name ?? '') as String).split(' ').first),
-                      ]),
-                    ),
+                    opacity: slide,
+                    child: _CityScapeWidget(color: accentColor),
                   ),
                 ),
 
-            ]),
+                for (final p in pins)
+                  Positioned(
+                    left: w * p.$1,
+                    bottom: p.$2,
+                    child: Opacity(
+                      opacity: pinT * (1 - celebrate),
+                      child: _PulsingPin(
+                        pulseCtrl: pulseCtrl,
+                        color: accentColor,
+                        evenPhase: p.$3,
+                      ),
+                    ),
+                  ),
+
+                Positioned(
+                  left: userX,
+                  bottom: _ground,
+                  child: Transform.translate(
+                    offset: Offset(-160 * (1 - slide), 0),
+                    child: Opacity(opacity: slide, child: userWidget),
+                  ),
+                ),
+
+                if (!isSolo)
+                  Positioned(
+                    left: friendX,
+                    bottom: _ground,
+                    child: Transform.translate(
+                      offset: Offset(160 * (1 - slide), 0),
+                      child: Opacity(
+                        opacity: slide,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _characterSwitcher(
+                              inSearchMode: inSearchMode,
+                              type: friendType,
+                              gender: friend?.gender as String?,
+                              flip: true,
+                              pickupT: pickupT,
+                              walk: sfWalk,
+                              celebrate: celebrate,
+                            ),
+                            const SizedBox(height: 3),
+                            _nameLabel(
+                              ((friend?.name ?? '') as String).split(' ').first,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           );
         },
       ),
@@ -944,8 +1030,8 @@ class _SearchStage extends StatelessWidget {
 
 // ── Renkler (alt bar) ─────────────────────────────────────────────────────────
 
-const _kEmeraldDeep  = Color(0xFF059669);
-const _kEmerald      = Color(0xFF10B981);
+const _kEmeraldDeep = Color(0xFF059669);
+const _kEmerald = Color(0xFF10B981);
 const _kEmeraldLight = Color(0xFF34D399);
 
 // ── Gradient Progress Bar ─────────────────────────────────────────────────────
@@ -955,7 +1041,7 @@ const _kEmeraldLight = Color(0xFF34D399);
 class _GradientProgressBar extends StatelessWidget {
   final double progress;
   final double shimmer;
-  final Color  trackColor;
+  final Color trackColor;
 
   static const double height = 7;
 
@@ -984,7 +1070,7 @@ class _GradientProgressBar extends StatelessWidget {
 class _ProgressPainter extends CustomPainter {
   final double progress;
   final double shimmer;
-  final Color  trackColor;
+  final Color trackColor;
 
   const _ProgressPainter({
     required this.progress,
@@ -1029,11 +1115,13 @@ class _ProgressPainter extends CustomPainter {
     canvas.drawRect(
       shimRect,
       Paint()
-        ..shader = LinearGradient(colors: [
-          Colors.white.withValues(alpha: 0),
-          Colors.white.withValues(alpha: 0.28),
-          Colors.white.withValues(alpha: 0),
-        ]).createShader(shimRect),
+        ..shader = LinearGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0),
+            Colors.white.withValues(alpha: 0.28),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(shimRect),
     );
     canvas.restore();
   }
@@ -1060,11 +1148,16 @@ class _PersonalityChip extends StatelessWidget {
 
   static String _label(PersonalityType t) {
     switch (t) {
-      case PersonalityType.entelektuel:   return 'Entelektüel';
-      case PersonalityType.sosyalKelebek: return 'Sosyal Kelebek';
-      case PersonalityType.sakinRuh:      return 'Sakin Ruh';
-      case PersonalityType.maceraperest:  return 'Maceraperest';
-      case PersonalityType.gurme:         return 'Gurme';
+      case PersonalityType.entelektuel:
+        return 'Entelektüel';
+      case PersonalityType.sosyalKelebek:
+        return 'Sosyal Kelebek';
+      case PersonalityType.sakinRuh:
+        return 'Sakin Ruh';
+      case PersonalityType.maceraperest:
+        return 'Maceraperest';
+      case PersonalityType.gurme:
+        return 'Gurme';
     }
   }
 
@@ -1094,7 +1187,7 @@ class _PersonalityChip extends StatelessWidget {
             _label(type),
             style: TextStyle(
               fontSize: 12,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: color,
             ),
           ),
@@ -1128,7 +1221,7 @@ class _CityScapePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final buildingP = Paint()..color = color.withValues(alpha: 0.09);
-    final windowP   = Paint()..color = color.withValues(alpha: 0.20);
+    final windowP = Paint()..color = color.withValues(alpha: 0.20);
 
     const buildings = [
       [0.02, 0.07, 0.38],

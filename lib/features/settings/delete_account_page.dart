@@ -31,8 +31,10 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
     // E-posta/şifre kullanıcıları silmeden önce şifrelerini tekrar girer
     // (Apple / Google kullanıcıları sistem penceresiyle doğrulanır).
     String? password;
-    final isPasswordUser = FirebaseAuth.instance.currentUser?.providerData
-            .any((p) => p.providerId == 'password') ??
+    final isPasswordUser =
+        FirebaseAuth.instance.currentUser?.providerData.any(
+          (p) => p.providerId == 'password',
+        ) ??
         false;
     if (isPasswordUser) {
       password = await _askPassword();
@@ -40,8 +42,9 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
     }
 
     setState(() => _isLoading = true);
-    final error =
-        await ref.read(authProvider.notifier).deleteAccount(password: password);
+    final error = await ref
+        .read(authProvider.notifier)
+        .deleteAccount(password: password);
     if (!mounted) return;
     setState(() => _isLoading = false);
 
@@ -144,7 +147,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
           'settings.delete_account_title'.tr(),
           style: TextStyle(
             color: colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 18,
           ),
         ),
@@ -164,11 +167,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                     color: colors.error.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Iconsax.warning_2,
-                    color: colors.error,
-                    size: 36,
-                  ),
+                  child: Icon(Iconsax.warning_2, color: colors.error, size: 36),
                 ),
               ),
 
@@ -178,7 +177,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                 'settings.delete_account_title'.tr(),
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: colors.textPrimary,
                 ),
               ),
@@ -304,10 +303,7 @@ class _InfoRow extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: colors.error.withValues(alpha: 0.7)),
         const SizedBox(width: 10),
-        Text(
-          text,
-          style: TextStyle(fontSize: 13, color: colors.textSecondary),
-        ),
+        Text(text, style: TextStyle(fontSize: 13, color: colors.textSecondary)),
       ],
     );
   }

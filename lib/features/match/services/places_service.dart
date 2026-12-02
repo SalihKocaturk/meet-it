@@ -2295,8 +2295,7 @@ class PlacesService {
     // 3. Kalite filtreleri
     final qualified = pool.where((p) {
       if (p.rating == null || p.rating! < 4.0) return false;
-      if (p.userRatingsTotal != null &&
-          p.userRatingsTotal! < _minReviewCount) {
+      if (p.userRatingsTotal != null && p.userRatingsTotal! < _minReviewCount) {
         return false;
       }
       if (_hasSuspiciousName(p.name)) return false;

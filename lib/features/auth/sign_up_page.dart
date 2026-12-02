@@ -96,7 +96,9 @@ class SignUpPage extends ConsumerWidget {
       return;
     }
 
-    await ref.read(authProvider.notifier).signUp(
+    await ref
+        .read(authProvider.notifier)
+        .signUp(
           email: email,
           password: password,
           name: name,
@@ -155,7 +157,7 @@ class SignUpPage extends ConsumerWidget {
           'auth.sign_up'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -169,7 +171,7 @@ class SignUpPage extends ConsumerWidget {
                 'auth.enter_your_info'.tr(),
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),

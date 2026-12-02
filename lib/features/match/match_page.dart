@@ -135,7 +135,7 @@ class MatchPage extends ConsumerWidget {
                                       'match.title'.tr(),
                                       style: TextStyle(
                                         fontSize: 22,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: FontWeight.w600,
                                         color: context.colors.textPrimary,
                                       ),
                                     ),
@@ -297,7 +297,7 @@ class MatchPage extends ConsumerWidget {
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: context.colors.textPrimary,
-                                            ),
+                                      ),
                                     ),
                                     SizedBox(height: 8),
                                     PriceFilter(),

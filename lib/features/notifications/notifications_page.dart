@@ -56,18 +56,18 @@ class NotificationItem {
 /// uygulama içi üstten açılan bildirim (InAppNotificationHost) kullanır.
 final notificationsStreamProvider =
     StreamProvider.autoDispose<List<NotificationItem>>((ref) {
-  final uid = ref.watch(authProvider).user?.uid;
-  if (uid == null) return const Stream.empty();
+      final uid = ref.watch(authProvider).user?.uid;
+      if (uid == null) return const Stream.empty();
 
-  return FirebaseFirestore.instance
-      .collection('notifications')
-      .doc(uid)
-      .collection('items')
-      .orderBy('createdAt', descending: true)
-      .limit(50)
-      .snapshots()
-      .map((snap) => snap.docs.map(NotificationItem.fromDoc).toList());
-});
+      return FirebaseFirestore.instance
+          .collection('notifications')
+          .doc(uid)
+          .collection('items')
+          .orderBy('createdAt', descending: true)
+          .limit(50)
+          .snapshots()
+          .map((snap) => snap.docs.map(NotificationItem.fromDoc).toList());
+    });
 
 // ── Kalıcı "son görüntülenme" notifier'ı ────────────────────────────────────
 //
@@ -102,21 +102,23 @@ class _NotifLastOpenedNotifier extends Notifier<DateTime?> {
 
 final notifLastOpenedProvider =
     NotifierProvider<_NotifLastOpenedNotifier, DateTime?>(
-  _NotifLastOpenedNotifier.new,
-);
+      _NotifLastOpenedNotifier.new,
+    );
 
 /// Okunmamış bildirim sayısı — menüde badge için.
 final unreadNotifCountProvider = Provider.autoDispose<int>((ref) {
   final lastOpened = ref.watch(notifLastOpenedProvider);
   return ref
           .watch(notificationsStreamProvider)
-          .whenData((items) => items.where((n) {
-                if (n.read) return false;
-                if (lastOpened == null) return true;
-                if (n.createdAt == null) return false;
-                // Son açılış zamanından SONRA gelenleri say
-                return n.createdAt!.isAfter(lastOpened);
-              }).length)
+          .whenData(
+            (items) => items.where((n) {
+              if (n.read) return false;
+              if (lastOpened == null) return true;
+              if (n.createdAt == null) return false;
+              // Son açılış zamanından SONRA gelenleri say
+              return n.createdAt!.isAfter(lastOpened);
+            }).length,
+          )
           .value ??
       0;
 });
@@ -175,29 +177,32 @@ String notificationText(NotificationItem item) {
   switch (item.type) {
     case 'review_liked':
       final venue = item.extra['venueName'] as String? ?? '';
-      return 'notifications.review_liked'
-          .tr(namedArgs: {'name': item.fromName, 'venue': venue});
+      return 'notifications.review_liked'.tr(
+        namedArgs: {'name': item.fromName, 'venue': venue},
+      );
     case 'friend_request':
-      return 'notifications.friend_request'
-          .tr(namedArgs: {'name': item.fromName});
+      return 'notifications.friend_request'.tr(
+        namedArgs: {'name': item.fromName},
+      );
     case 'friend_accepted':
-      return 'notifications.friend_accepted'
-          .tr(namedArgs: {'name': item.fromName});
+      return 'notifications.friend_accepted'.tr(
+        namedArgs: {'name': item.fromName},
+      );
     case 'meetup_invite':
-      return 'notifications.meetup_invite'
-          .tr(namedArgs: {'name': item.fromName});
+      return 'notifications.meetup_invite'.tr(
+        namedArgs: {'name': item.fromName},
+      );
     case 'venue_found':
-      return 'notifications.venue_found'
-          .tr(namedArgs: {'name': item.fromName});
+      return 'notifications.venue_found'.tr(namedArgs: {'name': item.fromName});
     case 'invite_joined':
       final compat = item.extra['compat'];
       return compat is num
-          ? 'notifications.invite_joined_compat'.tr(namedArgs: {
-              'name': item.fromName,
-              'value': '${compat.round()}',
-            })
-          : 'notifications.invite_joined'
-              .tr(namedArgs: {'name': item.fromName});
+          ? 'notifications.invite_joined_compat'.tr(
+              namedArgs: {'name': item.fromName, 'value': '${compat.round()}'},
+            )
+          : 'notifications.invite_joined'.tr(
+              namedArgs: {'name': item.fromName},
+            );
     default:
       return item.fromName;
   }
@@ -244,12 +249,14 @@ Future<void> openNotificationTarget(
               .doc(meetingId)
               .get();
           if (doc.exists) {
-            nav.push(MaterialPageRoute(
-              builder: (_) => MeetingHistoryDetailPage(
-                record: MeetingRecord.fromDoc(doc),
-                myUid: ref.read(authProvider).user?.uid,
+            nav.push(
+              MaterialPageRoute(
+                builder: (_) => MeetingHistoryDetailPage(
+                  record: MeetingRecord.fromDoc(doc),
+                  myUid: ref.read(authProvider).user?.uid,
+                ),
               ),
-            ));
+            );
             return;
           }
         } catch (_) {}
@@ -266,14 +273,16 @@ Future<void> openNotificationTarget(
           .get();
       if (!doc.exists) return;
       final review = VenueReviewModel.fromMap(reviewId, doc.data()!);
-      nav.push(MaterialPageRoute(
-        builder: (_) => VenueDetailPage(
-          placeId: review.placeId,
-          venueName: review.venueName,
-          venueAddress: review.venueAddress,
-          venuePhotoUrl: review.venuePhotoUrl,
+      nav.push(
+        MaterialPageRoute(
+          builder: (_) => VenueDetailPage(
+            placeId: review.placeId,
+            venueName: review.venueName,
+            venueAddress: review.venueAddress,
+            venuePhotoUrl: review.venuePhotoUrl,
+          ),
         ),
-      ));
+      );
       break;
   }
 }
@@ -342,15 +351,18 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         backgroundColor: context.colors.scaffold,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Iconsax.arrow_left_2,
-              size: 18, color: context.colors.textPrimary),
+          icon: Icon(
+            Iconsax.arrow_left_2,
+            size: 18,
+            color: context.colors.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           'notifications.title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -358,8 +370,10 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
       body: stream.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(
-          child: Text('common.error'.tr(),
-              style: TextStyle(color: context.colors.textSecondary)),
+          child: Text(
+            'common.error'.tr(),
+            style: TextStyle(color: context.colors.textSecondary),
+          ),
         ),
         data: (items) {
           if (items.isEmpty) return _EmptyState();
@@ -384,8 +398,11 @@ class _EmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Iconsax.notification,
-              size: 64, color: context.colors.hint.withValues(alpha: 0.35)),
+          Icon(
+            Iconsax.notification,
+            size: 64,
+            color: context.colors.hint.withValues(alpha: 0.35),
+          ),
           const SizedBox(height: 16),
           Text(
             'notifications.empty'.tr(),
@@ -399,7 +416,10 @@ class _EmptyState extends StatelessWidget {
           Text(
             'notifications.empty_desc'.tr(),
             style: TextStyle(
-                fontSize: 13, color: context.colors.textSecondary, height: 1.4),
+              fontSize: 13,
+              color: context.colors.textSecondary,
+              height: 1.4,
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -425,21 +445,25 @@ class _NotifCard extends ConsumerWidget {
     final diff = DateTime.now().difference(item.createdAt!);
     if (diff.inMinutes < 1) return 'notifications.just_now'.tr();
     if (diff.inMinutes < 60) {
-      return 'notifications.minutes_ago'
-          .tr(namedArgs: {'n': '${diff.inMinutes}'});
+      return 'notifications.minutes_ago'.tr(
+        namedArgs: {'n': '${diff.inMinutes}'},
+      );
     }
     if (diff.inHours < 24) {
       return 'notifications.hours_ago'.tr(namedArgs: {'n': '${diff.inHours}'});
     }
-    return DateFormat('d MMM', context.locale.languageCode)
-        .format(item.createdAt!);
+    return DateFormat(
+      'd MMM',
+      context.locale.languageCode,
+    ).format(item.createdAt!);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lastOpened = ref.watch(notifLastOpenedProvider);
     // Okunmadı görünümü: Firestore'a değil, son açılış zamanına göre
-    final unread = !item.read &&
+    final unread =
+        !item.read &&
         (lastOpened == null ||
             item.createdAt == null ||
             item.createdAt!.isAfter(lastOpened));
@@ -465,10 +489,17 @@ class _NotifCard extends ConsumerWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: notificationColor(context, item.type).withValues(alpha: 0.12),
+                color: notificationColor(
+                  context,
+                  item.type,
+                ).withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
-              child: Icon(notificationIcon(item.type), size: 18, color: notificationColor(context, item.type)),
+              child: Icon(
+                notificationIcon(item.type),
+                size: 18,
+                color: notificationColor(context, item.type),
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -488,8 +519,10 @@ class _NotifCard extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       _timeAgo(context),
-                      style:
-                          TextStyle(fontSize: 11, color: context.colors.hint),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: context.colors.hint,
+                      ),
                     ),
                   ],
                 ],

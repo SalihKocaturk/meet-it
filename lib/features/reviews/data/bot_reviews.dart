@@ -28,7 +28,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 41.0556,
     lng: 28.9344,
     rating: 5,
-    comment: 'Haliç manzarası eşliğinde çay içmek için İstanbul\'un en güzel yeri. Teleferikle çıkmak da ayrı bir keyif.',
+    comment:
+        'Haliç manzarası eşliğinde çay içmek için İstanbul\'un en güzel yeri. Teleferikle çıkmak da ayrı bir keyif.',
     createdAt: DateTime(2026, 5, 12),
   ),
   VenueReviewModel(
@@ -41,7 +42,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 41.0556,
     lng: 28.9344,
     rating: 4,
-    comment: 'Gün batımında gelmenizi öneririm, manzara muhteşem oluyor. Hafta sonu biraz kalabalık olabiliyor.',
+    comment:
+        'Gün batımında gelmenizi öneririm, manzara muhteşem oluyor. Hafta sonu biraz kalabalık olabiliyor.',
     createdAt: DateTime(2026, 5, 18),
   ),
   VenueReviewModel(
@@ -54,7 +56,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.9833,
     lng: 29.0264,
     rating: 5,
-    comment: 'Anadolu mutfağının en otantik halini burada buluyorsunuz. Künefe ve etli ekmek harika.',
+    comment:
+        'Anadolu mutfağının en otantik halini burada buluyorsunuz. Künefe ve etli ekmek harika.',
     createdAt: DateTime(2026, 5, 22),
   ),
   VenueReviewModel(
@@ -67,7 +70,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.9833,
     lng: 29.0264,
     rating: 5,
-    comment: 'Arkadaşlarla buluşup farklı bölgesel yemekleri paylaşa paylaşa yemek için ideal.',
+    comment:
+        'Arkadaşlarla buluşup farklı bölgesel yemekleri paylaşa paylaşa yemek için ideal.',
     createdAt: DateTime(2026, 5, 28),
   ),
   VenueReviewModel(
@@ -80,7 +84,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 41.0244,
     lng: 28.9764,
     rating: 4,
-    comment: 'Şık bir mekan, mezeler ve balık çok taze. Karaköy\'de buluşmak için güzel bir seçenek.',
+    comment:
+        'Şık bir mekan, mezeler ve balık çok taze. Karaköy\'de buluşmak için güzel bir seçenek.',
     createdAt: DateTime(2026, 6, 1),
   ),
   VenueReviewModel(
@@ -93,7 +98,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 41.0345,
     lng: 28.9770,
     rating: 5,
-    comment: 'Çatı katından şehrin 360 derece manzarası eşliğinde unutulmaz bir akşam yemeği.',
+    comment:
+        'Çatı katından şehrin 360 derece manzarası eşliğinde unutulmaz bir akşam yemeği.',
     createdAt: DateTime(2026, 6, 4),
   ),
   VenueReviewModel(
@@ -106,7 +112,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.9650,
     lng: 29.0710,
     rating: 4,
-    comment: 'Bağdat Caddesi\'nde yürüyüş sonrası oturup kahve içmek için klasik bir durak. Türk kahvesi gerçekten lezzetli.',
+    comment:
+        'Bağdat Caddesi\'nde yürüyüş sonrası oturup kahve içmek için klasik bir durak. Türk kahvesi gerçekten lezzetli.',
     createdAt: DateTime(2026, 6, 8),
   ),
   VenueReviewModel(
@@ -119,7 +126,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.7800,
     lng: 29.9200,
     rating: 5,
-    comment: 'Körfez manzarasında geniş yeşil alan, arkadaşlarla piknik ve yürüyüş için mükemmel bir buluşma noktası.',
+    comment:
+        'Körfez manzarasında geniş yeşil alan, arkadaşlarla piknik ve yürüyüş için mükemmel bir buluşma noktası.',
     createdAt: DateTime(2026, 6, 11),
   ),
   VenueReviewModel(
@@ -132,7 +140,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.7800,
     lng: 29.9200,
     rating: 4,
-    comment: 'Akşamüstü deniz kenarında yürüyüş yapıp kafelerinde oturmak için çok güzel bir alan.',
+    comment:
+        'Akşamüstü deniz kenarında yürüyüş yapıp kafelerinde oturmak için çok güzel bir alan.',
     createdAt: DateTime(2026, 6, 14),
   ),
   VenueReviewModel(
@@ -145,7 +154,8 @@ final List<VenueReviewModel> botReviews = [
     lat: 40.7656,
     lng: 29.9408,
     rating: 4,
-    comment: 'İzmit\'te arkadaşlarla buluşmak için sakin, rahat bir kahve mekanı.',
+    comment:
+        'İzmit\'te arkadaşlarla buluşmak için sakin, rahat bir kahve mekanı.',
     createdAt: DateTime(2026, 6, 17),
   ),
 ];

@@ -87,7 +87,10 @@ class _QuizPageState extends ConsumerState<QuizPage>
     final quizState = ref.watch(quizProvider);
 
     if (quizState.isCompleted && quizState.result != null) {
-      return _ResultPage(result: quizState.result!, fromGuard: widget.fromGuard);
+      return _ResultPage(
+        result: quizState.result!,
+        fromGuard: widget.fromGuard,
+      );
     }
 
     final question = quizState.currentQuestion;
@@ -133,10 +136,13 @@ class _QuizPageState extends ConsumerState<QuizPage>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'quiz.question_of'.tr(namedArgs: {
-                            'current': '${quizState.currentQuestionIndex + 1}',
-                            'total': '${kQuizQuestions.length}',
-                          }),
+                          'quiz.question_of'.tr(
+                            namedArgs: {
+                              'current':
+                                  '${quizState.currentQuestionIndex + 1}',
+                              'total': '${kQuizQuestions.length}',
+                            },
+                          ),
                           style: TextStyle(
                             fontSize: 12,
                             color: context.colors.textSecondary,
@@ -148,7 +154,8 @@ class _QuizPageState extends ConsumerState<QuizPage>
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: progress,
-                            backgroundColor: context.colors.primary.withValues(alpha: 0.12,
+                            backgroundColor: context.colors.primary.withValues(
+                              alpha: 0.12,
                             ),
                             valueColor: AlwaysStoppedAnimation<Color>(
                               context.colors.primary,
@@ -163,33 +170,35 @@ class _QuizPageState extends ConsumerState<QuizPage>
               ),
 
               // Davetle geldiyse: "Testi bitir, Salih ile uyumunu gör"
-              Builder(builder: (context) {
-                final reveal = ref.watch(inviteProvider).reveal;
-                if (reveal == null) return const SizedBox.shrink();
-                final name = titleCaseName(
-                  (reveal.name ?? '').split(' ').first,
-                  turkish: context.locale.languageCode == 'tr',
-                );
-                if (name.isEmpty) return const SizedBox.shrink();
-                return Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(top: 14),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
-                  ),
-                  decoration: Emerald.tint(radius: 12),
-                  child: Text(
-                    'invite.quiz_banner'.tr(namedArgs: {'name': name}),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: context.accentOnTint,
+              Builder(
+                builder: (context) {
+                  final reveal = ref.watch(inviteProvider).reveal;
+                  if (reveal == null) return const SizedBox.shrink();
+                  final name = titleCaseName(
+                    (reveal.name ?? '').split(' ').first,
+                    turkish: context.locale.languageCode == 'tr',
+                  );
+                  if (name.isEmpty) return const SizedBox.shrink();
+                  return Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 14),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
                     ),
-                  ),
-                );
-              }),
+                    decoration: Emerald.tint(radius: 12),
+                    child: Text(
+                      'invite.quiz_banner'.tr(namedArgs: {'name': name}),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: context.accentOnTint,
+                      ),
+                    ),
+                  );
+                },
+              ),
 
               SizedBox(height: 8),
 
@@ -221,7 +230,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                           question.question.tr(),
                           style: TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                             height: 1.4,
                           ),
@@ -262,7 +271,9 @@ class _QuizPageState extends ConsumerState<QuizPage>
                       elevation: 0,
                     ),
                     child: Text(
-                      quizState.isLastQuestion ? 'quiz.see_results'.tr() : 'common.continue'.tr(),
+                      quizState.isLastQuestion
+                          ? 'quiz.see_results'.tr()
+                          : 'common.continue'.tr(),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -403,7 +414,7 @@ class _ResultPage extends ConsumerWidget {
                 dominant.displayName,
                 style: TextStyle(
                   fontSize: 26,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -421,9 +432,9 @@ class _ResultPage extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    'quiz.secondary_type'.tr(namedArgs: {
-                      'name': secondary.displayName,
-                    }),
+                    'quiz.secondary_type'.tr(
+                      namedArgs: {'name': secondary.displayName},
+                    ),
                     style: TextStyle(
                       fontSize: 13,
                       color: context.colors.primary,
@@ -471,7 +482,7 @@ class _ResultPage extends ConsumerWidget {
                       'quiz.personality_distribution'.tr(),
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
                     ),
@@ -538,13 +549,15 @@ class _ResultPage extends ConsumerWidget {
                     'invite.share_entry'.tr(),
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.accentOnTint,
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
                     backgroundColor: Emerald.base.withValues(alpha: 0.15),
-                    side: BorderSide(color: Emerald.base.withValues(alpha: 0.45)),
+                    side: BorderSide(
+                      color: Emerald.base.withValues(alpha: 0.45),
+                    ),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -663,7 +676,7 @@ class _ScoreBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: isDominant
-                          ? FontWeight.w700
+                          ? FontWeight.w600
                           : FontWeight.w400,
                       color: isDominant
                           ? context.colors.primary
@@ -700,7 +713,7 @@ class _ScoreBar extends StatelessWidget {
               '%$percent',
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: isDominant ? FontWeight.w700 : FontWeight.w400,
+                fontWeight: isDominant ? FontWeight.w600 : FontWeight.w400,
                 color: isDominant
                     ? context.colors.primary
                     : context.colors.textSecondary,

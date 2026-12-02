@@ -33,8 +33,8 @@ class PersonalityAnalysisPage extends ConsumerWidget {
     // gizlemek yerine "henüz tek kayıt var" boş durumunu göster.
     final List<PersonalityProfile> history =
         (currentUser?.personalityHistory.isNotEmpty ?? false)
-            ? currentUser!.personalityHistory
-            : (profile != null ? [profile] : const []);
+        ? currentUser!.personalityHistory
+        : (profile != null ? [profile] : const []);
 
     return Scaffold(
       backgroundColor: context.colors.scaffold,
@@ -49,7 +49,7 @@ class PersonalityAnalysisPage extends ConsumerWidget {
           'personality_analysis.title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 17,
           ),
         ),
@@ -207,18 +207,14 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Iconsax.activity,
-              size: 56,
-              color: context.colors.primary,
-            ),
+            Icon(Iconsax.activity, size: 56, color: context.colors.primary),
             const SizedBox(height: 16),
             Text(
               'match.no_profile'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),

@@ -81,7 +81,8 @@ class _VenueSocialProof {
   }) {
     // Tam liste henüz yüklenmediyse elimizdeki tek yorumla başla (kart
     // boş görünmesin), yüklenince kendiliğinden güncellenir.
-    final reviews = ref.watch(venueReviewsProvider(placeId)).valueOrNull ??
+    final reviews =
+        ref.watch(venueReviewsProvider(placeId)).valueOrNull ??
         (seed != null ? [seed] : const <VenueReviewModel>[]);
     final myUid = ref.watch(currentUserProvider)?.uid;
     final friends = {
@@ -93,8 +94,7 @@ class _VenueSocialProof {
       for (final r in reviews)
         if (r.rating >= _kGoodReviewMinRating) r.authorUid,
     };
-    final recommenderUid =
-        goodReviewers.where(friends.containsKey).firstOrNull;
+    final recommenderUid = goodReviewers.where(friends.containsKey).firstOrNull;
     return _VenueSocialProof(
       friendRecommended: recommenderUid != null,
       isUserFavorite: goodReviewers.length >= _kUserFavoriteMinReviewers,
@@ -226,25 +226,25 @@ class _HomePageState extends ConsumerState<HomePage> {
                                               '',
                                           turkish:
                                               context.locale.languageCode ==
-                                                  'tr',
+                                              'tr',
                                         ),
                                       },
                                     ),
+                                    // Selamlama küçük üst satır; başlık
+                                    // ürünün sorusu (unslop: selamlama
+                                    // başlık olmaz).
                                     style: TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.bold,
-                                      color: context.colors.textPrimary,
+                                      fontSize: 14,
+                                      color: context.colors.textSecondary,
                                     ),
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: 4),
                                   Text(
                                     'home.subtitle'.tr(),
                                     style: TextStyle(
-                                      fontSize: 14,
-                                      color: Theme.of(context).brightness ==
-                                              Brightness.dark
-                                          ? Colors.white60
-                                          : context.colors.textSecondary,
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.w600,
+                                      color: context.colors.textPrimary,
                                     ),
                                   ),
                                 ],
@@ -252,7 +252,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                             ),
                             GestureDetector(
                               onTap: () =>
-                                  ref.read(mainTabIndexProvider.notifier).state =
+                                  ref
+                                          .read(mainTabIndexProvider.notifier)
+                                          .state =
                                       3,
                               child: CircularAvatar(
                                 name: currentUser?.name ?? '',
@@ -276,22 +278,24 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 'home.friends_section'.tr(),
                                 style: TextStyle(
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: context.colors.textPrimary,
                                 ),
                               ),
                             ),
                             if (connections.isNotEmpty)
                               TextButton(
-                                onPressed: () => ref
-                                    .read(mainTabIndexProvider.notifier)
-                                    .state = 2,
+                                onPressed: () =>
+                                    ref
+                                            .read(mainTabIndexProvider.notifier)
+                                            .state =
+                                        2,
                                 style: TextButton.styleFrom(
                                   foregroundColor:
                                       Theme.of(context).brightness ==
-                                              Brightness.dark
-                                          ? _kAccentGreen
-                                          : const Color(0xFF059669),
+                                          Brightness.dark
+                                      ? _kAccentGreen
+                                      : const Color(0xFF059669),
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 8,
                                   ),
@@ -318,9 +322,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 horizontal: 20,
                               ),
                               child: _NoFriendsCard(
-                                onAddFriend: () => ref
-                                    .read(mainTabIndexProvider.notifier)
-                                    .state = 2,
+                                onAddFriend: () =>
+                                    ref
+                                            .read(mainTabIndexProvider.notifier)
+                                            .state =
+                                        2,
                               ),
                             )
                           : SizedBox(
@@ -333,8 +339,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 itemCount: sortedConnections.length,
                                 separatorBuilder: (_, _) =>
                                     const SizedBox(width: 12),
-                                itemBuilder: (_, i) =>
-                                    _HomeFriendCard(friend: sortedConnections[i]),
+                                itemBuilder: (_, i) => _HomeFriendCard(
+                                  friend: sortedConnections[i],
+                                ),
                               ),
                             ),
                     ),
@@ -351,7 +358,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                           'home.featured_section'.tr(),
                           style: TextStyle(
                             fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -381,15 +388,14 @@ class _HomePageState extends ConsumerState<HomePage> {
                               .where((r) => seenPlaces.add(r.placeId))
                               .toList();
                           final apiVenues = personalizedAsync.valueOrNull ?? [];
-                          final reviewIds =
-                              reviews.map((r) => r.placeId).toSet();
+                          final reviewIds = reviews
+                              .map((r) => r.placeId)
+                              .toSet();
                           final List<_HybridItem> items = [
                             ...reviews.map((r) => _ReviewItem(r)),
                             if (reviews.length < _kMaxHybridVenues)
                               ...apiVenues
-                                  .where(
-                                    (p) => !reviewIds.contains(p.placeId),
-                                  )
+                                  .where((p) => !reviewIds.contains(p.placeId))
                                   .take(_kMaxHybridVenues - reviews.length)
                                   .map((p) => _PlaceItem(p)),
                           ];
@@ -459,7 +465,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                           'home.personality_section'.tr(),
                           style: TextStyle(
                             fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -504,9 +510,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       ),
                     ),
 
-                    SliverToBoxAdapter(
-                      child: SizedBox(height: navInset + 24),
-                    ),
+                    SliverToBoxAdapter(child: SizedBox(height: navInset + 24)),
                   ],
                 ),
               ),
@@ -608,7 +612,9 @@ class _PersonalityActionCard extends StatelessWidget {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: _kAccentGreenBase.withValues(alpha: isDark ? 0.20 : 0.16),
+                    color: _kAccentGreenBase.withValues(
+                      alpha: isDark ? 0.20 : 0.16,
+                    ),
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -633,7 +639,7 @@ class _PersonalityActionCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -696,7 +702,7 @@ class _NoFriendsCard extends StatelessWidget {
                   'home.no_friends_hint'.tr(),
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
                   ),
                 ),
@@ -724,7 +730,7 @@ class _NoFriendsCard extends StatelessWidget {
                 'home.add_friend_button'.tr(),
                 style: const TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),
@@ -784,35 +790,41 @@ class _HomeFriendCard extends ConsumerWidget {
                   ),
                 ),
                 // Uyum yüzdesi (iki profil de varsa) ya da kişilik tipi
-                Builder(builder: (context) {
-                  final mine =
-                      ref.watch(currentUserProvider)?.personalityProfile;
-                  final theirs = friend.personalityProfile;
-                  final String? info = theirs == null
-                      ? null
-                      : mine != null
-                          ? 'home.compat_short'.tr(namedArgs: {
-                              'value': '${mine.compatibilityWith(theirs)}',
-                            })
-                          : theirs.dominantType.displayName;
-                  return SizedBox(
-                    height: 15,
-                    child: info == null
+                Builder(
+                  builder: (context) {
+                    final mine = ref
+                        .watch(currentUserProvider)
+                        ?.personalityProfile;
+                    final theirs = friend.personalityProfile;
+                    final String? info = theirs == null
                         ? null
-                        : Text(
-                            info,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Theme.of(context).brightness ==
-                                      Brightness.dark
-                                  ? Colors.white54
-                                  : context.colors.textSecondary,
+                        : mine != null
+                        ? 'home.compat_short'.tr(
+                            namedArgs: {
+                              'value': '${mine.compatibilityWith(theirs)}',
+                            },
+                          )
+                        : theirs.dominantType.displayName;
+                    return SizedBox(
+                      height: 15,
+                      child: info == null
+                          ? null
+                          : Text(
+                              info,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                color:
+                                    Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? Colors.white54
+                                    : context.colors.textSecondary,
+                              ),
                             ),
-                          ),
-                  );
-                }),
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -821,9 +833,7 @@ class _HomeFriendCard extends ConsumerWidget {
             onTap: () {
               ref.read(selectedFriendUidProvider.notifier).state = friend.uid;
               ref.read(mainTabIndexProvider.notifier).state = 1;
-              ref
-                  .read(friendsProvider.notifier)
-                  .incrementMeetCount(friend.uid);
+              ref.read(friendsProvider.notifier).incrementMeetCount(friend.uid);
             },
             child: Container(
               width: double.infinity,
@@ -883,10 +893,9 @@ class _ReviewCarouselCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final fetchedPhotos = ref.watch(venuePhotosProvider(review.placeId));
-    final freshPhotoUrl =
-        fetchedPhotos.value?.isNotEmpty == true
-            ? fetchedPhotos.value!.first
-            : null;
+    final freshPhotoUrl = fetchedPhotos.value?.isNotEmpty == true
+        ? fetchedPhotos.value!.first
+        : null;
     final displayUrl = freshPhotoUrl ?? review.displayPhotoUrl;
     final social = _VenueSocialProof.watch(ref, review.placeId, seed: review);
     // Mekanın GOOGLE puanı: yeni yorumlar bunu kendi dokümanında taşıyor;
@@ -896,8 +905,7 @@ class _ReviewCarouselCard extends ConsumerWidget {
         ? ref.watch(venueGoogleRatingProvider(review.placeId)).valueOrNull
         : null;
     final googleRating = review.googleRating ?? fallbackRating?.rating;
-    final googleRatingCount =
-        review.googleRatingCount ?? fallbackRating?.count;
+    final googleRatingCount = review.googleRatingCount ?? fallbackRating?.count;
 
     // Mini avatar: mekanı beğenen arkadaş; yoksa yorumu yazan kişi.
     final liker = social.recommender;
@@ -936,10 +944,9 @@ class _PlaceCarouselCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final fetchedPhotos = ref.watch(venuePhotosProvider(venue.placeId));
-    final photoUrl =
-        fetchedPhotos.value?.isNotEmpty == true
-            ? fetchedPhotos.value!.first
-            : venue.photoUrl;
+    final photoUrl = fetchedPhotos.value?.isNotEmpty == true
+        ? fetchedPhotos.value!.first
+        : venue.photoUrl;
     final social = _VenueSocialProof.watch(ref, venue.placeId);
 
     // Kategori bilinmiyorsa fiyat seviyesi (₺₺), o da yoksa "Mekan".
@@ -948,8 +955,8 @@ class _PlaceCarouselCard extends ConsumerWidget {
     final category = typeLabel != 'Mekan'
         ? typeLabel
         : (level != null && level > 0)
-            ? '₺' * level
-            : 'Mekan';
+        ? '₺' * level
+        : 'Mekan';
 
     return _VenueCarouselCard(
       photoUrl: photoUrl,
@@ -1112,7 +1119,7 @@ class _VenueCarouselCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11.5,
+                              fontSize: 12,
                               color: isDark
                                   ? Colors.white54
                                   : context.colors.textSecondary,
@@ -1183,7 +1190,7 @@ class _DistanceBadge extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 10.5,
+              fontSize: 11,
               fontWeight: FontWeight.w600,
               color: Colors.white,
             ),
@@ -1211,7 +1218,7 @@ class _StarScore extends StatelessWidget {
           value.toStringAsFixed(1),
           style: TextStyle(
             fontSize: 12,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -1237,17 +1244,9 @@ class _UserFavoriteBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFFC53D), Color(0xFFFF8A00)],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFFF8A00).withValues(alpha: 0.35),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        // Fotoğrafın üstünde sakin, koyu bir etiket; altın yalnızca ikonda.
+        color: Colors.black.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1255,14 +1254,14 @@ class _UserFavoriteBadge extends StatelessWidget {
           const Icon(
             Icons.workspace_premium_rounded,
             size: 12,
-            color: Colors.white,
+            color: Color(0xFFFFC53D),
           ),
           const SizedBox(width: 4),
           Text(
             'home.user_favorite'.tr(),
             style: const TextStyle(
               fontSize: 10,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: Colors.white,
             ),
           ),
@@ -1278,13 +1277,8 @@ class _VenueCardFallback extends StatelessWidget {
     return Container(
       color: context.colors.primary.withValues(alpha: 0.08),
       child: Center(
-        child: Icon(
-          Iconsax.location,
-          color: context.colors.primary,
-          size: 28,
-        ),
+        child: Icon(Iconsax.location, color: context.colors.primary, size: 28),
       ),
     );
   }
 }
-

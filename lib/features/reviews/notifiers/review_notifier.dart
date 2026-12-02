@@ -33,12 +33,11 @@ class ReviewState {
     bool? isLoading,
     String? errorMessage,
     bool clearError = false,
-  }) =>
-      ReviewState(
-        reviews: reviews ?? this.reviews,
-        isLoading: isLoading ?? this.isLoading,
-        errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-      );
+  }) => ReviewState(
+    reviews: reviews ?? this.reviews,
+    isLoading: isLoading ?? this.isLoading,
+    errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+  );
 }
 
 /// `venue_reviews` koleksiyonu için CRUD + beğeni işlemleri.
@@ -68,7 +67,9 @@ class ReviewNotifier extends Notifier<ReviewState> {
           .where('placeId', isEqualTo: placeId)
           .get();
       final reviews =
-          snap.docs.map((d) => VenueReviewModel.fromMap(d.id, d.data())).toList()
+          snap.docs
+              .map((d) => VenueReviewModel.fromMap(d.id, d.data()))
+              .toList()
             ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       state = state.copyWith(reviews: reviews, isLoading: false);
       return reviews;
@@ -89,7 +90,9 @@ class ReviewNotifier extends Notifier<ReviewState> {
           .where('authorUid', isEqualTo: uid)
           .get();
       final reviews =
-          snap.docs.map((d) => VenueReviewModel.fromMap(d.id, d.data())).toList()
+          snap.docs
+              .map((d) => VenueReviewModel.fromMap(d.id, d.data()))
+              .toList()
             ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       return reviews;
     } catch (e) {
@@ -163,8 +166,9 @@ class ReviewNotifier extends Notifier<ReviewState> {
         // ham photo_reference de saklanır — gösterimde URL her zaman GÜNCEL
         // API key ile yeniden üretilebilsin diye (bkz. VenueReviewModel.
         // displayPhotoUrl açıklaması — key rotasyonunda eski URL'ler kırılıyordu).
-        venuePhotoReference:
-            venuePhotoUrlOverride == null ? venue.photoReference : null,
+        venuePhotoReference: venuePhotoUrlOverride == null
+            ? venue.photoReference
+            : null,
         lat: venue.lat,
         lng: venue.lng,
         venueType: venue.primaryType,
@@ -219,9 +223,7 @@ class ReviewNotifier extends Notifier<ReviewState> {
       if (currentUser != null && currentProfile != null) {
         final evolved = currentProfile.evolvedWith(venue.types, rating: rating);
         if (evolved != currentProfile) {
-          await ref
-              .read(authProvider.notifier)
-              .setPersonalityProfile(evolved);
+          await ref.read(authProvider.notifier).setPersonalityProfile(evolved);
         }
       }
 
@@ -294,13 +296,15 @@ class ReviewNotifier extends Notifier<ReviewState> {
       // Beğeni EKLENDİĞİNDE bildirim gönder (kendi yorumuna değil)
       if (!isCurrentlyLiked && authorUid != uid) {
         final myName = ref.read(authProvider).user?.name ?? '';
-        unawaited(NotificationService.sendNotification(
-          toUid: authorUid,
-          type: 'review_liked',
-          fromName: myName,
-          fromUid: uid,
-          extra: {'venueName': venueName, 'reviewId': reviewId},
-        ));
+        unawaited(
+          NotificationService.sendNotification(
+            toUid: authorUid,
+            type: 'review_liked',
+            fromName: myName,
+            fromUid: uid,
+            extra: {'venueName': venueName, 'reviewId': reviewId},
+          ),
+        );
       }
     } catch (e) {
       debugPrint('[toggleLike] Firestore yazma hatası: $e');
@@ -315,8 +319,8 @@ final reviewProvider = NotifierProvider<ReviewNotifier, ReviewState>(
 // ── Mekana göre yorumlar (tek seferlik, geriye dönük uyumluluk) ──────────────
 final venueReviewsProvider =
     FutureProvider.family<List<VenueReviewModel>, String>((ref, placeId) async {
-  return ref.read(reviewProvider.notifier).loadReviewsForVenue(placeId);
-});
+      return ref.read(reviewProvider.notifier).loadReviewsForVenue(placeId);
+    });
 
 // ── Mekana göre yorumlar — GERÇEK ZAMANLI STREAM (otomatik yeniden deneme) ────
 //
@@ -331,55 +335,59 @@ final venueReviewsProvider =
 // 3 deneme sonunda da hata alınırsa controller'a hata iletilir (gerçek hata UI).
 final venueReviewsStreamProvider =
     StreamProvider.family<List<VenueReviewModel>, String>((ref, placeId) {
-  final controller = StreamController<List<VenueReviewModel>>();
-  int retries = 0;
-  const maxRetries = 3;
-  StreamSubscription<List<VenueReviewModel>>? sub;
+      final controller = StreamController<List<VenueReviewModel>>();
+      int retries = 0;
+      const maxRetries = 3;
+      StreamSubscription<List<VenueReviewModel>>? sub;
 
-  void startStream() {
-    sub?.cancel();
-    sub = FirebaseFirestore.instance
-        .collection('venue_reviews')
-        .where('placeId', isEqualTo: placeId)
-        .snapshots()
-        .map((snap) => snap.docs
-            .map((d) => VenueReviewModel.fromMap(d.id, d.data()))
-            .toList()
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)))
-        .listen(
-          (data) {
-            retries = 0; // başarılı alım → sayacı sıfırla
-            if (!controller.isClosed) controller.add(data);
-          },
-          onError: (Object e) async {
-            if (controller.isClosed) return;
-            if (retries < maxRetries) {
-              retries++;
-              await Future.delayed(const Duration(seconds: 2));
-              if (!controller.isClosed) startStream();
-            } else {
-              controller.addError(e); // 3 denemede başarısız → hatayı ilet
-            }
-          },
-          cancelOnError: true,
-        );
-  }
+      void startStream() {
+        sub?.cancel();
+        sub = FirebaseFirestore.instance
+            .collection('venue_reviews')
+            .where('placeId', isEqualTo: placeId)
+            .snapshots()
+            .map(
+              (snap) =>
+                  snap.docs
+                      .map((d) => VenueReviewModel.fromMap(d.id, d.data()))
+                      .toList()
+                    ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+            )
+            .listen(
+              (data) {
+                retries = 0; // başarılı alım → sayacı sıfırla
+                if (!controller.isClosed) controller.add(data);
+              },
+              onError: (Object e) async {
+                if (controller.isClosed) return;
+                if (retries < maxRetries) {
+                  retries++;
+                  await Future.delayed(const Duration(seconds: 2));
+                  if (!controller.isClosed) startStream();
+                } else {
+                  controller.addError(e); // 3 denemede başarısız → hatayı ilet
+                }
+              },
+              cancelOnError: true,
+            );
+      }
 
-  startStream();
+      startStream();
 
-  ref.onDispose(() {
-    sub?.cancel();
-    controller.close();
-  });
+      ref.onDispose(() {
+        sub?.cancel();
+        controller.close();
+      });
 
-  return controller.stream;
-});
+      return controller.stream;
+    });
 
 // ── Kullanıcının kendi yorumları ──────────────────────────────────────────────
-final myReviewsProvider =
-    FutureProvider.family<List<VenueReviewModel>, String>((ref, uid) async {
-  return ref.read(reviewProvider.notifier).loadMyReviews(uid);
-});
+final myReviewsProvider = FutureProvider.family<List<VenueReviewModel>, String>(
+  (ref, uid) async {
+    return ref.read(reviewProvider.notifier).loadMyReviews(uid);
+  },
+);
 
 // ── Ana sayfa carousel'i için "yakınınızdaki beğenilen mekanlar" ─────────────
 //
@@ -422,8 +430,7 @@ final topReviewsProvider = FutureProvider<List<VenueReviewModel>>((ref) async {
     if (myLat != null && myLng != null) {
       reviews = reviews.where((r) {
         if (r.lat == null || r.lng == null) return false;
-        final distanceKm =
-            GeoUtils.haversineKm(myLat, myLng, r.lat!, r.lng!);
+        final distanceKm = GeoUtils.haversineKm(myLat, myLng, r.lat!, r.lng!);
         return distanceKm <= AppConfig.nearbyLikedVenuesRadiusKm;
       }).toList();
     }

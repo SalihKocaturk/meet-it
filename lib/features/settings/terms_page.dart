@@ -14,7 +14,11 @@ class TermsPage extends StatelessWidget {
         backgroundColor: context.colors.scaffold,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Iconsax.arrow_left_2, color: context.colors.textPrimary, size: 20),
+          icon: Icon(
+            Iconsax.arrow_left_2,
+            color: context.colors.textPrimary,
+            size: 20,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
@@ -59,7 +63,7 @@ class TermsPage extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: 15,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),

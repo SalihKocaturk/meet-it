@@ -165,7 +165,7 @@ class MapMarkerBuilder {
             style: TextStyle(
               color: Colors.white,
               fontSize: innerRadius * 0.85,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
           ),
           textDirection: ui.TextDirection.ltr,
@@ -180,10 +180,7 @@ class MapMarkerBuilder {
       }
 
       final picture = recorder.endRecording();
-      final img = await picture.toImage(
-        renderSize.round(),
-        renderSize.round(),
-      );
+      final img = await picture.toImage(renderSize.round(), renderSize.round());
       final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
       return BitmapDescriptor.bytes(
         bytes!.buffer.asUint8List(),

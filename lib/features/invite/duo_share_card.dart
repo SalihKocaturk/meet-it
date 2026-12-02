@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:meetit/core/constants/app_colors.dart';
@@ -38,7 +39,11 @@ class _DuoSheet extends StatefulWidget {
   final UserModel friend;
   final int compat;
 
-  const _DuoSheet({required this.me, required this.friend, required this.compat});
+  const _DuoSheet({
+    required this.me,
+    required this.friend,
+    required this.compat,
+  });
 
   @override
   State<_DuoSheet> createState() => _DuoSheetState();
@@ -57,24 +62,35 @@ class _DuoSheetState extends State<_DuoSheet> {
           _key.currentContext?.findRenderObject() as RenderRepaintBoundary?;
       Uint8List? png;
       if (boundary != null) {
-        final img = await boundary.toImage(pixelRatio: 1080 / DuoShareCard.width);
+        final img = await boundary.toImage(
+          pixelRatio: 1080 / DuoShareCard.width,
+        );
         final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
         png = bytes?.buffer.asUint8List();
       }
       if (!mounted) return;
       final box = context.findRenderObject() as RenderBox?;
-      await SharePlus.instance.share(ShareParams(
-        text: 'duo.share_text'.tr(namedArgs: {
-          'value': '${widget.compat}',
-          'link': WebLinks.download().toString(),
-        }),
-        files: [
-          if (png != null)
-            XFile.fromData(png, mimeType: 'image/png', name: 'meetit-uyum.png'),
-        ],
-        sharePositionOrigin:
-            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-      ));
+      await SharePlus.instance.share(
+        ShareParams(
+          text: 'duo.share_text'.tr(
+            namedArgs: {
+              'value': '${widget.compat}',
+              'link': WebLinks.download().toString(),
+            },
+          ),
+          files: [
+            if (png != null)
+              XFile.fromData(
+                png,
+                mimeType: 'image/png',
+                name: 'meetit-uyum.png',
+              ),
+          ],
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
     } catch (e) {
       debugPrint('[DuoCard] paylaşım hatası: $e');
     } finally {
@@ -126,7 +142,7 @@ class _DuoSheetState extends State<_DuoSheet> {
                   'invite.share_button'.tr(),
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
                 ),
@@ -170,38 +186,38 @@ class DuoShareCard extends StatelessWidget {
     final theirType = friend.personalityProfile?.dominantType;
 
     Widget person(UserModel u, PersonalityType? t) => Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(3),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Emerald.base,
-              ),
-              child: CircularAvatar(
-                name: u.name,
-                photoUrl: u.photoUrl,
-                radius: 48,
-                outline: false,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              first(u.name),
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-              ),
-            ),
-            if (t != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                '${t.emoji} ${t.displayName}',
-                style: const TextStyle(fontSize: 12.5, color: Colors.white70),
-              ),
-            ],
-          ],
-        );
+      children: [
+        Container(
+          padding: const EdgeInsets.all(3),
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: Emerald.base,
+          ),
+          child: CircularAvatar(
+            name: u.name,
+            photoUrl: u.photoUrl,
+            radius: 48,
+            outline: false,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          first(u.name),
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+        ),
+        if (t != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            t.displayName,
+            style: const TextStyle(fontSize: 13, color: Colors.white70),
+          ),
+        ],
+      ],
+    );
 
     return SizedBox(
       width: width,
@@ -233,7 +249,7 @@ class DuoShareCard extends StatelessWidget {
                     'MeetIt',
                     style: TextStyle(
                       fontSize: 17,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
                   ),
@@ -244,7 +260,11 @@ class DuoShareCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Expanded(child: person(me, myType)),
-                  const Text('🤝', style: TextStyle(fontSize: 30)),
+                  Icon(
+                    Iconsax.link_21,
+                    size: 28,
+                    color: Colors.white.withValues(alpha: 0.8),
+                  ),
                   Expanded(child: person(friend, theirType)),
                 ],
               ),
@@ -253,7 +273,7 @@ class DuoShareCard extends StatelessWidget {
                 '%$compat',
                 style: const TextStyle(
                   fontSize: 84,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w600,
                   color: Emerald.light,
                   letterSpacing: -3,
                   height: 1,
@@ -264,25 +284,30 @@ class DuoShareCard extends StatelessWidget {
                 'duo.card_caption'.tr(),
                 style: const TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),
               const Spacer(),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 16,
+                ),
                 decoration: BoxDecoration(
                   color: Emerald.base.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Emerald.base.withValues(alpha: 0.45)),
+                  border: Border.all(
+                    color: Emerald.base.withValues(alpha: 0.45),
+                  ),
                 ),
                 child: Text(
                   'duo.card_cta'.tr(),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
                 ),

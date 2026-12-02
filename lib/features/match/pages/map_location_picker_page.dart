@@ -69,9 +69,7 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
       // Daha önce kaydedilmiş bir konum desteklenen şehirlerin dışındaysa
       // (örn. eski bir kayıt veya GPS hatası), kullanıcıyı doğrudan o
       // noktada bırakmak yerine varsayılan şehre çekiyoruz.
-      _center = _isSupported(widget.initial!)
-          ? widget.initial!
-          : _center;
+      _center = _isSupported(widget.initial!) ? widget.initial! : _center;
     } else {
       _getInitialGps();
     }
@@ -224,8 +222,10 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
 
   @override
   Widget build(BuildContext context) {
-    final currentCity =
-        SupportedCities.cityAt(_center.latitude, _center.longitude);
+    final currentCity = SupportedCities.cityAt(
+      _center.latitude,
+      _center.longitude,
+    );
     return Scaffold(
       body: Stack(
         children: [
@@ -290,7 +290,8 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                           child: Icon(
                             Iconsax.arrow_left_2,
                             size: 16,
-                            color: Theme.of(context).brightness != Brightness.dark
+                            color:
+                                Theme.of(context).brightness != Brightness.dark
                                 ? Colors.black87
                                 : Colors.white70,
                           ),
@@ -498,17 +499,13 @@ class _MapLocationPickerPageState extends State<MapLocationPickerPage> {
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Iconsax.check,
-                          color: Colors.white,
-                          size: 20,
-                        ),
+                        Icon(Iconsax.check, color: Colors.white, size: 20),
                         SizedBox(width: 8),
                         Text(
                           'map_picker.confirm'.tr(),
                           style: TextStyle(
                             fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
                         ),

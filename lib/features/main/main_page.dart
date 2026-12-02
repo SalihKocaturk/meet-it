@@ -361,7 +361,7 @@ class _NavItem extends StatelessWidget {
           child: Center(
             child: AnimatedScale(
               duration: const Duration(milliseconds: 260),
-              curve: Curves.easeOutBack,
+              curve: Curves.easeOutCubic,
               scale: isSelected ? 1.0 : 0.94,
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 200),

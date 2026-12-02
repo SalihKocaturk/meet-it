@@ -85,7 +85,8 @@ Future<T?> showAppAlert<T>({
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: (headerBackgroundColor ?? iconColor).withValues(alpha: headerBackgroundColor != null ? 1 : 0.12,
+                  color: (headerBackgroundColor ?? iconColor).withValues(
+                    alpha: headerBackgroundColor != null ? 1 : 0.12,
                   ),
                   shape: BoxShape.circle,
                 ),
@@ -97,7 +98,7 @@ Future<T?> showAppAlert<T>({
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: colors.textPrimary,
                 ),
               ),
@@ -165,7 +166,7 @@ Future<T?> showAppAlert<T>({
                         confirmBtnText ?? 'OK',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),

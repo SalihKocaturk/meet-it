@@ -75,7 +75,7 @@ class FriendsPage extends ConsumerWidget {
                           'friends.title'.tr(),
                           style: TextStyle(
                             fontSize: 22,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -118,14 +118,17 @@ class FriendsPage extends ConsumerWidget {
                         horizontal: 12,
                         vertical: 7,
                       ),
-                      decoration: Emerald.tint(radius: 20),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: context.colors.border),
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Iconsax.hashtag,
                             size: 14,
-                            color: context.accentOnTint,
+                            color: context.colors.textSecondary,
                           ),
                           const SizedBox(width: 4),
                           Text(
@@ -133,7 +136,7 @@ class FriendsPage extends ConsumerWidget {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: context.accentOnTint,
+                              color: context.colors.textPrimary,
                             ),
                           ),
                         ],
@@ -169,7 +172,7 @@ class FriendsPage extends ConsumerWidget {
                 height: 46,
                 decoration: BoxDecoration(
                   color: context.colors.card,
-                  borderRadius: BorderRadius.circular(23),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: context.colors.border),
                 ),
                 child: Row(
@@ -298,7 +301,7 @@ class _TabButton extends StatelessWidget {
           margin: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             color: isSelected ? Emerald.base : Colors.transparent,
-            borderRadius: BorderRadius.circular(19),
+            borderRadius: BorderRadius.circular(9),
           ),
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -514,13 +517,13 @@ class _ConnectionsTab extends ConsumerWidget {
 class _PollsSection extends ConsumerWidget {
   const _PollsSection();
 
-  void _openAll(BuildContext context) => Navigator.of(context).push(
-    MaterialPageRoute<void>(builder: (_) => const PollManagementPage()),
-  );
+  void _openAll(BuildContext context) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => const PollManagementPage()));
 
-  void _openComposer(BuildContext context) => Navigator.of(context).push(
-    MaterialPageRoute<void>(builder: (_) => const PollComposerPage()),
-  );
+  void _openComposer(BuildContext context) => Navigator.of(
+    context,
+  ).push(MaterialPageRoute<void>(builder: (_) => const PollComposerPage()));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -619,7 +622,7 @@ class _PollsSection extends ConsumerWidget {
                           title,
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -629,7 +632,7 @@ class _PollsSection extends ConsumerWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: context.colors.textSecondary,
                           ),
                         ),
@@ -651,27 +654,31 @@ class _PollsSection extends ConsumerWidget {
         Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             onTap: () => _openComposer(context),
             child: Container(
               height: 48,
-              decoration: Emerald.tint(radius: 14),
+              decoration: BoxDecoration(
+                color: context.colors.card,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: context.colors.border),
+              ),
               alignment: Alignment.center,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    Iconsax.add_circle,
+                    Iconsax.add,
                     size: 18,
-                    color: context.accentOnTint,
+                    color: context.colors.textSecondary,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'poll.create_new'.tr(),
                     style: TextStyle(
                       fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: context.accentOnTint,
+                      fontWeight: FontWeight.w600,
+                      color: context.colors.textPrimary,
                     ),
                   ),
                 ],
@@ -770,13 +777,13 @@ class _SuggestionTile extends ConsumerWidget {
               ],
             ),
           ),
-          // Sade, çerçevesiz "Ekle": alt alta sıralanınca sağ taraf
-          // ağırlaşmasın diye ikon ve çerçeve yok, yalnızca zümrüt ton.
+          // Sade, nötr "Ekle": listede alt alta tekrarlandığı için vurgu
+          // rengini taşımaz; zümrüt ekranın asıl seçimine kalır.
           Material(
-            color: Emerald.base.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(18),
+            color: context.colors.textPrimary.withValues(alpha: 0.06),
+            borderRadius: BorderRadius.circular(10),
             child: InkWell(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(10),
               onTap: () => ref
                   .read(friendsProvider.notifier)
                   .sendFriendRequest(friend.uid),
@@ -790,7 +797,7 @@ class _SuggestionTile extends ConsumerWidget {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: context.accentOnTint,
+                    color: context.colors.textPrimary,
                   ),
                 ),
               ),

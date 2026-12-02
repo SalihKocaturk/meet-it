@@ -48,8 +48,8 @@ final venuePhotosProvider = FutureProvider.family<List<String>, String>((
 /// (bkz. VenueRatingService).
 final venueGoogleRatingProvider =
     FutureProvider.family<VenueGoogleRating, String>((ref, placeId) {
-  return VenueRatingService.fetch(placeId);
-});
+      return VenueRatingService.fetch(placeId);
+    });
 
 /// Tek bir mekanın detay sayfası: fotoğraf + Google puanı + yorum listesi +
 /// (ziyaret edilmişse) yorum ekleme aksiyonu.
@@ -141,9 +141,7 @@ class VenueDetailPage extends ConsumerWidget {
         .toList();
     final galleryPhotos = <String>{
       ...fetchedPhotos,
-      if (venuePhotoUrls.isNotEmpty)
-        ...venuePhotoUrls
-      else ?venuePhotoUrl,
+      if (venuePhotoUrls.isNotEmpty) ...venuePhotoUrls else ?venuePhotoUrl,
       ...reviews.map((r) => r.photoUrl).whereType<String>(),
     }.toList();
     final hasPhotos = galleryPhotos.isNotEmpty;
@@ -233,7 +231,7 @@ class VenueDetailPage extends ConsumerWidget {
                     venueName,
                     style: TextStyle(
                       fontSize: 20,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
                   ),
@@ -264,7 +262,9 @@ class VenueDetailPage extends ConsumerWidget {
                                   .read(navigatedVenuesProvider.notifier)
                                   .add(place),
                             );
-                            final uri = Uri.parse(place.googleMapsDirectionsUrl);
+                            final uri = Uri.parse(
+                              place.googleMapsDirectionsUrl,
+                            );
                             if (await canLaunchUrl(uri)) {
                               await launchUrl(
                                 uri,
@@ -311,7 +311,7 @@ class VenueDetailPage extends ConsumerWidget {
                           gRating.toStringAsFixed(1),
                           style: TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -337,7 +337,7 @@ class VenueDetailPage extends ConsumerWidget {
                     'venue_detail.reviews_section'.tr(),
                     style: TextStyle(
                       fontSize: 15,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
                   ),
@@ -391,8 +391,11 @@ class VenueDetailPage extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.cloud_off_rounded,
-                          color: context.colors.textSecondary, size: 28),
+                      Icon(
+                        Icons.cloud_off_rounded,
+                        color: context.colors.textSecondary,
+                        size: 28,
+                      ),
                       const SizedBox(height: 8),
                       Text(
                         'Yorumlar yüklenemedi',
@@ -400,8 +403,8 @@ class VenueDetailPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 8),
                       TextButton.icon(
-                        onPressed: () => ref
-                            .invalidate(venueReviewsStreamProvider(placeId)),
+                        onPressed: () =>
+                            ref.invalidate(venueReviewsStreamProvider(placeId)),
                         icon: const Icon(Icons.refresh, size: 16),
                         label: const Text('Tekrar dene'),
                       ),
@@ -430,23 +433,23 @@ class VenueDetailPage extends ConsumerWidget {
                       label: 'venue_detail.add_review'.tr(),
                       style: _ActionStyle.neutral,
                       onTap: () => showAddReviewSheet(
-                          context,
-                          ref,
-                          PlaceResult(
-                            placeId: placeId,
-                            name: venueName,
-                            vicinity: venueAddress,
-                            // photoReference bilinmiyor (sadece hazır URL
-                            // var); gerçek fotoğrafı venuePhotoUrlOverride
-                            // ile veriyoruz.
-                            photoReference: null,
-                            rating: gRating,
-                            userRatingsTotal: gRatingCount,
-                            lat: lat ?? 0,
-                            lng: lng ?? 0,
-                          ),
-                          overridePhotoUrl: venuePhotoUrl,
+                        context,
+                        ref,
+                        PlaceResult(
+                          placeId: placeId,
+                          name: venueName,
+                          vicinity: venueAddress,
+                          // photoReference bilinmiyor (sadece hazır URL
+                          // var); gerçek fotoğrafı venuePhotoUrlOverride
+                          // ile veriyoruz.
+                          photoReference: null,
+                          rating: gRating,
+                          userRatingsTotal: gRatingCount,
+                          lat: lat ?? 0,
+                          lng: lng ?? 0,
                         ),
+                        overridePhotoUrl: venuePhotoUrl,
+                      ),
                     )
                   : _InfoNote(
                       icon: Iconsax.info_circle,
@@ -468,15 +471,19 @@ Future<void> _shareVenue(BuildContext context, PlaceResult place) async {
   final box = context.findRenderObject() as RenderBox?;
   final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
   final address = place.vicinity == null ? '' : '\n${place.vicinity}';
-  await SharePlus.instance.share(ShareParams(
-    text: 'venue_detail.share_text'.tr(namedArgs: {
-      'name': place.name,
-      'address': address,
-      'maps': place.googleMapsUrl,
-      'app': WebLinks.download().toString(),
-    }),
-    sharePositionOrigin: origin,
-  ));
+  await SharePlus.instance.share(
+    ShareParams(
+      text: 'venue_detail.share_text'.tr(
+        namedArgs: {
+          'name': place.name,
+          'address': address,
+          'maps': place.googleMapsUrl,
+          'app': WebLinks.download().toString(),
+        },
+      ),
+      sharePositionOrigin: origin,
+    ),
+  );
 }
 
 // ── Mekan Aksiyon Butonu ─────────────────────────────────────────────────────
@@ -507,15 +514,15 @@ class _VenueActionButton extends StatelessWidget {
     final (Color bg, Color iconColor, Color textColor) = switch (style) {
       _ActionStyle.primary => (Emerald.base, Colors.white, Colors.white),
       _ActionStyle.tinted => (
-          Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
-          context.accentStrong,
-          context.accentStrong,
-        ),
+        Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
+        context.accentStrong,
+        context.accentStrong,
+      ),
       _ActionStyle.neutral => (
-          context.colors.card,
-          context.accentStrong,
-          context.colors.textPrimary,
-        ),
+        context.colors.card,
+        context.accentStrong,
+        context.colors.textPrimary,
+      ),
     };
 
     return Material(
@@ -538,7 +545,7 @@ class _VenueActionButton extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: textColor,
                   ),
                 ),
@@ -770,7 +777,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
       tween: Tween(
         begin: 0.0,
         end: 1.2,
-      ).chain(CurveTween(curve: Curves.easeOutBack)),
+      ).chain(CurveTween(curve: Curves.easeOutCubic)),
       weight: 35,
     ),
     TweenSequenceItem(tween: ConstantTween(1.2), weight: 20),
@@ -802,13 +809,15 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
 
   Future<void> _toggleLike(WidgetRef ref, String uid) async {
     // Stream provider otomatik güncellediği için invalidate'e gerek yok.
-    await ref.read(reviewProvider.notifier).toggleLike(
-      reviewId: review.id,
-      uid: uid,
-      isCurrentlyLiked: review.isLikedBy(uid),
-      authorUid: review.authorUid,
-      venueName: review.venueName,
-    );
+    await ref
+        .read(reviewProvider.notifier)
+        .toggleLike(
+          reviewId: review.id,
+          uid: uid,
+          isCurrentlyLiked: review.isLikedBy(uid),
+          authorUid: review.authorUid,
+          venueName: review.venueName,
+        );
   }
 
   // Çift dokunma: Instagram'da olduğu gibi SADECE beğenir, asla beğeniyi
@@ -821,7 +830,11 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
     }
   }
 
-  void _showReportSheet(BuildContext context, WidgetRef ref, String reporterUid) {
+  void _showReportSheet(
+    BuildContext context,
+    WidgetRef ref,
+    String reporterUid,
+  ) {
     final reasons = [
       (icon: Iconsax.slash, label: 'safety.reason_inappropriate'.tr()),
       (icon: Iconsax.information, label: 'safety.reason_spam_review'.tr()),
@@ -878,7 +891,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                         Text(
                           'safety.report_review_title'.tr(),
                           style: TextStyle(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             fontSize: 16,
                             color: context.colors.textPrimary,
                           ),
@@ -902,11 +915,13 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                 (r) => InkWell(
                   onTap: () async {
                     Navigator.pop(context);
-                    await ref.read(reviewProvider.notifier).reportReview(
-                      reviewId: review.id,
-                      reporterUid: reporterUid,
-                      reason: r.label,
-                    );
+                    await ref
+                        .read(reviewProvider.notifier)
+                        .reportReview(
+                          reviewId: review.id,
+                          reporterUid: reporterUid,
+                          reason: r.label,
+                        );
                     // Şikâyetten sonra yorum sahibini engellemeyi teklif et.
                     if (context.mounted && review.authorUid != reporterUid) {
                       await showBlockUserDialog(
@@ -920,11 +935,16 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 14),
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
                     child: Row(
                       children: [
-                        Icon(r.icon,
-                            size: 20, color: context.colors.textSecondary),
+                        Icon(
+                          r.icon,
+                          size: 20,
+                          color: context.colors.textSecondary,
+                        ),
                         const SizedBox(width: 14),
                         Text(
                           r.label,
@@ -934,8 +954,11 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                           ),
                         ),
                         const Spacer(),
-                        Icon(Iconsax.arrow_right_3,
-                            size: 16, color: context.colors.hint),
+                        Icon(
+                          Iconsax.arrow_right_3,
+                          size: 16,
+                          color: context.colors.hint,
+                        ),
                       ],
                     ),
                   ),
@@ -984,9 +1007,9 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
     void openFriendProfile() {
       final f = friend;
       if (f == null) return;
-      Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => FriendProfilePage(friend: f)),
-      );
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => FriendProfilePage(friend: f)));
     }
 
     // Yorumun her yerine (yıldız/sil ikonu hariç) çift dokununca beğen —
@@ -1147,7 +1170,10 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                 size: 90,
                 color: Colors.white,
                 shadows: [
-                  Shadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 16),
+                  Shadow(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    blurRadius: 16,
+                  ),
                 ],
               ),
             ),
@@ -1318,7 +1344,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                 'review.add_title'.tr(),
                 style: const TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 4),
@@ -1346,13 +1372,10 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                 allowHalfRating: false,
                 itemCount: 5,
                 itemSize: 36,
-                itemPadding:
-                    const EdgeInsets.symmetric(horizontal: 3),
+                itemPadding: const EdgeInsets.symmetric(horizontal: 3),
                 unratedColor: Colors.grey.withValues(alpha: 0.3),
-                itemBuilder: (context, _) => const Icon(
-                  Icons.star_rounded,
-                  color: Color(0xFFFFB800),
-                ),
+                itemBuilder: (context, _) =>
+                    const Icon(Icons.star_rounded, color: Color(0xFFFFB800)),
                 onRatingUpdate: (value) =>
                     setState(() => _rating = value.toInt()),
               ),
@@ -1484,7 +1507,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                 ),

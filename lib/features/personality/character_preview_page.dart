@@ -21,19 +21,21 @@ class _CharacterPreviewPageState extends State<CharacterPreviewPage> {
   static const _types = PersonalityType.values;
 
   static Map<PersonalityType, String> get _labels => {
-    PersonalityType.sosyalKelebek: 'character_preview.social_butterfly_label'.tr(),
-    PersonalityType.sakinRuh:      'character_preview.calm_soul_label'.tr(),
-    PersonalityType.maceraperest:  'character_preview.adventurer_label'.tr(),
-    PersonalityType.entelektuel:   'character_preview.intellectual_label'.tr(),
-    PersonalityType.gurme:         'character_preview.foodie_label'.tr(),
+    PersonalityType.sosyalKelebek: 'character_preview.social_butterfly_label'
+        .tr(),
+    PersonalityType.sakinRuh: 'character_preview.calm_soul_label'.tr(),
+    PersonalityType.maceraperest: 'character_preview.adventurer_label'.tr(),
+    PersonalityType.entelektuel: 'character_preview.intellectual_label'.tr(),
+    PersonalityType.gurme: 'character_preview.foodie_label'.tr(),
   };
 
   static Map<PersonalityType, String> get _descriptions => {
-    PersonalityType.sosyalKelebek: 'character_preview.social_butterfly_desc'.tr(),
-    PersonalityType.sakinRuh:      'character_preview.calm_soul_desc'.tr(),
-    PersonalityType.maceraperest:  'character_preview.adventurer_desc'.tr(),
-    PersonalityType.entelektuel:   'character_preview.intellectual_desc'.tr(),
-    PersonalityType.gurme:         'character_preview.foodie_desc'.tr(),
+    PersonalityType.sosyalKelebek: 'character_preview.social_butterfly_desc'
+        .tr(),
+    PersonalityType.sakinRuh: 'character_preview.calm_soul_desc'.tr(),
+    PersonalityType.maceraperest: 'character_preview.adventurer_desc'.tr(),
+    PersonalityType.entelektuel: 'character_preview.intellectual_desc'.tr(),
+    PersonalityType.gurme: 'character_preview.foodie_desc'.tr(),
   };
 
   @override
@@ -51,7 +53,7 @@ class _CharacterPreviewPageState extends State<CharacterPreviewPage> {
           'character_preview.title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 17,
           ),
         ),
@@ -101,7 +103,7 @@ class _CharacterPreviewPageState extends State<CharacterPreviewPage> {
               _labels[_type] ?? '',
               style: TextStyle(
                 fontSize: 20,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -149,7 +151,7 @@ class _CharacterPreviewPageState extends State<CharacterPreviewPage> {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: selected
-                              ? FontWeight.w700
+                              ? FontWeight.w600
                               : FontWeight.w400,
                           color: selected
                               ? Colors.white
@@ -193,15 +195,13 @@ class _GenderChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? color : context.colors.card,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: selected ? color : context.colors.border,
-          ),
+          border: Border.all(color: selected ? color : context.colors.border),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 13,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
             color: selected ? Colors.white : context.colors.textPrimary,
           ),
         ),

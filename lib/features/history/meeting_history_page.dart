@@ -23,15 +23,18 @@ class MeetingHistoryPage extends ConsumerWidget {
         backgroundColor: context.colors.scaffold,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Iconsax.arrow_left_2,
-              size: 18, color: context.colors.textPrimary),
+          icon: Icon(
+            Iconsax.arrow_left_2,
+            size: 18,
+            color: context.colors.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           'history.title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -44,8 +47,7 @@ class MeetingHistoryPage extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Iconsax.info_circle,
-                    size: 48, color: context.colors.hint),
+                Icon(Iconsax.info_circle, size: 48, color: context.colors.hint),
                 const SizedBox(height: 12),
                 Text(
                   'common.error'.tr(),
@@ -166,8 +168,10 @@ class _HistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = DateFormat('d MMM y', context.locale.languageCode)
-        .format(record.createdAt);
+    final dateStr = DateFormat(
+      'd MMM y',
+      context.locale.languageCode,
+    ).format(record.createdAt);
 
     return GestureDetector(
       onTap: onTap,
@@ -254,8 +258,9 @@ class _HistoryCard extends StatelessWidget {
               Wrap(
                 spacing: 6,
                 runSpacing: 4,
-                children:
-                    record.activities.map((a) => _Chip(label: a)).toList(),
+                children: record.activities
+                    .map((a) => _Chip(label: a))
+                    .toList(),
               ),
             ],
           ],
@@ -285,8 +290,8 @@ class _AvatarStack extends StatelessWidget {
   // Avatar yarıçapı (border halkası dahil için +2)
   static const double _r = 18.0;
   static const double _borderExtra = 2.0;
-  static const double _outerR = _r + _borderExtra;     // 20
-  static const double _outerD = _outerR * 2;            // 40
+  static const double _outerR = _r + _borderExtra; // 20
+  static const double _outerD = _outerR * 2; // 40
   static const double _offset = 22.0; // iki avatar arasındaki yatay kaydırma
 
   @override
@@ -298,15 +303,19 @@ class _AvatarStack extends StatelessWidget {
 
     // İki katılımcı: sağdaki (arkadaş) arkada, soldaki (ben) önde
     return SizedBox(
-      width: _outerD + _offset,   // 40 + 22 = 62
-      height: _outerD,             // 40
+      width: _outerD + _offset, // 40 + 22 = 62
+      height: _outerD, // 40
       child: Stack(
         children: [
           // Arkadaş — sağda, arkada
           Positioned(
             right: 0,
             top: 0,
-            child: _ring(partnerName!, photoUrl: partnerPhoto, color: cardColor),
+            child: _ring(
+              partnerName!,
+              photoUrl: partnerPhoto,
+              color: cardColor,
+            ),
           ),
           // Ben — solda, önde
           Positioned(
@@ -323,11 +332,7 @@ class _AvatarStack extends StatelessWidget {
     return CircleAvatar(
       radius: _outerR,
       backgroundColor: color,
-      child: CircularAvatar(
-        name: name,
-        photoUrl: photoUrl,
-        radius: _r,
-      ),
+      child: CircularAvatar(name: name, photoUrl: photoUrl, radius: _r),
     );
   }
 }

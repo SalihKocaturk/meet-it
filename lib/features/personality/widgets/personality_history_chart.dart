@@ -41,7 +41,10 @@ class PersonalityHistoryChart extends StatelessWidget {
             Text(
               'personality_analysis.history_empty'.tr(),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12, color: context.colors.textSecondary),
+              style: TextStyle(
+                fontSize: 12,
+                color: context.colors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -63,7 +66,7 @@ class PersonalityHistoryChart extends StatelessWidget {
             'personality_analysis.history_title'.tr(),
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),
@@ -125,8 +128,18 @@ class PersonalityHistoryChart extends StatelessWidget {
 
   static String _formatDate(DateTime d) {
     const months = [
-      'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz',
-      'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara',
+      'Oca',
+      'Şub',
+      'Mar',
+      'Nis',
+      'May',
+      'Haz',
+      'Tem',
+      'Ağu',
+      'Eyl',
+      'Eki',
+      'Kas',
+      'Ara',
     ];
     return '${d.day} ${months[d.month - 1]}';
   }
@@ -190,7 +203,7 @@ class _HistoryLegendRow extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: context.colors.textPrimary,
                   ),
@@ -203,8 +216,8 @@ class _HistoryLegendRow extends StatelessWidget {
                           ? '%0'
                           : '${deltaPoints > 0 ? '+' : ''}%$deltaPoints',
                       style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
                         color: arrowColor,
                       ),
                     ),
@@ -245,15 +258,11 @@ class _HistoryLinePainter extends CustomPainter {
       ..strokeWidth = 1;
     for (var i = 0; i <= 4; i++) {
       final y = chartHeight - (chartHeight * i / 4);
-      canvas.drawLine(
-        Offset(leftPad, y),
-        Offset(size.width, y),
-        gridPaint,
-      );
+      canvas.drawLine(Offset(leftPad, y), Offset(size.width, y), gridPaint);
       final percentLabel = TextPainter(
         text: TextSpan(
           text: '%${i * 25}',
-          style: TextStyle(fontSize: 8.5, color: labelColor),
+          style: TextStyle(fontSize: 9, color: labelColor),
         ),
         textDirection: ui.TextDirection.ltr,
       )..layout();

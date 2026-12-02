@@ -40,7 +40,7 @@ class FriendCompatibilityPage extends ConsumerWidget {
           'friend_compat.title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 17,
           ),
         ),
@@ -60,25 +60,23 @@ class FriendCompatibilityPage extends ConsumerWidget {
                 ),
               )
             : friends.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Text(
-                        'friends.no_friends_desc'.tr(),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: context.colors.textSecondary),
-                      ),
-                    ),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                    itemCount: friends.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
-                    itemBuilder: (_, i) => _FriendCompatTile(
-                      friend: friends[i],
-                      myProfile: myProfile,
-                    ),
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  child: Text(
+                    'friends.no_friends_desc'.tr(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: context.colors.textSecondary),
                   ),
+                ),
+              )
+            : ListView.separated(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                itemCount: friends.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
+                itemBuilder: (_, i) =>
+                    _FriendCompatTile(friend: friends[i], myProfile: myProfile),
+              ),
       ),
     );
   }
@@ -94,22 +92,24 @@ class _FriendCompatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final friendProfile = friend.personalityProfile;
     final hasProfile = friendProfile != null;
-    final compat = hasProfile ? myProfile.compatibilityWith(friendProfile) : null;
+    final compat = hasProfile
+        ? myProfile.compatibilityWith(friendProfile)
+        : null;
 
     return Opacity(
       opacity: hasProfile ? 1 : 0.5,
       child: GestureDetector(
         onTap: hasProfile
             ? () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => FriendCompatibilityDetailPage(
-                      friend: friend,
-                      myProfile: myProfile,
-                      friendProfile: friendProfile,
-                      compatibility: compat!,
-                    ),
+                MaterialPageRoute(
+                  builder: (_) => FriendCompatibilityDetailPage(
+                    friend: friend,
+                    myProfile: myProfile,
+                    friendProfile: friendProfile,
+                    compatibility: compat!,
                   ),
-                )
+                ),
+              )
             : null,
         child: Container(
           padding: const EdgeInsets.all(14),
@@ -120,7 +120,11 @@ class _FriendCompatTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              CircularAvatar(name: friend.name, photoUrl: friend.photoUrl, radius: 22),
+              CircularAvatar(
+                name: friend.name,
+                photoUrl: friend.photoUrl,
+                radius: 22,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -132,7 +136,7 @@ class _FriendCompatTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
                     ),
@@ -158,7 +162,10 @@ class _FriendCompatTile extends StatelessWidget {
               ),
               if (hasProfile) ...[
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: context.colors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
@@ -167,13 +174,17 @@ class _FriendCompatTile extends StatelessWidget {
                     '%$compat',
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.colors.primary,
                     ),
                   ),
                 ),
                 const SizedBox(width: 6),
-                Icon(Iconsax.arrow_right_3, color: context.colors.hint, size: 20),
+                Icon(
+                  Iconsax.arrow_right_3,
+                  color: context.colors.hint,
+                  size: 20,
+                ),
               ],
             ],
           ),
@@ -215,35 +226,32 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
     final key = '${sorted[0].name}_${sorted[1].name}';
     const suggestions = {
       'sosyalKelebek_sosyalKelebek':
-          '🎉 Bar, konser alanı veya eğlence mekanına gidin — ikisi de sever.',
+          'Bar, konser alanı veya eğlence mekanına gidin — ikisi de sever.',
       'sakinRuh_sosyalKelebek':
-          '☕ Kafe veya bahçeli bir restoran her ikinize de hitap eder.',
+          'Kafe veya bahçeli bir restoran her ikinize de hitap eder.',
       'maceraperest_sosyalKelebek':
-          '🎳 Kaçış odası, bowling veya aktivite merkezi eğlenceli olur.',
+          'Kaçış odası, bowling veya aktivite merkezi eğlenceli olur.',
       'entelektuel_sosyalKelebek':
-          '🎨 Sanat galerisi ya da kitabevi kafe güzel bir buluşma noktası.',
+          'Sanat galerisi ya da kitabevi kafe güzel bir buluşma noktası.',
       'gurme_sosyalKelebek':
-          '🍽️ Popüler veya yeni açılan bir restoranı birlikte keşfedebilirsiniz.',
-      'sakinRuh_sakinRuh':
-          '🌿 Sessiz bir kafe veya yeşil bir park mükemmel olur.',
+          'Popüler veya yeni açılan bir restoranı birlikte keşfedebilirsiniz.',
+      'sakinRuh_sakinRuh': 'Sessiz bir kafe veya yeşil bir park mükemmel olur.',
       'maceraperest_sakinRuh':
-          '🚶 Parkta yürüyüş veya hafif açık hava aktivitesi iyi denge kurar.',
-      'entelektuel_sakinRuh':
-          '📚 Müze, antika kafe veya kütüphane kafe iyi uyar.',
+          'Parkta yürüyüş veya hafif açık hava aktivitesi iyi denge kurar.',
+      'entelektuel_sakinRuh': 'Müze, antika kafe veya kütüphane kafe iyi uyar.',
       'gurme_sakinRuh':
-          '🥞 Keyifli bir kahvaltı mekanı veya sakin restoran idealdir.',
+          'Keyifli bir kahvaltı mekanı veya sakin restoran idealdir.',
       'maceraperest_maceraperest':
-          '🏃 Spor aktivitesi, paintball veya doğa yürüyüşü harika olur.',
+          'Spor aktivitesi, paintball veya doğa yürüyüşü harika olur.',
       'entelektuel_maceraperest':
-          '🏛️ Bilim müzesi, sergi veya tarihi bir mekan ilgi çeker.',
+          'Bilim müzesi, sergi veya tarihi bir mekan ilgi çeker.',
       'gurme_maceraperest':
-          '🍜 Yeni bir deneyim restoranı veya sokak yemeği turu ideal.',
+          'Yeni bir deneyim restoranı veya sokak yemeği turu ideal.',
       'entelektuel_entelektuel':
-          '🖼️ Müze, sanat galerisi veya kitabevi doğal tercih.',
-      'gurme_entelektuel':
-          '🍷 Fine dining veya tematik kafe ikinize de uyar.',
+          'Müze, sanat galerisi veya kitabevi doğal tercih.',
+      'gurme_entelektuel': 'Fine dining veya tematik kafe ikinize de uyar.',
       'gurme_gurme':
-          '🌟 Özel bir gastronomi restoranı veya yemek turu sizi bekliyor.',
+          'Özel bir gastronomi restoranı veya yemek turu sizi bekliyor.',
     };
     return suggestions[key] ?? '';
   }
@@ -264,7 +272,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
           friend.name,
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 17,
           ),
         ),
@@ -332,7 +340,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -341,10 +349,14 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 11,
-                            color: Color(int.parse(
-                              myProfile.dominantType.colorHex
-                                  .replaceFirst('#', '0xFF'),
-                            )),
+                            color: Color(
+                              int.parse(
+                                myProfile.dominantType.colorHex.replaceFirst(
+                                  '#',
+                                  '0xFF',
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -367,7 +379,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           '%$compatibility',
                           style: TextStyle(
                             fontSize: 24,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.primary,
                           ),
                         ),
@@ -393,7 +405,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -402,10 +414,12 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 11,
-                            color: Color(int.parse(
-                              friendProfile.dominantType.colorHex
-                                  .replaceFirst('#', '0xFF'),
-                            )),
+                            color: Color(
+                              int.parse(
+                                friendProfile.dominantType.colorHex
+                                    .replaceFirst('#', '0xFF'),
+                              ),
+                            ),
                           ),
                         ),
                       ],
@@ -424,34 +438,38 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
               // ── Kişilik bazlı aktivite önerisi ───────────────────────
-              Builder(builder: (context) {
-                final suggestion = _activitySuggestion(
-                  myProfile.dominantType,
-                  friendProfile.dominantType,
-                );
-                if (suggestion.isEmpty) return const SizedBox.shrink();
-                return Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: context.colors.primary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: context.colors.primary.withValues(alpha: 0.15),
+              Builder(
+                builder: (context) {
+                  final suggestion = _activitySuggestion(
+                    myProfile.dominantType,
+                    friendProfile.dominantType,
+                  );
+                  if (suggestion.isEmpty) return const SizedBox.shrink();
+                  return Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
                     ),
-                  ),
-                  child: Text(
-                    suggestion,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.colors.textPrimary,
-                      height: 1.4,
+                    decoration: BoxDecoration(
+                      color: context.colors.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: context.colors.primary.withValues(alpha: 0.15),
+                      ),
                     ),
-                  ),
-                );
-              }),
+                    child: Text(
+                      suggestion,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: context.colors.textPrimary,
+                        height: 1.4,
+                      ),
+                    ),
+                  );
+                },
+              ),
               const SizedBox(height: 20),
 
               // ── Üst üste bindirilmiş radar chart ──────────────────────
@@ -478,7 +496,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                           'friend_compat.overlap_title'.tr(),
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -495,7 +513,6 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                   ],
                 ),
               ),
-
             ],
           ),
         ),
@@ -503,4 +520,3 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
     );
   }
 }
-

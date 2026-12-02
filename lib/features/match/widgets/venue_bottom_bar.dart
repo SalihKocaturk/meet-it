@@ -75,10 +75,7 @@ class VenueBottomBar extends ConsumerWidget {
               Expanded(
                 child: Text(
                   'match.map_venue_of'.tr(
-                    namedArgs: {
-                      'current': '${index + 1}',
-                      'total': '$total',
-                    },
+                    namedArgs: {'current': '${index + 1}', 'total': '$total'},
                   ),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -124,7 +121,9 @@ class VenueBottomBar extends ConsumerWidget {
                           errorWidget: (_, _, _) => Container(
                             width: 72,
                             height: 72,
-                            color: context.colors.primary.withValues(alpha: 0.06),
+                            color: context.colors.primary.withValues(
+                              alpha: 0.06,
+                            ),
                             child: Icon(
                               Iconsax.gallery_slash,
                               color: context.colors.hint,
@@ -152,7 +151,7 @@ class VenueBottomBar extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
                       ),
@@ -177,7 +176,9 @@ class VenueBottomBar extends ConsumerWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: context.colors.primary.withValues(alpha: 0.08),
+                              color: context.colors.primary.withValues(
+                                alpha: 0.08,
+                              ),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -201,7 +202,9 @@ class VenueBottomBar extends ConsumerWidget {
                                   ),
                                   itemCount: 5,
                                   itemSize: 10,
-                                  unratedColor: Colors.grey.withValues(alpha: 0.3),
+                                  unratedColor: Colors.grey.withValues(
+                                    alpha: 0.3,
+                                  ),
                                 ),
                                 const SizedBox(width: 4),
                                 Text(

@@ -206,7 +206,7 @@ class _StatusDot extends StatelessWidget {
         boxShadow: glowing
             ? [
                 BoxShadow(
-                  color: color.withValues(alpha: 0.55),
+                  color: Colors.black.withValues(alpha: 0.10),
                   blurRadius: 5,
                   spreadRadius: 1,
                 ),

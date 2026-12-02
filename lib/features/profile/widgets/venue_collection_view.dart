@@ -59,9 +59,9 @@ List<PlaceResult> applyVenueFilter(List<PlaceResult> venues, String? key) {
 
 /// Mekan detay sayfasını açar (liste kartı + harita kartı ortak).
 void openVenueDetail(BuildContext context, PlaceResult place) {
-  Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => VenueDetailPage.fromPlace(place)),
-  );
+  Navigator.of(
+    context,
+  ).push(MaterialPageRoute(builder: (_) => VenueDetailPage.fromPlace(place)));
 }
 
 /// Google Maps'i mekanın konumuyla açar.
@@ -143,7 +143,11 @@ class VenueViewModeToggle extends ConsumerWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              segment(Icons.view_agenda_rounded, false, 'profile.view_list'.tr()),
+              segment(
+                Icons.view_agenda_rounded,
+                false,
+                'profile.view_list'.tr(),
+              ),
               segment(Icons.map_rounded, true, 'profile.view_map'.tr()),
             ],
           ),
@@ -231,31 +235,31 @@ class VenueTypeFilterBar extends ConsumerWidget {
       child: SizedBox(
         width: double.infinity,
         child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-        child: Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            _FilterChip(
-              icon: Icons.grid_view_rounded,
-              label: 'profile.filter_all'.tr(),
-              count: venues.length,
-              color: context.colors.primary,
-              selected: selected == null,
-              onTap: () => select(null),
-            ),
-            for (final k in keys)
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
               _FilterChip(
-                icon: VenueTypeStyle.byKey(k).icon,
-                label: VenueTypeStyle.byKey(k).label,
-                count: counts[k]!,
-                color: VenueTypeStyle.byKey(k).colorDark,
-                selected: selected == k,
-                onTap: () => select(selected == k ? null : k),
+                icon: Icons.grid_view_rounded,
+                label: 'profile.filter_all'.tr(),
+                count: venues.length,
+                color: context.colors.primary,
+                selected: selected == null,
+                onTap: () => select(null),
               ),
-          ],
+              for (final k in keys)
+                _FilterChip(
+                  icon: VenueTypeStyle.byKey(k).icon,
+                  label: VenueTypeStyle.byKey(k).label,
+                  count: counts[k]!,
+                  color: VenueTypeStyle.byKey(k).colorDark,
+                  selected: selected == k,
+                  onTap: () => select(selected == k ? null : k),
+                ),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -324,9 +328,7 @@ class _FilterChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? color : context.colors.card,
           borderRadius: BorderRadius.circular(17),
-          border: Border.all(
-            color: selected ? color : context.colors.border,
-          ),
+          border: Border.all(color: selected ? color : context.colors.border),
           boxShadow: [
             BoxShadow(
               color: (selected ? color : Colors.black).withValues(
@@ -355,7 +357,7 @@ class _FilterChip extends StatelessWidget {
               '$count',
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: selected
                     ? Colors.white.withValues(alpha: 0.85)
                     : context.colors.hint,
@@ -433,9 +435,9 @@ class _VenueCollectionMapViewState
   }
 
   List<PlaceResult> get _filtered => applyVenueFilter(
-        widget.venues,
-        ref.read(venueCollectionFilterProvider(widget.kind)),
-      ).where(_hasCoords).toList();
+    widget.venues,
+    ref.read(venueCollectionFilterProvider(widget.kind)),
+  ).where(_hasCoords).toList();
 
   void _scheduleFit() {
     // newLatLngBounds harita yerleşimi tamamlanmadan çağrılırsa Android'de
@@ -451,7 +453,10 @@ class _VenueCollectionMapViewState
     try {
       if (list.length == 1) {
         await ctrl.animateCamera(
-          CameraUpdate.newLatLngZoom(LatLng(list.first.lat, list.first.lng), 15),
+          CameraUpdate.newLatLngZoom(
+            LatLng(list.first.lat, list.first.lng),
+            15,
+          ),
         );
         return;
       }
@@ -502,7 +507,8 @@ class _VenueCollectionMapViewState
       position: LatLng(p.lat, p.lng),
       // Özel pin henüz çizilmediyse (ilk kareler) tipin renk tonunda
       // standart pin gösterilir; hazır olunca kendiliğinden değişir.
-      icon: custom ??
+      icon:
+          custom ??
           BitmapDescriptor.defaultMarkerWithHue(
             HSVColor.fromColor(style.color).hue,
           ),
@@ -534,8 +540,10 @@ class _VenueCollectionMapViewState
 
     final isDark = isEffectivelyDark(ref.watch(themeModeProvider));
     final filter = ref.watch(venueCollectionFilterProvider(widget.kind));
-    final filtered =
-        applyVenueFilter(widget.venues, filter).where(_hasCoords).toList();
+    final filtered = applyVenueFilter(
+      widget.venues,
+      filter,
+    ).where(_hasCoords).toList();
 
     final selectedIndex = filtered.indexWhere((p) => p.placeId == _selectedId);
     final selected = selectedIndex >= 0 ? filtered[selectedIndex] : null;
@@ -547,8 +555,7 @@ class _VenueCollectionMapViewState
         : const LatLng(41.0082, 28.9784); // İstanbul varsayılan
 
     final chipsBarHeight = ref.watch(venueFilterBarHeightProvider) + 6;
-    final bottomOverlay =
-        chipsBarHeight + (selected != null ? _cardHeight : 0);
+    final bottomOverlay = chipsBarHeight + (selected != null ? _cardHeight : 0);
 
     return Stack(
       children: [
@@ -576,8 +583,10 @@ class _VenueCollectionMapViewState
           child: Row(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: context.colors.card,
                   borderRadius: BorderRadius.circular(12),
@@ -601,8 +610,9 @@ class _VenueCollectionMapViewState
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      'profile.venue_count'
-                          .tr(namedArgs: {'count': '${filtered.length}'}),
+                      'profile.venue_count'.tr(
+                        namedArgs: {'count': '${filtered.length}'},
+                      ),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -832,7 +842,7 @@ class _MapVenueCard extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -865,8 +875,9 @@ class _MapVenueCard extends ConsumerWidget {
                                     ),
                                     itemCount: 5,
                                     itemSize: 10,
-                                    unratedColor:
-                                        Colors.grey.withValues(alpha: 0.3),
+                                    unratedColor: Colors.grey.withValues(
+                                      alpha: 0.3,
+                                    ),
                                   ),
                                   const SizedBox(width: 4),
                                   Text(

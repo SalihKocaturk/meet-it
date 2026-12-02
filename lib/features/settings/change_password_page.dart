@@ -144,7 +144,7 @@ class ChangePasswordPage extends ConsumerWidget {
           'change_password.title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 18,
           ),
         ),

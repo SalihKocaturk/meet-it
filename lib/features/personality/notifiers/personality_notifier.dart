@@ -19,13 +19,11 @@ class QuizState {
     this.result,
   });
 
-  bool get isLastQuestion =>
-      currentQuestionIndex == kQuizQuestions.length - 1;
+  bool get isLastQuestion => currentQuestionIndex == kQuizQuestions.length - 1;
 
   double get progress => currentQuestionIndex / kQuizQuestions.length;
 
-  QuizQuestion get currentQuestion =>
-      kQuizQuestions[currentQuestionIndex];
+  QuizQuestion get currentQuestion => kQuizQuestions[currentQuestionIndex];
 
   bool hasAnswered(int questionIndex) => answers.containsKey(questionIndex);
 
@@ -39,8 +37,7 @@ class QuizState {
     bool clearResult = false,
   }) {
     return QuizState(
-      currentQuestionIndex:
-          currentQuestionIndex ?? this.currentQuestionIndex,
+      currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
       answers: answers ?? this.answers,
       isCompleted: isCompleted ?? this.isCompleted,
       result: clearResult ? null : (result ?? this.result),
@@ -123,7 +120,10 @@ class QuizNotifier extends Notifier<QuizState> {
     }
     final sum = sharpened.values.fold<double>(0, (a, b) => a + b);
     final scores = sum <= 0
-        ? {for (final t in PersonalityType.values) t: 1 / PersonalityType.values.length}
+        ? {
+            for (final t in PersonalityType.values)
+              t: 1 / PersonalityType.values.length,
+          }
         : sharpened.map((t, v) => MapEntry(t, v / sum));
 
     final profile = PersonalityProfile(
@@ -131,9 +131,6 @@ class QuizNotifier extends Notifier<QuizState> {
       lastUpdated: DateTime.now(),
     );
 
-    state = state.copyWith(
-      isCompleted: true,
-      result: profile,
-    );
+    state = state.copyWith(isCompleted: true, result: profile);
   }
 }

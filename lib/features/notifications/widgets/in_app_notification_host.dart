@@ -47,14 +47,14 @@ class _InAppNotificationHostState extends ConsumerState<InAppNotificationHost>
     duration: const Duration(milliseconds: 320),
     reverseDuration: const Duration(milliseconds: 220),
   );
-  late final Animation<Offset> _slide = Tween<Offset>(
-    begin: const Offset(0, -1.4),
-    end: Offset.zero,
-  ).animate(CurvedAnimation(
-    parent: _anim,
-    curve: Curves.easeOutCubic,
-    reverseCurve: Curves.easeInCubic,
-  ));
+  late final Animation<Offset> _slide =
+      Tween<Offset>(begin: const Offset(0, -1.4), end: Offset.zero).animate(
+        CurvedAnimation(
+          parent: _anim,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        ),
+      );
 
   List<String> _shown = [];
   bool _prefsLoaded = false;
@@ -142,7 +142,11 @@ class _InAppNotificationHostState extends ConsumerState<InAppNotificationHost>
     if (item == null) return;
     _hide();
     markNotificationRead(ref, item);
-    final nav = ref.read(appRouterProvider).routerDelegate.navigatorKey.currentState;
+    final nav = ref
+        .read(appRouterProvider)
+        .routerDelegate
+        .navigatorKey
+        .currentState;
     if (nav == null) return;
     await openNotificationTarget(nav, ref, item);
   }
@@ -225,7 +229,11 @@ class _Banner extends StatelessWidget {
                   color: color.withValues(alpha: 0.14),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(notificationIcon(item.type), size: 20, color: color),
+                child: Icon(
+                  notificationIcon(item.type),
+                  size: 20,
+                  color: color,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -239,7 +247,7 @@ class _Banner extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
                     ),

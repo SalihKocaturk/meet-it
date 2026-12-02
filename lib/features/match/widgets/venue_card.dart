@@ -60,7 +60,7 @@ class VenueCard extends ConsumerWidget {
         boxShadow: rank == 1
             ? [
                 BoxShadow(
-                  color: context.colors.primary.withValues(alpha: 0.08),
+                  color: Colors.black.withValues(alpha: 0.10),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -127,10 +127,11 @@ class VenueCard extends ConsumerWidget {
                       ),
                       child: Center(
                         child: Text(
-                          rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] : '$rank',
+                          '$rank',
                           style: TextStyle(
-                            fontSize: rank <= 3 ? 14 : 12,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: rank <= 3 ? _rankColor(context) : null,
                           ),
                         ),
                       ),
@@ -144,7 +145,7 @@ class VenueCard extends ConsumerWidget {
                             place.name,
                             style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               color: context.colors.textPrimary,
                             ),
                           ),
@@ -164,7 +165,6 @@ class VenueCard extends ConsumerWidget {
                   ],
                 ),
 
-
                 // ── MeetIt community badge ───────────────────────────────────
                 if (place.communityLikes >= 3)
                   Padding(
@@ -181,7 +181,9 @@ class VenueCard extends ConsumerWidget {
                             color: const Color(0xFFE8F5E9),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: context.colors.primary.withValues(alpha: 0.35),
+                              color: context.colors.primary.withValues(
+                                alpha: 0.35,
+                              ),
                             ),
                           ),
                           child: Row(
@@ -196,7 +198,7 @@ class VenueCard extends ConsumerWidget {
                               Text(
                                 "MeetIt'te ${place.communityLikes} beğeni",
                                 style: TextStyle(
-                                  fontSize: 10.5,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   color: context.colors.primary,
                                 ),
@@ -400,7 +402,9 @@ class VenueCard extends ConsumerWidget {
                               padding: const EdgeInsets.symmetric(vertical: 9),
                               decoration: BoxDecoration(
                                 color: isSaved
-                                    ? context.colors.primary.withValues(alpha: 0.12)
+                                    ? context.colors.primary.withValues(
+                                        alpha: 0.12,
+                                      )
                                     : context.colors.card,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
@@ -413,9 +417,7 @@ class VenueCard extends ConsumerWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Icon(
-                                    isSaved
-                                        ? Iconsax.save_add
-                                        : Iconsax.save_2,
+                                    isSaved ? Iconsax.save_add : Iconsax.save_2,
                                     size: 15,
                                     color: isSaved
                                         ? context.colors.primary

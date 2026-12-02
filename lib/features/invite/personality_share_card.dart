@@ -75,20 +75,22 @@ class _ShareSheetState extends State<_ShareSheet> {
   bool _busy = false;
 
   String get _firstName => titleCaseName(
-        widget.name.split(' ').first,
-        turkish: context.locale.languageCode == 'tr',
-      );
+    widget.name.split(' ').first,
+    turkish: context.locale.languageCode == 'tr',
+  );
 
   Uri get _link => InviteLink.build(uid: widget.uid, firstName: _firstName);
 
-  String get _shareText => 'invite.share_text'.tr(namedArgs: {
-        'type': widget.profile.dominantType.displayName,
-        'link': _link.toString(),
-      });
+  String get _shareText => 'invite.share_text'.tr(
+    namedArgs: {
+      'type': widget.profile.dominantType.displayName,
+      'link': _link.toString(),
+    },
+  );
 
   Future<Uint8List?> _capture() async {
-    final boundary = _cardKey.currentContext?.findRenderObject()
-        as RenderRepaintBoundary?;
+    final boundary =
+        _cardKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) return null;
     // Kart 360×640 mantıksal boyutta çizilir → 3x = 1080×1920 Story.
     final image = await boundary.toImage(
@@ -106,15 +108,22 @@ class _ShareSheetState extends State<_ShareSheet> {
       final png = await _capture();
       if (!mounted) return;
       final box = context.findRenderObject() as RenderBox?;
-      await SharePlus.instance.share(ShareParams(
-        text: _shareText,
-        files: [
-          if (png != null)
-            XFile.fromData(png, mimeType: 'image/png', name: 'meetit-kisilik.png'),
-        ],
-        sharePositionOrigin:
-            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-      ));
+      await SharePlus.instance.share(
+        ShareParams(
+          text: _shareText,
+          files: [
+            if (png != null)
+              XFile.fromData(
+                png,
+                mimeType: 'image/png',
+                name: 'meetit-kisilik.png',
+              ),
+          ],
+          sharePositionOrigin: box == null
+              ? null
+              : box.localToGlobal(Offset.zero) & box.size,
+        ),
+      );
     } catch (e) {
       debugPrint('[ShareCard] paylaşım hatası: $e');
     } finally {
@@ -125,9 +134,9 @@ class _ShareSheetState extends State<_ShareSheet> {
   Future<void> _copyLink() async {
     await Clipboard.setData(ClipboardData(text: _link.toString()));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('invite.link_copied'.tr())),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('invite.link_copied'.tr())));
   }
 
   @override
@@ -152,7 +161,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               'invite.sheet_title'.tr(),
               style: TextStyle(
                 fontSize: 17,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
             ),
@@ -160,7 +169,10 @@ class _ShareSheetState extends State<_ShareSheet> {
             Text(
               'invite.sheet_desc'.tr(),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: context.colors.textSecondary),
+              style: TextStyle(
+                fontSize: 13,
+                color: context.colors.textSecondary,
+              ),
             ),
             const SizedBox(height: 14),
             // Önizleme: kart sabit 360×640'ta çizilir, ekrana sığacak kadar
@@ -201,7 +213,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                   'invite.share_button'.tr(),
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
                 ),
@@ -218,7 +230,11 @@ class _ShareSheetState extends State<_ShareSheet> {
             const SizedBox(height: 8),
             TextButton.icon(
               onPressed: _copyLink,
-              icon: Icon(Icons.link_rounded, size: 18, color: context.accentStrong),
+              icon: Icon(
+                Icons.link_rounded,
+                size: 18,
+                color: context.accentStrong,
+              ),
               label: Text(
                 'invite.copy_link'.tr(),
                 style: TextStyle(
@@ -287,7 +303,10 @@ class PersonalityShareCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [accent.withValues(alpha: 0.28), accent.withValues(alpha: 0)],
+                    colors: [
+                      accent.withValues(alpha: 0.28),
+                      accent.withValues(alpha: 0),
+                    ],
                   ),
                 ),
               ),
@@ -311,7 +330,7 @@ class PersonalityShareCard extends StatelessWidget {
                         'MeetIt',
                         style: TextStyle(
                           fontSize: 17,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: Colors.white,
                           letterSpacing: -0.3,
                         ),
@@ -336,11 +355,11 @@ class PersonalityShareCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${dominant.emoji} ${dominant.displayName}',
+                    dominant.displayName,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 28,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: Colors.white,
                       letterSpacing: -0.5,
                     ),
@@ -348,9 +367,9 @@ class PersonalityShareCard extends StatelessWidget {
                   if (secondary != null) ...[
                     const SizedBox(height: 6),
                     Text(
-                      'invite.card_secondary'.tr(namedArgs: {
-                        'name': secondary.displayName,
-                      }),
+                      'invite.card_secondary'.tr(
+                        namedArgs: {'name': secondary.displayName},
+                      ),
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
@@ -377,7 +396,9 @@ class PersonalityShareCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Emerald.base.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Emerald.base.withValues(alpha: 0.45)),
+                      border: Border.all(
+                        color: Emerald.base.withValues(alpha: 0.45),
+                      ),
                     ),
                     child: Column(
                       children: [
@@ -386,13 +407,15 @@ class PersonalityShareCard extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 17,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'invite.card_code'.tr(namedArgs: {'code': friendCode}),
+                          'invite.card_code'.tr(
+                            namedArgs: {'code': friendCode},
+                          ),
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -432,7 +455,7 @@ class _Bar extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12.5,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: Colors.white,
             ),
@@ -462,8 +485,8 @@ class _Bar extends StatelessWidget {
             '%$pct',
             textAlign: TextAlign.right,
             style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
               color: Colors.white,
             ),
           ),

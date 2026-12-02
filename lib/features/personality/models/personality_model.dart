@@ -18,36 +18,47 @@ enum PersonalityType {
 extension PersonalityTypeX on PersonalityType {
   String get displayName {
     switch (this) {
-      case PersonalityType.sosyalKelebek: return 'personality.social_butterfly'.tr();
-      case PersonalityType.sakinRuh:      return 'personality.calm_soul'.tr();
-      case PersonalityType.maceraperest:  return 'personality.adventurer'.tr();
-      case PersonalityType.entelektuel:   return 'personality.intellectual'.tr();
-      case PersonalityType.gurme:         return 'personality.foodie'.tr();
+      case PersonalityType.sosyalKelebek:
+        return 'personality.social_butterfly'.tr();
+      case PersonalityType.sakinRuh:
+        return 'personality.calm_soul'.tr();
+      case PersonalityType.maceraperest:
+        return 'personality.adventurer'.tr();
+      case PersonalityType.entelektuel:
+        return 'personality.intellectual'.tr();
+      case PersonalityType.gurme:
+        return 'personality.foodie'.tr();
     }
   }
 
-  String get emoji {
+  /// Tipin çizgi ikonu (Iconsax — uygulamanın tek ikon seti).
+  IconData get icon {
     switch (this) {
       case PersonalityType.sosyalKelebek:
-        return '🦋';
+        return Iconsax.people;
       case PersonalityType.sakinRuh:
-        return '☕';
+        return Iconsax.coffee;
       case PersonalityType.maceraperest:
-        return '🏔️';
+        return Iconsax.tree;
       case PersonalityType.entelektuel:
-        return '📚';
+        return Iconsax.book_1;
       case PersonalityType.gurme:
-        return '🍽️';
+        return Iconsax.reserve;
     }
   }
 
   String get description {
     switch (this) {
-      case PersonalityType.sosyalKelebek: return 'personality.social_butterfly_desc'.tr();
-      case PersonalityType.sakinRuh:      return 'personality.calm_soul_desc'.tr();
-      case PersonalityType.maceraperest:  return 'personality.adventurer_desc'.tr();
-      case PersonalityType.entelektuel:   return 'personality.intellectual_desc'.tr();
-      case PersonalityType.gurme:         return 'personality.foodie_desc'.tr();
+      case PersonalityType.sosyalKelebek:
+        return 'personality.social_butterfly_desc'.tr();
+      case PersonalityType.sakinRuh:
+        return 'personality.calm_soul_desc'.tr();
+      case PersonalityType.maceraperest:
+        return 'personality.adventurer_desc'.tr();
+      case PersonalityType.entelektuel:
+        return 'personality.intellectual_desc'.tr();
+      case PersonalityType.gurme:
+        return 'personality.foodie_desc'.tr();
     }
   }
 
@@ -65,15 +76,21 @@ extension PersonalityTypeX on PersonalityType {
         return '#FFEAA7';
     }
   }
+
   /// Uygulamanın Iconsax icon setinden bu kişilik tipini temsil eden ikon.
   /// Emoji yerine tüm UI'larda bu kullanılmalı.
   IconData get iconsaxIcon {
     switch (this) {
-      case PersonalityType.sosyalKelebek: return Iconsax.people;    // sosyal bağlantı
-      case PersonalityType.sakinRuh:      return Iconsax.coffee;      // kahve/dinginlik
-      case PersonalityType.maceraperest:  return Icons.terrain;       // dağ silüeti/macera
-      case PersonalityType.entelektuel:   return Iconsax.book_1;     // bilgi/okuma
-      case PersonalityType.gurme:         return Iconsax.cake;        // yemek/lezzet
+      case PersonalityType.sosyalKelebek:
+        return Iconsax.people; // sosyal bağlantı
+      case PersonalityType.sakinRuh:
+        return Iconsax.coffee; // kahve/dinginlik
+      case PersonalityType.maceraperest:
+        return Icons.terrain; // dağ silüeti/macera
+      case PersonalityType.entelektuel:
+        return Iconsax.book_1; // bilgi/okuma
+      case PersonalityType.gurme:
+        return Iconsax.cake; // yemek/lezzet
     }
   }
 
@@ -108,8 +125,7 @@ extension PersonalityTypeX on PersonalityType {
 // stadium, zoo, aquarium, book_store, meal_takeaway, meal_delivery, spa —
 // bunlar arama tarafında sadece aktivite seçildiğinde devreye giriyor, baskın
 // kişilik tipine göre hiç aranmıyor) eski yaklaşık ağırlıklarında bırakıldı.
-const Map<String, Map<PersonalityType, double>> kVenueTypePersonalityWeights =
-    {
+const Map<String, Map<PersonalityType, double>> kVenueTypePersonalityWeights = {
   // ── Sosyal Kelebek ── (places_service._personalityScores ile hizalı)
   'night_club': {
     PersonalityType.sosyalKelebek: 1.0,
@@ -165,7 +181,10 @@ const Map<String, Map<PersonalityType, double>> kVenueTypePersonalityWeights =
   'museum': {PersonalityType.entelektuel: 1.0, PersonalityType.sakinRuh: 0.6},
   'art_gallery': {PersonalityType.entelektuel: 1.0},
   'library': {PersonalityType.entelektuel: 0.9, PersonalityType.sakinRuh: 0.9},
-  'book_store': {PersonalityType.entelektuel: 0.7, PersonalityType.sakinRuh: 0.3},
+  'book_store': {
+    PersonalityType.entelektuel: 0.7,
+    PersonalityType.sakinRuh: 0.3,
+  },
 
   // ── Gurme ──
   'restaurant': {
@@ -190,19 +209,14 @@ class PersonalityProfile {
   /// Profilin en son güncellendiği tarih
   final DateTime lastUpdated;
 
-  const PersonalityProfile({
-    required this.scores,
-    required this.lastUpdated,
-  });
+  const PersonalityProfile({required this.scores, required this.lastUpdated});
 
   // ── Türetilmiş Getterlar ─────────────────────────────────────────────────
 
   /// En yüksek skorlu (baskın) kişilik tipi
   PersonalityType get dominantType {
     if (scores.isEmpty) return PersonalityType.sosyalKelebek;
-    return scores.entries
-        .reduce((a, b) => a.value >= b.value ? a : b)
-        .key;
+    return scores.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
   }
 
   /// Skora göre azalan sıralı tip listesi
@@ -336,8 +350,9 @@ class PersonalityProfile {
     final currentTotal = scores.values.fold<double>(0, (a, b) => a + b);
     final blended = <PersonalityType, double>{};
     for (final type in PersonalityType.values) {
-      final current =
-          currentTotal > 0 ? (scores[type] ?? 0) / currentTotal : 0.2;
+      final current = currentTotal > 0
+          ? (scores[type] ?? 0) / currentTotal
+          : 0.2;
       blended[type] =
           current * (1 - learningRate) + signal[type]! * learningRate;
     }
@@ -389,10 +404,7 @@ class QuizQuestion {
   final String question;
   final List<QuizOption> options;
 
-  const QuizQuestion({
-    required this.question,
-    required this.options,
-  });
+  const QuizQuestion({required this.question, required this.options});
 }
 
 class QuizOption {
@@ -403,15 +415,11 @@ class QuizOption {
   /// Örn. "evde kendi kafamı dinlerim" → sakinRuh +2, sosyalKelebek −1.
   final Map<PersonalityType, int> weights;
 
-  const QuizOption({
-    required this.text,
-    required this.weights,
-  });
+  const QuizOption({required this.text, required this.weights});
 
   /// Bu cevabın en çok puan verdiği tip.
-  PersonalityType get type => weights.entries
-      .reduce((a, b) => b.value > a.value ? b : a)
-      .key;
+  PersonalityType get type =>
+      weights.entries.reduce((a, b) => b.value > a.value ? b : a).key;
 }
 
 // ── Quiz Soruları ─────────────────────────────────────────────────────────────
@@ -448,20 +456,28 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q1.question',
     options: [
-      QuizOption(text: 'quiz_questions.q1.a', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q1.b', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.sosyalKelebek: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q1.c', weights: {
-        PersonalityType.maceraperest: 2,
-        PersonalityType.sakinRuh: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q1.d', weights: {
-        PersonalityType.gurme: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q1.a',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q1.b',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.sosyalKelebek: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q1.c',
+        weights: {
+          PersonalityType.maceraperest: 2,
+          PersonalityType.sakinRuh: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q1.d',
+        weights: {PersonalityType.gurme: 2},
+      ),
     ],
   ),
 
@@ -469,20 +485,25 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q2.question',
     options: [
-      QuizOption(text: 'quiz_questions.q2.a', weights: {
-        PersonalityType.entelektuel: 2,
-        PersonalityType.gurme: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q2.b', weights: {
-        PersonalityType.sosyalKelebek: 2,
-        PersonalityType.entelektuel: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q2.c', weights: {
-        PersonalityType.maceraperest: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q2.d', weights: {
-        PersonalityType.gurme: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q2.a',
+        weights: {PersonalityType.entelektuel: 2, PersonalityType.gurme: -1},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q2.b',
+        weights: {
+          PersonalityType.sosyalKelebek: 2,
+          PersonalityType.entelektuel: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q2.c',
+        weights: {PersonalityType.maceraperest: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q2.d',
+        weights: {PersonalityType.gurme: 2},
+      ),
     ],
   ),
 
@@ -490,21 +511,28 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q3.question',
     options: [
-      QuizOption(text: 'quiz_questions.q3.a', weights: {
-        PersonalityType.maceraperest: 2,
-        PersonalityType.sakinRuh: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q3.b', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.maceraperest: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q3.c', weights: {
-        PersonalityType.entelektuel: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q3.d', weights: {
-        PersonalityType.gurme: 2,
-        PersonalityType.entelektuel: 1,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q3.a',
+        weights: {
+          PersonalityType.maceraperest: 2,
+          PersonalityType.sakinRuh: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q3.b',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.maceraperest: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q3.c',
+        weights: {PersonalityType.entelektuel: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q3.d',
+        weights: {PersonalityType.gurme: 2, PersonalityType.entelektuel: 1},
+      ),
     ],
   ),
 
@@ -512,22 +540,26 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q4.question',
     options: [
-      QuizOption(text: 'quiz_questions.q4.a', weights: {
-        PersonalityType.gurme: 2,
-        PersonalityType.maceraperest: 1,
-      }),
-      QuizOption(text: 'quiz_questions.q4.b', weights: {
-        PersonalityType.entelektuel: 2,
-        PersonalityType.gurme: 1,
-      }),
-      QuizOption(text: 'quiz_questions.q4.c', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.gurme: -1,
-        PersonalityType.maceraperest: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q4.d', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q4.a',
+        weights: {PersonalityType.gurme: 2, PersonalityType.maceraperest: 1},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q4.b',
+        weights: {PersonalityType.entelektuel: 2, PersonalityType.gurme: 1},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q4.c',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.gurme: -1,
+          PersonalityType.maceraperest: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q4.d',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
     ],
   ),
 
@@ -535,19 +567,25 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q5.question',
     options: [
-      QuizOption(text: 'quiz_questions.q5.a', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q5.b', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.sosyalKelebek: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q5.c', weights: {
-        PersonalityType.entelektuel: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q5.d', weights: {
-        PersonalityType.gurme: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q5.a',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q5.b',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.sosyalKelebek: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q5.c',
+        weights: {PersonalityType.entelektuel: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q5.d',
+        weights: {PersonalityType.gurme: 2},
+      ),
     ],
   ),
 
@@ -555,19 +593,25 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q6.question',
     options: [
-      QuizOption(text: 'quiz_questions.q6.a', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q6.b', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.sosyalKelebek: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q6.c', weights: {
-        PersonalityType.maceraperest: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q6.d', weights: {
-        PersonalityType.gurme: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q6.a',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q6.b',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.sosyalKelebek: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q6.c',
+        weights: {PersonalityType.maceraperest: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q6.d',
+        weights: {PersonalityType.gurme: 2},
+      ),
     ],
   ),
 
@@ -575,20 +619,25 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q7.question',
     options: [
-      QuizOption(text: 'quiz_questions.q7.a', weights: {
-        PersonalityType.entelektuel: 2,
-        PersonalityType.sakinRuh: 1,
-      }),
-      QuizOption(text: 'quiz_questions.q7.b', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q7.c', weights: {
-        PersonalityType.maceraperest: 2,
-        PersonalityType.entelektuel: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q7.d', weights: {
-        PersonalityType.gurme: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q7.a',
+        weights: {PersonalityType.entelektuel: 2, PersonalityType.sakinRuh: 1},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q7.b',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q7.c',
+        weights: {
+          PersonalityType.maceraperest: 2,
+          PersonalityType.entelektuel: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q7.d',
+        weights: {PersonalityType.gurme: 2},
+      ),
     ],
   ),
 
@@ -596,20 +645,28 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q8.question',
     options: [
-      QuizOption(text: 'quiz_questions.q8.a', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q8.b', weights: {
-        PersonalityType.sakinRuh: 2,
-        PersonalityType.maceraperest: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q8.c', weights: {
-        PersonalityType.entelektuel: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q8.d', weights: {
-        PersonalityType.maceraperest: 2,
-        PersonalityType.sakinRuh: -1,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q8.a',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q8.b',
+        weights: {
+          PersonalityType.sakinRuh: 2,
+          PersonalityType.maceraperest: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q8.c',
+        weights: {PersonalityType.entelektuel: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q8.d',
+        weights: {
+          PersonalityType.maceraperest: 2,
+          PersonalityType.sakinRuh: -1,
+        },
+      ),
     ],
   ),
 
@@ -617,20 +674,26 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q9.question',
     options: [
-      QuizOption(text: 'quiz_questions.q9.a', weights: {
-        PersonalityType.entelektuel: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q9.b', weights: {
-        PersonalityType.sakinRuh: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q9.c', weights: {
-        PersonalityType.gurme: 2,
-        PersonalityType.sosyalKelebek: 1,
-        PersonalityType.entelektuel: -1,
-      }),
-      QuizOption(text: 'quiz_questions.q9.d', weights: {
-        PersonalityType.maceraperest: 2,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q9.a',
+        weights: {PersonalityType.entelektuel: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q9.b',
+        weights: {PersonalityType.sakinRuh: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q9.c',
+        weights: {
+          PersonalityType.gurme: 2,
+          PersonalityType.sosyalKelebek: 1,
+          PersonalityType.entelektuel: -1,
+        },
+      ),
+      QuizOption(
+        text: 'quiz_questions.q9.d',
+        weights: {PersonalityType.maceraperest: 2},
+      ),
     ],
   ),
 
@@ -638,22 +701,24 @@ const List<QuizQuestion> kQuizQuestions = [
   QuizQuestion(
     question: 'quiz_questions.q10.question',
     options: [
-      QuizOption(text: 'quiz_questions.q10.a', weights: {
-        PersonalityType.sosyalKelebek: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q10.b', weights: {
-        PersonalityType.sakinRuh: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q10.c', weights: {
-        PersonalityType.entelektuel: 2,
-      }),
-      QuizOption(text: 'quiz_questions.q10.d', weights: {
-        PersonalityType.maceraperest: 2,
-        PersonalityType.gurme: -1,
-      }),
+      QuizOption(
+        text: 'quiz_questions.q10.a',
+        weights: {PersonalityType.sosyalKelebek: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q10.b',
+        weights: {PersonalityType.sakinRuh: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q10.c',
+        weights: {PersonalityType.entelektuel: 2},
+      ),
+      QuizOption(
+        text: 'quiz_questions.q10.d',
+        weights: {PersonalityType.maceraperest: 2, PersonalityType.gurme: -1},
+      ),
     ],
   ),
-
 ];
 
 // ── Mekan Önerisi Modeli ──────────────────────────────────────────────────────
@@ -702,7 +767,8 @@ List<VenueRecommendation> getVenueRecommendations({
   for (final venue in baseVenues) {
     final matchesActivity = selectedActivities.any(
       (act) => venue.tags.any(
-        (tag) => tag.toLowerCase().contains(act.toLowerCase()) ||
+        (tag) =>
+            tag.toLowerCase().contains(act.toLowerCase()) ||
             act.toLowerCase().contains(tag.toLowerCase()),
       ),
     );
@@ -803,7 +869,8 @@ const _venueMap = <String, List<VenueRecommendation>>{
     ),
     VenueRecommendation(
       name: 'Modern Sanat Galerisi',
-      description: 'Güncel sergi ve enstalasyonlar eşliğinde ilham veren buluşma.',
+      description:
+          'Güncel sergi ve enstalasyonlar eşliğinde ilham veren buluşma.',
       type: 'Kültür',
       emoji: '🎨',
       compatibilityScore: 0.88,
@@ -935,7 +1002,8 @@ const _venueMap = <String, List<VenueRecommendation>>{
   'sakinRuh_sosyalKelebek': [
     VenueRecommendation(
       name: 'Bahçeli Butik Kafe',
-      description: 'Canlı ama bunaltmayan, her ikisini de memnun edecek sıcak atmosfer.',
+      description:
+          'Canlı ama bunaltmayan, her ikisini de memnun edecek sıcak atmosfer.',
       type: 'Kafe',
       emoji: '🌺',
       compatibilityScore: 0.93,
@@ -1075,7 +1143,8 @@ const _venueMap = <String, List<VenueRecommendation>>{
     ),
     VenueRecommendation(
       name: 'Bisiklet Turu + Butik Kafe',
-      description: 'Şehri pedallayarak keşfet, yorgunluğu hafif bir kahveyle at.',
+      description:
+          'Şehri pedallayarak keşfet, yorgunluğu hafif bir kahveyle at.',
       type: 'Outdoor + Kafe',
       emoji: '🚴',
       compatibilityScore: 0.91,

@@ -179,7 +179,7 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
           'poll.compose_title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -348,8 +348,8 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
                           child: Text(
                             'poll.past_searches'.tr(),
                             style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
                               color: context.colors.textSecondary,
                             ),
                           ),
@@ -393,7 +393,7 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
                       canShare ? 'poll.share_btn'.tr() : 'poll.need_more'.tr(),
                       style: const TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
                     ),
@@ -431,7 +431,7 @@ class _SectionTitle extends StatelessWidget {
       text,
       style: TextStyle(
         fontSize: 14,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
         color: context.colors.textPrimary,
       ),
     ),
@@ -502,7 +502,7 @@ class _SelectedTile extends StatelessWidget {
               '$index',
               style: TextStyle(
                 fontSize: 13,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
                 color: context.accentStrong,
               ),
             ),
@@ -713,7 +713,7 @@ class _SourceTabs extends StatelessWidget {
                       labels[i],
                       maxLines: 1,
                       style: TextStyle(
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: i == index
                             ? Colors.white

@@ -11,7 +11,11 @@ class CompatibilityCard extends StatelessWidget {
   final UserFriendModel friend;
   final int score;
 
-  const CompatibilityCard({super.key, required this.friend, required this.score});
+  const CompatibilityCard({
+    super.key,
+    required this.friend,
+    required this.score,
+  });
 
   Color _scoreColor(BuildContext context) {
     if (score >= 85) return context.colors.success;
@@ -50,7 +54,7 @@ class CompatibilityCard extends StatelessWidget {
                 ),
                 if (friend.personalityProfile != null)
                   Text(
-                    '${friend.personalityProfile!.dominantType.emoji} ${friend.personalityProfile!.dominantType.displayName}',
+                    friend.personalityProfile!.dominantType.displayName,
                     style: TextStyle(
                       fontSize: 12,
                       color: context.colors.textSecondary,
@@ -65,7 +69,7 @@ class CompatibilityCard extends StatelessWidget {
                 '%$score',
                 style: TextStyle(
                   fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: _scoreColor(context),
                 ),
               ),

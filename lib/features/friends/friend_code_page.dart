@@ -70,9 +70,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
           final myUid = ref.read(authProvider).user?.uid;
           if (found.uid == myUid) {
             _errorText = 'friend_code.own_code'.tr();
-          } else if (ref
-              .read(friendsProvider.notifier)
-              .isBlocked(found.uid)) {
+          } else if (ref.read(friendsProvider.notifier).isBlocked(found.uid)) {
             // Engellenen / engelleyen kullanıcı bulunamamış gibi görünür.
             _errorText = 'friend_code.user_not_found'.tr();
           } else {
@@ -162,7 +160,9 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
           : 'friend_code.request_sent'.tr(),
       text: mutualMatch
           ? 'friend_code.matched_desc'.tr(namedArgs: {'name': targetUser.name})
-          : 'friend_code.request_sent_desc'.tr(namedArgs: {'name': targetUser.name}),
+          : 'friend_code.request_sent_desc'.tr(
+              namedArgs: {'name': targetUser.name},
+            ),
       confirmBtnColor: context.colors.primary,
       onConfirmBtnTap: () {
         Navigator.pop(context);
@@ -193,7 +193,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
           'friend_code.title'.tr(),
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -233,7 +233,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                     myCode,
                     style: const TextStyle(
                       fontSize: 38,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w600,
                       color: Colors.white,
                       letterSpacing: 8,
                     ),
@@ -262,7 +262,11 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Iconsax.copy, size: 14, color: Colors.white),
+                          const Icon(
+                            Iconsax.copy,
+                            size: 14,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 6),
                           Text(
                             'friend_code.copy'.tr(),
@@ -302,7 +306,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                     maxLength: 6,
                     style: const TextStyle(
                       fontSize: 20,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       letterSpacing: 6,
                     ),
                     textAlign: TextAlign.center,
@@ -390,7 +394,9 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                   children: [
                     CircleAvatar(
                       radius: 26,
-                      backgroundColor: context.colors.primary.withValues(alpha: 0.15),
+                      backgroundColor: context.colors.primary.withValues(
+                        alpha: 0.15,
+                      ),
                       backgroundImage: _foundUser!.photoUrl != null
                           ? NetworkImage(_foundUser!.photoUrl!)
                           : null,
@@ -399,7 +405,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                               _foundUser!.name.substring(0, 1).toUpperCase(),
                               style: TextStyle(
                                 fontSize: 20,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                                 color: context.colors.primary,
                               ),
                             )
@@ -414,13 +420,16 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                             _foundUser!.name,
                             style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               color: context.colors.textPrimary,
                             ),
                           ),
                           if (_foundUser!.personalityProfile != null)
                             Text(
-                              '${_foundUser!.personalityProfile!.dominantType.emoji} ${_foundUser!.personalityProfile!.dominantType.displayName}',
+                              _foundUser!
+                                  .personalityProfile!
+                                  .dominantType
+                                  .displayName,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: context.colors.textSecondary,
@@ -428,7 +437,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                             ),
                           if (_foundUser!.location != null)
                             Text(
-                              '📍 ${_foundUser!.location}',
+                              _foundUser!.location!,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: context.colors.textSecondary,

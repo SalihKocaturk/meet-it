@@ -17,11 +17,13 @@ class PersonalityBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colors.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: context.colors.primary.withValues(alpha: 0.25)),
+        border: Border.all(
+          color: context.colors.primary.withValues(alpha: 0.25),
+        ),
       ),
       child: Row(
         children: [
-          Text(type.emoji, style: const TextStyle(fontSize: 20)),
+          Icon(type.icon, size: 20, color: context.colors.primary),
           SizedBox(width: 10),
           Expanded(
             child: Column(

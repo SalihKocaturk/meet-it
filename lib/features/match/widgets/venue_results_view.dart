@@ -57,7 +57,7 @@ class VenueResultsView extends ConsumerWidget {
                         'match.results_title'.tr(),
                         style: TextStyle(
                           fontSize: 20,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
                       ),
@@ -110,7 +110,7 @@ class VenueResultsView extends ConsumerWidget {
                           '%$score',
                           style: TextStyle(
                             fontSize: 24,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.primary,
                           ),
                         ),
@@ -225,7 +225,7 @@ class VenueResultsView extends ConsumerWidget {
                         child: Text(
                           searchState.distanceWarning!,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: context.colors.textPrimary,
                             height: 1.4,
                           ),
@@ -257,17 +257,13 @@ class VenueResultsView extends ConsumerWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            Iconsax.gps,
-                            size: 14,
-                            color: Colors.white,
-                          ),
+                          Icon(Iconsax.gps, size: 14, color: Colors.white),
                           SizedBox(width: 6),
                           Text(
                             'match.midpoint_badge'.tr(),
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
                           ),
@@ -341,7 +337,9 @@ class VenueResultsView extends ConsumerWidget {
                           color: context.colors.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: context.colors.primary.withValues(alpha: 0.3),
+                            color: context.colors.primary.withValues(
+                              alpha: 0.3,
+                            ),
                           ),
                         ),
                         child: Row(
@@ -456,9 +454,7 @@ class VenueResultsView extends ConsumerWidget {
 
           // + alt cam navigasyon barının yüksekliği
           SliverToBoxAdapter(
-            child: SizedBox(
-              height: 32 + MediaQuery.paddingOf(context).bottom,
-            ),
+            child: SizedBox(height: 32 + MediaQuery.paddingOf(context).bottom),
           ),
         ],
       ],

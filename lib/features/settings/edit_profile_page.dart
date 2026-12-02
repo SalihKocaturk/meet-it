@@ -16,7 +16,8 @@ import 'package:meetit/core/widgets/circular_avatar.dart';
 import 'package:meetit/features/auth/models/user_model.dart';
 import 'package:meetit/features/auth/providers/auth_provider.dart';
 import 'package:meetit/core/widgets/app_alert.dart';
-import 'package:meetit/features/match/match_page.dart' show MapLocationPickerPage;
+import 'package:meetit/features/match/match_page.dart'
+    show MapLocationPickerPage;
 import 'package:meetit/features/match/providers/match_provider.dart';
 
 final editNameControllerProvider = Provider.autoDispose<TextEditingController>((
@@ -66,10 +67,14 @@ class EditProfilePage extends ConsumerWidget {
 
   String _genderLabel(String code) {
     switch (code) {
-      case 'male':   return 'auth.gender_male'.tr();
-      case 'female': return 'auth.gender_female'.tr();
-      case 'other':  return 'auth.gender_other'.tr();
-      default:       return code;
+      case 'male':
+        return 'auth.gender_male'.tr();
+      case 'female':
+        return 'auth.gender_female'.tr();
+      case 'other':
+        return 'auth.gender_other'.tr();
+      default:
+        return code;
     }
   }
 
@@ -204,8 +209,10 @@ class EditProfilePage extends ConsumerWidget {
       // baş harf) eski isimde kalırdı. Firestore'dan taze veri okumak bu
       // sınıfın tüm olası null/bayat-state senaryolarını ortadan kaldırıyor.
       if (uid != null) {
-        final freshSnap =
-            await FirebaseFirestore.instance.collection('users').doc(uid).get();
+        final freshSnap = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(uid)
+            .get();
         if (freshSnap.exists) {
           final updatedUser = UserModel.fromMap(freshSnap.data()!);
           await ref.read(authProvider.notifier).updateUser(updatedUser);
@@ -225,7 +232,7 @@ class EditProfilePage extends ConsumerWidget {
         text: 'edit_profile.profile_updated'.tr(),
         confirmBtnColor: context.colors.primary,
         onConfirmBtnTap: () {
-          nav.pop();                        // dialog'u kapat (native Navigator)
+          nav.pop(); // dialog'u kapat (native Navigator)
           if (context.mounted) context.pop(); // sayfayı kapat (GoRouter)
         },
       );
@@ -272,7 +279,7 @@ class EditProfilePage extends ConsumerWidget {
           'edit_profile.title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             fontSize: 18,
           ),
         ),
@@ -396,11 +403,7 @@ class EditProfilePage extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Iconsax.message,
-                      color: context.colors.hint,
-                      size: 18,
-                    ),
+                    Icon(Iconsax.message, color: context.colors.hint, size: 18),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -411,11 +414,7 @@ class EditProfilePage extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    Icon(
-                      Iconsax.lock_1,
-                      size: 14,
-                      color: context.colors.hint,
-                    ),
+                    Icon(Iconsax.lock_1, size: 14, color: context.colors.hint),
                   ],
                 ),
               ),
@@ -493,10 +492,12 @@ class EditProfilePage extends ConsumerWidget {
                       ),
                     ),
                     items: _genderCodes
-                        .map((code) => DropdownMenuItem(
-                              value: code,
-                              child: Text(_genderLabel(code)),
-                            ))
+                        .map(
+                          (code) => DropdownMenuItem(
+                            value: code,
+                            child: Text(_genderLabel(code)),
+                          ),
+                        )
                         .toList(),
                     onChanged: (v) =>
                         ref.read(editGenderProvider.notifier).state = v,
@@ -573,12 +574,11 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      label.toUpperCase(),
+      label,
       style: TextStyle(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
         color: context.colors.textSecondary,
-        letterSpacing: 0.8,
       ),
     );
   }

@@ -48,9 +48,9 @@ Future<bool> ensurePersonalityReady(BuildContext context, WidgetRef ref) async {
   final hasPersonality = ref.read(authProvider).hasPersonality;
   if (hasPersonality) return true;
 
-  final completed = await Navigator.of(context).push<bool>(
-    MaterialPageRoute(builder: (_) => const QuizIntroPage()),
-  );
+  final completed = await Navigator.of(
+    context,
+  ).push<bool>(MaterialPageRoute(builder: (_) => const QuizIntroPage()));
 
   if (!context.mounted) return false;
   return completed ?? ref.read(authProvider).hasPersonality;

@@ -14,7 +14,6 @@ import 'package:meetit/features/reviews/models/venue_review_model.dart';
 import 'package:meetit/features/reviews/notifiers/review_notifier.dart';
 import 'package:meetit/features/reviews/venue_detail_page.dart';
 
-
 /// Bir arkadaşın profilini gösteren sayfa.
 ///
 /// Kendi Profil sekmesiyle (bkz. profile_page.dart) BİREBİR aynı düzeni
@@ -64,7 +63,7 @@ class FriendProfilePage extends ConsumerWidget {
                         friend.name,
                         style: TextStyle(
                           fontSize: 18,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
                         maxLines: 1,
@@ -99,7 +98,11 @@ class FriendProfilePage extends ConsumerWidget {
                           value: 'block',
                           child: Row(
                             children: [
-                              const Icon(Icons.block, size: 18, color: Colors.red),
+                              const Icon(
+                                Icons.block,
+                                size: 18,
+                                color: Colors.red,
+                              ),
                               const SizedBox(width: 8),
                               Text(
                                 'safety.block'.tr(),
@@ -178,7 +181,6 @@ class FriendProfilePage extends ConsumerWidget {
                               ),
                             ],
                           ),
-
                         ],
                       ),
                     ),
@@ -251,7 +253,7 @@ class FriendProfilePage extends ConsumerWidget {
                 'safety.report_user_title'.tr(namedArgs: {'name': friend.name}),
                 style: TextStyle(
                   fontSize: 17,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -285,13 +287,13 @@ class FriendProfilePage extends ConsumerWidget {
                       await FirebaseFirestore.instance
                           .collection('reports')
                           .add({
-                        'reporterUid': currentUid,
-                        'reportedUid': friend.uid,
-                        'reportedName': friend.name,
-                        'reason': reason,
-                        'status': 'open',
-                        'createdAt': FieldValue.serverTimestamp(),
-                      });
+                            'reporterUid': currentUid,
+                            'reportedUid': friend.uid,
+                            'reportedName': friend.name,
+                            'reason': reason,
+                            'status': 'open',
+                            'createdAt': FieldValue.serverTimestamp(),
+                          });
                     } catch (e) {
                       messenger.showSnackBar(
                         SnackBar(
@@ -366,7 +368,7 @@ class _Stat extends StatelessWidget {
           '$value',
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -438,11 +440,7 @@ class _FriendReviewsGrid extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Iconsax.gallery,
-                  size: 40,
-                  color: context.colors.hint,
-                ),
+                Icon(Iconsax.gallery, size: 40, color: context.colors.hint),
                 const SizedBox(height: 10),
                 Text(
                   'profile.no_reviews'.tr(),

@@ -252,7 +252,9 @@ class AttemptMeetPage extends ConsumerWidget {
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFA000).withValues(alpha: 0.1),
+                              color: const Color(
+                                0xFFFFA000,
+                              ).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
@@ -273,7 +275,7 @@ class AttemptMeetPage extends ConsumerWidget {
                                   child: Text(
                                     distanceWarning,
                                     style: TextStyle(
-                                      fontSize: 12.5,
+                                      fontSize: 13,
                                       color: context.colors.textPrimary,
                                       height: 1.4,
                                     ),
@@ -330,7 +332,7 @@ class AttemptMeetPage extends ConsumerWidget {
                                 'poll.ask_group'.tr(),
                                 style: const TextStyle(
                                   fontSize: 13,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
                               ),

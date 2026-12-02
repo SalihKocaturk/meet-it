@@ -23,6 +23,7 @@ import 'package:meetit/features/reviews/venue_detail_page.dart';
 
 import '../history/meeting_history_page.dart';
 import 'package:meetit/features/notifications/notifications_page.dart';
+
 class ProfileMenuPage extends ConsumerStatefulWidget {
   const ProfileMenuPage({super.key});
 
@@ -45,121 +46,119 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
     WidgetRef ref,
     bool isEmailUser,
     List<VenueReviewModel> likedReviews,
-  ) =>
-      [
-        _MenuItem(
-          icon: Iconsax.notification,
-          title: 'notifications.title'.tr(),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const NotificationsPage()),
+  ) => [
+    _MenuItem(
+      icon: Iconsax.notification,
+      title: 'notifications.title'.tr(),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const NotificationsPage())),
+    ),
+    _MenuItem(
+      icon: Iconsax.heart,
+      title: 'profile.liked_reviews'.tr(),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => _ReviewListPage(
+            title: 'profile.liked_reviews'.tr(),
+            reviews: likedReviews,
+            emptyText: 'profile.empty_liked_reviews'.tr(),
           ),
         ),
-        _MenuItem(
-          icon: Iconsax.heart,
-          title: 'profile.liked_reviews'.tr(),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => _ReviewListPage(
-                title: 'profile.liked_reviews'.tr(),
-                reviews: likedReviews,
-                emptyText: 'profile.empty_liked_reviews'.tr(),
-              ),
+      ),
+    ),
+    _MenuItem(
+      icon: Iconsax.clock,
+      title: 'settings.meeting_history'.tr(),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const MeetingHistoryPage())),
+    ),
+    _MenuItem(
+      icon: Iconsax.profile_circle,
+      title: 'settings.edit_profile'.tr(),
+      onTap: () => context.push(AppRoutes.editProfile),
+    ),
+    if (isEmailUser)
+      _MenuItem(
+        icon: Iconsax.lock_1,
+        title: 'settings.change_password'.tr(),
+        onTap: () => context.push(AppRoutes.changePassword),
+      ),
+    _MenuItem(
+      icon: Iconsax.activity,
+      title: 'settings.retake_quiz'.tr(),
+      onTap: () => context.push(AppRoutes.quiz),
+    ),
+    _MenuItem(
+      icon: Iconsax.location,
+      title: 'settings.update_location'.tr(),
+      onTap: () async {
+        final current = ref.read(userLocationProvider);
+        final result = await Navigator.of(context).push<UserLocation>(
+          MaterialPageRoute(
+            builder: (_) => MapLocationPickerPage(
+              initial: current?.hasCoords == true
+                  ? LatLng(current!.lat!, current.lng!)
+                  : null,
             ),
           ),
-        ),
-        _MenuItem(
-          icon: Iconsax.clock,
-          title: 'settings.meeting_history'.tr(),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const MeetingHistoryPage()),
-          ),
-        ),
-        _MenuItem(
-          icon: Iconsax.profile_circle,
-          title: 'settings.edit_profile'.tr(),
-          onTap: () => context.push(AppRoutes.editProfile),
-        ),
-        if (isEmailUser)
-          _MenuItem(
-            icon: Iconsax.lock_1,
-            title: 'settings.change_password'.tr(),
-            onTap: () => context.push(AppRoutes.changePassword),
-          ),
-        _MenuItem(
-          icon: Iconsax.activity,
-          title: 'settings.retake_quiz'.tr(),
-          onTap: () => context.push(AppRoutes.quiz),
-        ),
-        _MenuItem(
-          icon: Iconsax.location,
-          title: 'settings.update_location'.tr(),
-          onTap: () async {
-            final current = ref.read(userLocationProvider);
-            final result = await Navigator.of(context)
-                .push<UserLocation>(
-                  MaterialPageRoute(
-                    builder: (_) => MapLocationPickerPage(
-                      initial: current?.hasCoords == true
-                          ? LatLng(current!.lat!, current.lng!)
-                          : null,
-                    ),
-                  ),
-                );
-            if (result != null) {
-              ref.read(userLocationProvider.notifier).state = result;
-            }
-          },
-        ),
-        _MenuItem(
-          icon: Iconsax.hashtag,
-          title: 'settings.add_friend_code'.tr(),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const FriendCodePage()),
-          ),
-        ),
-        _MenuItem(
-          icon: Iconsax.user_remove,
-          title: 'settings.blocked_users'.tr(),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const BlockedUsersPage()),
-          ),
-        ),
-        _MenuItem(
-          icon: Iconsax.global,
-          title: 'settings.language'.tr(),
-          onTap: () => showLanguagePickerSheet(context),
-        ),
-        _MenuItem(
-          icon: Iconsax.info_circle,
-          title: 'settings.about'.tr(),
-          onTap: () => showAppAlert(
-            context: context,
-            type: AppAlertType.info,
-            title: 'app_name'.tr(),
-            text: 'settings.about_text'.tr(),
-            confirmBtnText: 'common.ok'.tr(),
-            confirmBtnColor: context.colors.primary,
-          ),
-        ),
-        _MenuItem(
-          icon: Iconsax.document_text_1,
-          title: 'legal.terms_title'.tr(),
-          onTap: () => _showLegalSheet(context, isTerms: true),
-        ),
-        _MenuItem(
-          icon: Iconsax.shield_tick,
-          title: 'legal.privacy_title'.tr(),
-          onTap: () => _showLegalSheet(context, isTerms: false),
-        ),
-        _MenuItem(
-          icon: Iconsax.trash,
-          title: 'settings.delete_account'.tr(),
-          color: Colors.red,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const DeleteAccountPage()),
-          ),
-        ),
-      ];
+        );
+        if (result != null) {
+          ref.read(userLocationProvider.notifier).state = result;
+        }
+      },
+    ),
+    _MenuItem(
+      icon: Iconsax.hashtag,
+      title: 'settings.add_friend_code'.tr(),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const FriendCodePage())),
+    ),
+    _MenuItem(
+      icon: Iconsax.user_remove,
+      title: 'settings.blocked_users'.tr(),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const BlockedUsersPage())),
+    ),
+    _MenuItem(
+      icon: Iconsax.global,
+      title: 'settings.language'.tr(),
+      onTap: () => showLanguagePickerSheet(context),
+    ),
+    _MenuItem(
+      icon: Iconsax.info_circle,
+      title: 'settings.about'.tr(),
+      onTap: () => showAppAlert(
+        context: context,
+        type: AppAlertType.info,
+        title: 'app_name'.tr(),
+        text: 'settings.about_text'.tr(),
+        confirmBtnText: 'common.ok'.tr(),
+        confirmBtnColor: context.colors.primary,
+      ),
+    ),
+    _MenuItem(
+      icon: Iconsax.document_text_1,
+      title: 'legal.terms_title'.tr(),
+      onTap: () => _showLegalSheet(context, isTerms: true),
+    ),
+    _MenuItem(
+      icon: Iconsax.shield_tick,
+      title: 'legal.privacy_title'.tr(),
+      onTap: () => _showLegalSheet(context, isTerms: false),
+    ),
+    _MenuItem(
+      icon: Iconsax.trash,
+      title: 'settings.delete_account'.tr(),
+      color: Colors.red,
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const DeleteAccountPage())),
+    ),
+  ];
 
   bool _isEmailUser() {
     final user = FirebaseAuth.instance.currentUser;
@@ -215,12 +214,11 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
     final filteredMenuItems = _query.isEmpty
         ? <_MenuItem>[]
         : _searchItems(context, ref, isEmailUser, likedReviews)
-            .where(
-              (item) => item.title
-                  .toLowerCase()
-                  .contains(_query.toLowerCase()),
-            )
-            .toList();
+              .where(
+                (item) =>
+                    item.title.toLowerCase().contains(_query.toLowerCase()),
+              )
+              .toList();
 
     return Scaffold(
       backgroundColor: context.colors.scaffold,
@@ -245,7 +243,7 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                     'profile.menu'.tr(),
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
                   ),
@@ -339,7 +337,8 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                                   builder: (_) => _ReviewListPage(
                                     title: 'profile.liked_reviews'.tr(),
                                     reviews: likedReviews,
-                                    emptyText: 'profile.empty_liked_reviews'.tr(),
+                                    emptyText: 'profile.empty_liked_reviews'
+                                        .tr(),
                                   ),
                                 ),
                               ),
@@ -549,12 +548,11 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    text.toUpperCase(),
+    text,
     style: TextStyle(
-      fontSize: 11,
-      fontWeight: FontWeight.w700,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
       color: context.colors.textSecondary,
-      letterSpacing: 0.8,
     ),
   );
 }
@@ -612,7 +610,10 @@ class _MenuItem extends StatelessWidget {
       leading: Icon(icon, color: iconColor, size: 22),
       title: Text(
         title,
-        style: TextStyle(fontSize: 14, color: color ?? context.colors.textPrimary),
+        style: TextStyle(
+          fontSize: 14,
+          color: color ?? context.colors.textPrimary,
+        ),
       ),
       subtitle: subtitle != null
           ? Text(
@@ -637,7 +638,7 @@ class _MenuItem extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   color: Colors.white,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             )
@@ -685,7 +686,6 @@ class _MenuSearchResults extends StatelessWidget {
   }
 }
 
-
 class _ReviewListPage extends StatelessWidget {
   final String title;
   final List<VenueReviewModel> reviews;
@@ -716,7 +716,7 @@ class _ReviewListPage extends StatelessWidget {
           title,
           style: TextStyle(
             fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -826,7 +826,7 @@ class _LegalBottomSheet extends StatelessWidget {
                       title,
                       style: TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
                     ),
@@ -875,7 +875,7 @@ class _LegalSection extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: 14,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
           ),

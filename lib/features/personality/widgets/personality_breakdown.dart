@@ -19,11 +19,7 @@ class PersonalityBreakdown extends StatelessWidget {
   /// null geçilirse nötr gösterim kullanılır.
   final String? gender;
 
-  const PersonalityBreakdown({
-    super.key,
-    required this.profile,
-    this.gender,
-  });
+  const PersonalityBreakdown({super.key, required this.profile, this.gender});
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +31,7 @@ class PersonalityBreakdown extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // ── Animasyonlu karakter illüstrasyonu ───────────────────────────
-        PersonalityCharacterWidget(
-          type: dominant,
-          gender: gender,
-          size: 210,
-        ),
+        PersonalityCharacterWidget(type: dominant, gender: gender, size: 210),
 
         const SizedBox(height: 12),
 
@@ -48,7 +40,7 @@ class PersonalityBreakdown extends StatelessWidget {
           dominant.displayName,
           style: TextStyle(
             fontSize: 26,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -63,9 +55,9 @@ class PersonalityBreakdown extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              'quiz.secondary_type'.tr(namedArgs: {
-                'name': secondary.displayName,
-              }),
+              'quiz.secondary_type'.tr(
+                namedArgs: {'name': secondary.displayName},
+              ),
               style: TextStyle(
                 fontSize: 13,
                 color: context.colors.primary,
@@ -118,7 +110,7 @@ class PersonalityBreakdown extends StatelessWidget {
                     'quiz.personality_shape'.tr(),
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
                   ),
@@ -148,7 +140,7 @@ class PersonalityBreakdown extends StatelessWidget {
                 'quiz.personality_distribution'.tr(),
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -201,7 +193,7 @@ class PersonalityScoreBar extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: isDominant
-                          ? FontWeight.w700
+                          ? FontWeight.w600
                           : FontWeight.w400,
                       color: isDominant
                           ? context.colors.primary
@@ -238,7 +230,7 @@ class PersonalityScoreBar extends StatelessWidget {
               '%$percent',
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: isDominant ? FontWeight.w700 : FontWeight.w400,
+                fontWeight: isDominant ? FontWeight.w600 : FontWeight.w400,
                 color: isDominant
                     ? context.colors.primary
                     : context.colors.textSecondary,

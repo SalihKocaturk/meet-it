@@ -24,8 +24,9 @@ class VerificationPage extends ConsumerWidget {
   const VerificationPage({super.key, required this.email});
 
   Future<void> _onCheckPressed(BuildContext context, WidgetRef ref) async {
-    final verified =
-        await ref.read(verificationProvider.notifier).checkVerified();
+    final verified = await ref
+        .read(verificationProvider.notifier)
+        .checkVerified();
     if (!context.mounted) return;
 
     if (verified) {
@@ -49,8 +50,7 @@ class VerificationPage extends ConsumerWidget {
   }
 
   Future<void> _onResendPressed(BuildContext context, WidgetRef ref) async {
-    final success =
-        await ref.read(verificationProvider.notifier).resendEmail();
+    final success = await ref.read(verificationProvider.notifier).resendEmail();
     if (!context.mounted) return;
 
     if (success) {
@@ -102,7 +102,7 @@ class VerificationPage extends ConsumerWidget {
           'auth.verify_title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -112,18 +112,14 @@ class VerificationPage extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Iconsax.message,
-                size: 80,
-                color: context.colors.primary,
-              ),
+              Icon(Iconsax.message, size: 80, color: context.colors.primary),
               const SizedBox(height: 24),
               Text(
                 'auth.verify_heading'.tr(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -177,10 +173,9 @@ class VerificationPage extends ConsumerWidget {
 
               // Tekrar gönder
               TextButton(
-                onPressed:
-                    (state.isResending || state.cooldownRemaining > 0)
-                        ? null
-                        : () => _onResendPressed(context, ref),
+                onPressed: (state.isResending || state.cooldownRemaining > 0)
+                    ? null
+                    : () => _onResendPressed(context, ref),
                 child: state.isResending
                     ? SizedBox(
                         height: 16,

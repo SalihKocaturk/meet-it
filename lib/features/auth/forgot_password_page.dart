@@ -83,7 +83,7 @@ class ForgotPasswordPage extends ConsumerWidget {
           'auth.forgot_password_title'.tr(),
           style: TextStyle(
             color: context.colors.textPrimary,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -114,7 +114,7 @@ class ForgotPasswordPage extends ConsumerWidget {
           'auth.forgot_password_subtitle'.tr(),
           style: TextStyle(
             fontSize: 24,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
@@ -172,17 +172,13 @@ class ForgotPasswordPage extends ConsumerWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
-          Iconsax.message_tick,
-          size: 80,
-          color: context.colors.success,
-        ),
+        Icon(Iconsax.message_tick, size: 80, color: context.colors.success),
         SizedBox(height: 24),
         Text(
           'auth.email_sent'.tr(),
           style: TextStyle(
             fontSize: 24,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
         ),
