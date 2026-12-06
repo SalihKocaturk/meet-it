@@ -52,7 +52,8 @@ class _QuizPageState extends ConsumerState<QuizPage>
     ).animate(CurvedAnimation(parent: _slideController, curve: Curves.easeOut));
     _fadeAnimation = CurvedAnimation(
       parent: _fadeController,
-      curve: Curves.easeIn,
+      // Giren içerik: ease-in başlangıcı geciktirir, güçlü ease-out kullan.
+      curve: const Cubic(0.23, 1, 0.32, 1),
     );
 
     _slideController.forward();
@@ -181,7 +182,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                   if (name.isEmpty) return const SizedBox.shrink();
                   return Container(
                     width: double.infinity,
-                    margin: const EdgeInsets.only(top: 16),
+                    margin: const EdgeInsets.only(top: 14),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
                       vertical: 10,
@@ -266,7 +267,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                           .withValues(alpha: 0.3),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       elevation: 0,
                     ),
@@ -275,7 +276,7 @@ class _QuizPageState extends ConsumerState<QuizPage>
                           ? 'quiz.see_results'.tr()
                           : 'common.continue'.tr(),
                       style: const TextStyle(
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
@@ -317,7 +318,7 @@ class _OptionTile extends StatelessWidget {
             color: isSelected
                 ? context.colors.primary.withValues(alpha: 0.08)
                 : context.colors.card,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isSelected
                   ? context.colors.primary
@@ -348,7 +349,7 @@ class _OptionTile extends StatelessWidget {
                     ? const Icon(Icons.check, size: 14, color: Colors.white)
                     : null,
               ),
-              SizedBox(width: 16),
+              SizedBox(width: 14),
               Expanded(
                 child: Text(
                   option.text.tr(),
@@ -396,7 +397,7 @@ class _ResultPage extends ConsumerWidget {
               Text(
                 'quiz.profile_ready'.tr(),
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   color: context.colors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
@@ -413,7 +414,7 @@ class _ResultPage extends ConsumerWidget {
               Text(
                 dominant.displayName,
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 26,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
@@ -429,7 +430,7 @@ class _ResultPage extends ConsumerWidget {
                   ),
                   decoration: BoxDecoration(
                     color: context.colors.primary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
                     'quiz.secondary_type'.tr(
@@ -448,7 +449,7 @@ class _ResultPage extends ConsumerWidget {
 
               // Açıklama
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: context.colors.card,
                   borderRadius: BorderRadius.circular(16),
@@ -469,7 +470,7 @@ class _ResultPage extends ConsumerWidget {
 
               // ── Skor Barları ───────────────────────────────────────────────
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: context.colors.card,
                   borderRadius: BorderRadius.circular(16),
@@ -486,7 +487,7 @@ class _ResultPage extends ConsumerWidget {
                         color: context.colors.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     ...ranked.map(
                       (entry) => _ScoreBar(
                         type: entry.key,
@@ -558,9 +559,9 @@ class _ResultPage extends ConsumerWidget {
                     side: BorderSide(
                       color: Emerald.base.withValues(alpha: 0.45),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                 ),
@@ -604,14 +605,14 @@ class _ResultPage extends ConsumerWidget {
                     backgroundColor: context.colors.primary,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
                   child: Text(
                     'quiz.explore_app'.tr(),
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),

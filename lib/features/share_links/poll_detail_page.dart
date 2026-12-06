@@ -1,10 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 import 'package:meetit/core/constants/emerald_palette.dart';
+import 'package:meetit/core/router/app_routes.dart';
+import 'package:meetit/core/utils/text_utils.dart';
 import 'package:meetit/core/widgets/app_alert.dart';
 import 'package:meetit/features/auth/providers/auth_provider.dart';
 import 'package:meetit/features/history/meeting_history_detail_page.dart';
@@ -18,12 +21,21 @@ import 'package:url_launcher/url_launcher.dart';
 
 enum _PollAction { close, delete }
 
-/// Sahibinin oylamayı canlı izlediği, paylaştığı, kapattığı ve sildiği
-/// yönetim detay ekranı.
+/// Oylama detay ve uygulama içi oy verme ekranı.
+/// Hem oylamayı oluşturan kişi hem de paylaşılan linkle gelen herkes
+/// buradan canlı oy verebilir ve sonuçları takip edebilir.
 class PollDetailPage extends ConsumerStatefulWidget {
   final String pollId;
 
-  const PollDetailPage({super.key, required this.pollId});
+  /// Testlerde Firestore'a dokunmadan oy verme çağrısını yakalamak için.
+  @visibleForTesting
+  final Future<void> Function(int optionIndex)? onVoteOverride;
+
+  const PollDetailPage({
+    super.key,
+    required this.pollId,
+    this.onVoteOverride,
+  });
 
   @override
   ConsumerState<PollDetailPage> createState() => _PollDetailPageState();
@@ -32,6 +44,8 @@ class PollDetailPage extends ConsumerStatefulWidget {
 class _PollDetailPageState extends ConsumerState<PollDetailPage> {
   final Set<int> _expanded = <int>{};
   bool _busy = false;
+  int? _votingIndex;
+  int? _optimisticVote;
 
   @override
   Widget build(BuildContext context) {
@@ -46,10 +60,20 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: context.colors.textPrimary),
+        leading: IconButton(
+          icon: Icon(Iconsax.arrow_left_2, color: context.colors.textPrimary),
+          onPressed: () {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            } else {
+              context.go(AppRoutes.main);
+            }
+          },
+        ),
         title: Text(
           'poll.detail_title'.tr(),
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -130,7 +154,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                           label: Text(
                             'poll.share_again'.tr(),
                             style: const TextStyle(
-                              fontSize: 14,
+                              fontSize: 14.5,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
@@ -142,7 +166,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                             ),
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(14),
                             ),
                           ),
                         ),
@@ -158,12 +182,12 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                           padding: EdgeInsets.zero,
                           side: BorderSide(color: context.colors.border),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: Icon(
                           Iconsax.copy,
-                          size: 18,
+                          size: 19,
                           color: context.colors.textPrimary,
                         ),
                       ),
@@ -176,9 +200,13 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
   }
 
   Widget _buildBody(Poll poll) {
+    final user = ref.watch(currentUserProvider);
+    final uid = user?.uid;
     final counts = poll.counts;
     final total = poll.totalVotes;
     final leading = poll.leadingIndex;
+    final myVote = _optimisticVote ?? poll.voteOf(uid);
+    final canVote = poll.isActive && uid != null;
 
     return RefreshIndicator(
       color: context.accentStrong,
@@ -196,7 +224,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: context.colors.card,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: context.colors.border.withValues(alpha: 0.7),
               ),
@@ -232,7 +260,7 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
                 Text(
                   poll.title.isEmpty ? 'poll.untitled'.tr() : poll.title,
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: 18,
                     fontWeight: FontWeight.w600,
                     height: 1.3,
                     color: context.colors.textPrimary,
@@ -245,10 +273,10 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
 
           // ── Özet sayılar ──────────────────────────────────────────────
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: 14),
             decoration: BoxDecoration(
               color: context.colors.card,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: context.colors.border.withValues(alpha: 0.7),
               ),
@@ -293,7 +321,11 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
           ),
           const SizedBox(height: 4),
           Text(
-            'poll.options_hint'.tr(),
+            canVote
+                ? (myVote != null
+                      ? 'poll.voted_hint'.tr()
+                      : 'poll.tap_to_vote'.tr())
+                : 'poll.options_hint'.tr(),
             style: TextStyle(fontSize: 12, color: context.colors.textSecondary),
           ),
           const SizedBox(height: 10),
@@ -304,11 +336,15 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
               count: counts[i],
               total: total,
               highlight: leading == i,
+              isMyVote: myVote == i,
+              canVote: canVote,
+              isVoting: _votingIndex == i,
               voters: poll.votersFor(
                 i,
                 anonymousLabel: 'poll.anonymous_voter'.tr(),
               ),
               expanded: _expanded.contains(i),
+              onVote: canVote ? () => _castVote(poll, i) : null,
               onToggle: () => setState(() {
                 if (!_expanded.remove(i)) _expanded.add(i);
               }),
@@ -316,6 +352,48 @@ class _PollDetailPageState extends ConsumerState<PollDetailPage> {
         ],
       ),
     );
+  }
+
+  Future<void> _castVote(Poll poll, int optionIndex) async {
+    final user = ref.read(currentUserProvider);
+    if (user == null || !poll.isActive || _votingIndex != null) return;
+    if ((_optimisticVote ?? poll.voteOf(user.uid)) == optionIndex) return;
+
+    HapticFeedback.selectionClick();
+    final previousVote = _optimisticVote;
+    setState(() {
+      _votingIndex = optionIndex;
+      _optimisticVote = optionIndex;
+    });
+
+    try {
+      if (widget.onVoteOverride != null) {
+        await widget.onVoteOverride!(optionIndex);
+      } else {
+        final tr = context.locale.languageCode == 'tr';
+        final voterName = user.isGuest
+            ? 'poll.anonymous_voter'.tr()
+            : titleCaseName(user.name.split(' ').first, turkish: tr);
+        await PollService.vote(
+          pollId: poll.id,
+          voterUid: user.uid,
+          voterName: voterName,
+          optionIndex: optionIndex,
+        );
+      }
+      if (!mounted) return;
+      setState(() => _votingIndex = null);
+    } catch (e) {
+      debugPrint('[polls] vote error: $e');
+      if (!mounted) return;
+      setState(() {
+        _votingIndex = null;
+        _optimisticVote = previousVote;
+      });
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('poll.vote_failed'.tr())));
+    }
   }
 
   String _statusDetail(Poll poll) {
@@ -520,7 +598,7 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontSize: 17,
+              fontSize: 18,
               fontWeight: FontWeight.w600,
               color: context.colors.textPrimary,
             ),
@@ -554,8 +632,12 @@ class _OptionResultCard extends StatelessWidget {
   final int count;
   final int total;
   final bool highlight;
+  final bool isMyVote;
+  final bool canVote;
+  final bool isVoting;
   final List<String> voters;
   final bool expanded;
+  final VoidCallback? onVote;
   final VoidCallback onToggle;
 
   const _OptionResultCard({
@@ -564,8 +646,12 @@ class _OptionResultCard extends StatelessWidget {
     required this.count,
     required this.total,
     required this.highlight,
+    required this.isMyVote,
+    required this.canVote,
+    required this.isVoting,
     required this.voters,
     required this.expanded,
+    required this.onVote,
     required this.onToggle,
   });
 
@@ -573,173 +659,272 @@ class _OptionResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final fraction = total == 0 ? 0.0 : count / total;
     final percent = (fraction * 100).round();
-    final subtitle = _subtitle(option);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-      decoration: BoxDecoration(
-        color: context.colors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: highlight
-              ? context.accentStrong.withValues(alpha: 0.45)
-              : context.colors.border.withValues(alpha: 0.7),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: isMyVote
+            ? Emerald.base.withValues(alpha: context.isDarkTheme ? 0.14 : 0.07)
+            : context.colors.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: isMyVote
+                ? Emerald.base
+                : highlight
+                ? context.accentStrong.withValues(alpha: 0.45)
+                : context.colors.border.withValues(alpha: 0.7),
+            width: isMyVote ? 1.6 : 1.0,
+          ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 26,
-                height: 26,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Emerald.base.withValues(
-                    alpha: context.isDarkTheme ? 0.20 : 0.14,
-                  ),
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  '${index + 1}',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: context.accentStrong,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onVote,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(
-                      option.name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: context.colors.textPrimary,
+                    Container(
+                      width: 26,
+                      height: 26,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: isMyVote
+                            ? Emerald.base
+                            : Emerald.base.withValues(
+                                alpha: context.isDarkTheme ? 0.20 : 0.14,
+                              ),
+                        shape: BoxShape.circle,
+                        border: canVote && !isMyVote
+                            ? Border.all(
+                                color: context.accentStrong.withValues(
+                                  alpha: 0.35,
+                                ),
+                              )
+                            : null,
+                      ),
+                      child: isVoting
+                          ? const SizedBox(
+                              width: 13,
+                              height: 13,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : isMyVote
+                          ? const Icon(
+                              Icons.check_rounded,
+                              size: 16,
+                              color: Colors.white,
+                            )
+                          : Text(
+                              '${index + 1}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: context.accentStrong,
+                              ),
+                            ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  option.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                    color: context.colors.textPrimary,
+                                  ),
+                                ),
+                              ),
+                              if (isMyVote) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Emerald.base.withValues(
+                                      alpha: context.isDarkTheme ? 0.25 : 0.15,
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    'poll.your_vote'.tr(),
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w600,
+                                      color: context.accentStrong,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          if (option.rating != null ||
+                              (option.address?.isNotEmpty ?? false))
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Row(
+                                children: [
+                                  if (option.rating != null) ...[
+                                    const Icon(
+                                      Icons.star_rounded,
+                                      size: 13,
+                                      color: Color(0xFFFFB800),
+                                    ),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      option.rating!.toStringAsFixed(1),
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: context.colors.textSecondary,
+                                      ),
+                                    ),
+                                    if (option.address?.isNotEmpty ?? false)
+                                      Text(
+                                        ' · ',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: context.colors.textSecondary,
+                                        ),
+                                      ),
+                                  ],
+                                  if (option.address?.isNotEmpty ?? false)
+                                    Expanded(
+                                      child: Text(
+                                        option.address!,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: context.colors.textSecondary,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                    if (subtitle.isNotEmpty)
-                      Text(
-                        subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.colors.textSecondary,
+                    const SizedBox(width: 10),
+                    Text(
+                      '$count',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: context.accentStrong,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: fraction,
+                    minHeight: 7,
+                    backgroundColor: context.colors.border.withValues(
+                      alpha: 0.5,
+                    ),
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      context.accentStrong,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Text(
+                      '%$percent',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: context.colors.textSecondary,
+                      ),
+                    ),
+                    const Spacer(),
+                    if (voters.isNotEmpty)
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: onToggle,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'poll.show_voters'.tr(
+                                namedArgs: {'count': '${voters.length}'},
+                              ),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: context.accentStrong,
+                              ),
+                            ),
+                            const SizedBox(width: 2),
+                            Icon(
+                              expanded
+                                  ? Iconsax.arrow_up_2
+                                  : Iconsax.arrow_down_1,
+                              size: 12,
+                              color: context.accentStrong,
+                            ),
+                          ],
                         ),
                       ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                '$count',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: context.accentStrong,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: fraction,
-              minHeight: 7,
-              backgroundColor: context.colors.border.withValues(alpha: 0.5),
-              valueColor: AlwaysStoppedAnimation<Color>(context.accentStrong),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Row(
-            children: [
-              Text(
-                '%$percent',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.textSecondary,
-                ),
-              ),
-              const Spacer(),
-              if (voters.isNotEmpty)
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onToggle,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                if (expanded && voters.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
                     children: [
-                      Text(
-                        'poll.show_voters'.tr(
-                          namedArgs: {'count': '${voters.length}'},
+                      for (final name in voters)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: context.colors.border.withValues(
+                              alpha: 0.35,
+                            ),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Text(
+                            name,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: context.colors.textPrimary,
+                            ),
+                          ),
                         ),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: context.accentStrong,
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        expanded ? Iconsax.arrow_up_2 : Iconsax.arrow_down_1,
-                        size: 12,
-                        color: context.accentStrong,
-                      ),
                     ],
                   ),
-                ),
-            ],
-          ),
-          if (expanded && voters.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final name in voters)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: context.colors.border.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      name,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: context.colors.textPrimary,
-                      ),
-                    ),
-                  ),
+                ],
               ],
             ),
-          ],
-        ],
+          ),
+        ),
       ),
     );
-  }
-
-  String _subtitle(PollOption option) {
-    final rating = option.rating == null
-        ? ''
-        : '★ ${option.rating!.toStringAsFixed(1)}';
-    return [
-      rating,
-      option.address ?? '',
-    ].where((s) => s.isNotEmpty).join(' · ');
   }
 }
 
@@ -769,7 +954,7 @@ class _WinnerCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Emerald.base.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Emerald.base.withValues(alpha: 0.35)),
       ),
       child: Column(
@@ -822,7 +1007,7 @@ class _WinnerCard extends StatelessWidget {
                 onPressed: onMaps,
                 icon: Icon(
                   Iconsax.map_1,
-                  size: 16,
+                  size: 17,
                   color: context.accentStrong,
                 ),
                 label: Text('poll.open_maps'.tr()),
@@ -846,7 +1031,7 @@ class _WinnerCard extends StatelessWidget {
                 onPressed: onSave,
                 icon: const Icon(
                   Iconsax.calendar_add,
-                  size: 16,
+                  size: 17,
                   color: Colors.white,
                 ),
                 label: Text('poll.save_to_history'.tr()),

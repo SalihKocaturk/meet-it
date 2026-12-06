@@ -48,7 +48,7 @@ class VenueBottomBar extends ConsumerWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.15),
@@ -184,7 +184,7 @@ class VenueBottomBar extends ConsumerWidget {
                             child: Text(
                               place.primaryTypeLabel,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 10,
                                 color: context.colors.primary,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -289,12 +289,12 @@ class VenueBottomBar extends ConsumerWidget {
                   onTap: () =>
                       ref.read(savedVenuesProvider.notifier).toggle(place),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
                       color: isSaved
                           ? context.colors.primary.withValues(alpha: 0.12)
                           : context.colors.scaffold,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: isSaved
                             ? context.colors.primary
@@ -332,10 +332,10 @@ class VenueBottomBar extends ConsumerWidget {
                 child: GestureDetector(
                   onTap: onOpenMaps,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
                       color: context.colors.primary,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,

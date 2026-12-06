@@ -308,7 +308,7 @@ class AttemptMeetPage extends ConsumerWidget {
                         ),
                         child: Container(
                           height: 40,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
                           decoration: BoxDecoration(
                             color: Emerald.base,
                             borderRadius: BorderRadius.circular(20),
@@ -448,7 +448,7 @@ class AttemptMeetPage extends ConsumerWidget {
                   child: Center(
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 24),
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: context.colors.card,
                         borderRadius: BorderRadius.circular(12),

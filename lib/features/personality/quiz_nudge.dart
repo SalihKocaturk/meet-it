@@ -95,7 +95,7 @@ class _QuizNudgeSheet extends StatelessWidget {
               color: Emerald.base.withValues(alpha: 0.16),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, size: 16, color: context.accentStrong),
+            child: Icon(icon, size: 17, color: context.accentStrong),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -117,7 +117,7 @@ class _QuizNudgeSheet extends StatelessWidget {
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+        padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,11 +132,11 @@ class _QuizNudgeSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Text(
               'quiz_nudge.title'.tr(),
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 19,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
@@ -150,7 +150,7 @@ class _QuizNudgeSheet extends StatelessWidget {
                 color: context.colors.textSecondary,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             reason(Icons.auto_awesome_rounded, 'quiz_nudge.reason_venues'.tr()),
             reason(Icons.favorite_rounded, 'quiz_nudge.reason_compat'.tr()),
             reason(Icons.timer_outlined, 'quiz_nudge.reason_time'.tr()),
@@ -161,16 +161,16 @@ class _QuizNudgeSheet extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(true),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Emerald.base,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   elevation: 0,
                 ),
                 child: Text(
                   'quiz_nudge.start'.tr(),
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),

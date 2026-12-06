@@ -14,7 +14,7 @@ InputDecoration buildCustomInputDecoration(
   return InputDecoration(
     labelText: label,
     floatingLabelBehavior: FloatingLabelBehavior.always,
-    labelStyle: TextStyle(fontSize: 15, color: colors.textSecondary),
+    labelStyle: TextStyle(fontSize: 16, color: colors.textSecondary),
     hintText: hint,
     hintStyle: TextStyle(color: colors.hint),
 
@@ -25,7 +25,7 @@ InputDecoration buildCustomInputDecoration(
         ? Icon(Iconsax.search_normal_1, color: colors.textSecondary)
         : null,
 
-    contentPadding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
+    contentPadding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
 
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),

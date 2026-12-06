@@ -22,6 +22,7 @@ class FriendChip extends ConsumerWidget {
     final isSelected = selectedUid == friend.uid;
 
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTap: () {
         if (isSelected) {
           ref.read(selectedFriendUidProvider.notifier).state = null;
@@ -63,7 +64,7 @@ class FriendChip extends ConsumerWidget {
           if (friend.personalityProfile != null)
             Icon(
               friend.personalityProfile!.dominantType.iconsaxIcon,
-              size: 12,
+              size: 13,
               // Koyu temada eski "hint" grisi neredeyse görünmüyordu
               color: isSelected
                   ? context.accentStrong

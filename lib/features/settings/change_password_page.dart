@@ -145,7 +145,7 @@ class ChangePasswordPage extends ConsumerWidget {
           style: TextStyle(
             color: context.colors.textPrimary,
             fontWeight: FontWeight.w600,
-            fontSize: 17,
+            fontSize: 18,
           ),
         ),
       ),
@@ -156,7 +156,7 @@ class ChangePasswordPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: context.colors.primary.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
@@ -217,10 +217,10 @@ class ChangePasswordPage extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: isLoading ? null : () => _onSave(context, ref),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     backgroundColor: context.colors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
@@ -236,7 +236,7 @@ class ChangePasswordPage extends ConsumerWidget {
                       : Text(
                           'change_password.update_btn'.tr(),
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

@@ -536,7 +536,7 @@ class _VenueActionButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 18, color: iconColor),
+              Icon(icon, size: 19, color: iconColor),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -570,7 +570,7 @@ class _InfoNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: BorderRadius.circular(12),
@@ -616,13 +616,12 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
 
   // Tek foto kaldığında (kullanıcı yorum fotoğrafı yoksa ve mekanın
   // Google'da sadece 1 resmi varsa) sabit/durağan bir kare hoş durmuyordu.
-  // Eskiden tek fotoda sürekli dönen bir "Ken Burns" zoom vardı; amaçsız
-  // döngü hareketi olduğu için kapatıldı (zoom 1.0'da sabit kalır).
-  // Controller, AnimatedBuilder bağlantısı bozulmasın diye duruyor.
+  // Bu yüzden tek fotoda da yavaş, sürekli bir "Ken Burns" zoom efekti
+  // uygulanıyor — hareket varmış gibi hissettirip statik görünümü kırıyor.
   late final AnimationController _zoomController = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 8),
-  );
+  )..repeat(reverse: true);
   late final Animation<double> _zoom = Tween<double>(
     begin: 1.0,
     end: 1.12,
@@ -638,7 +637,8 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
         _controller.animateToPage(
           _page,
           duration: const Duration(milliseconds: 500),
-          curve: Curves.easeInOut,
+          // Ekran üstünde kayan foto: güçlü ease-in-out.
+          curve: const Cubic(0.77, 0, 0.175, 1),
         );
       });
     }
@@ -709,7 +709,7 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
                 widget.photos.length,
                 (i) => AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
                   width: i == _page ? 18 : 6,
                   height: 6,
                   decoration: BoxDecoration(
@@ -727,7 +727,7 @@ class _VenuePhotoGalleryState extends State<_VenuePhotoGallery>
             bottom: 14,
             right: 14,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: Colors.black.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(10),
@@ -893,7 +893,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                           'safety.report_review_title'.tr(),
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            fontSize: 15,
+                            fontSize: 16,
                             color: context.colors.textPrimary,
                           ),
                         ),
@@ -946,7 +946,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                           size: 20,
                           color: context.colors.textSecondary,
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 14),
                         Text(
                           r.label,
                           style: TextStyle(
@@ -1100,7 +1100,7 @@ class _ReviewTileState extends ConsumerState<_ReviewTile>
                           padding: const EdgeInsets.all(4),
                           child: Icon(
                             Iconsax.warning_2,
-                            size: 16,
+                            size: 17,
                             color: context.colors.textSecondary,
                           ),
                         ),
@@ -1202,7 +1202,7 @@ Future<void> showAddReviewSheet(
     context: context,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (_) =>
         _AddReviewSheet(venue: venue, overridePhotoUrl: overridePhotoUrl),
@@ -1344,7 +1344,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
               Text(
                 'review.add_title'.tr(),
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -1373,7 +1373,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                 allowHalfRating: false,
                 itemCount: 5,
                 itemSize: 36,
-                itemPadding: const EdgeInsets.symmetric(horizontal: 4),
+                itemPadding: const EdgeInsets.symmetric(horizontal: 3),
                 unratedColor: Colors.grey.withValues(alpha: 0.3),
                 itemBuilder: (context, _) =>
                     const Icon(Icons.star_rounded, color: Color(0xFFFFB800)),
@@ -1402,7 +1402,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                   ),
                   filled: true,
                   fillColor: context.colors.card,
-                  contentPadding: const EdgeInsets.all(16),
+                  contentPadding: const EdgeInsets.all(14),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(color: context.colors.border),
@@ -1488,7 +1488,7 @@ class _AddReviewSheetState extends ConsumerState<_AddReviewSheet> {
                   onPressed: _isSubmitting ? null : _submit,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.colors.primary,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

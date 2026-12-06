@@ -4,7 +4,6 @@ import 'package:iconsax/iconsax.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meetit/core/constants/app_colors.dart';
-import 'package:meetit/core/constants/emerald_palette.dart';
 import 'package:meetit/core/utils/important_action_guard.dart';
 import 'package:meetit/features/auth/models/user_model.dart';
 import 'package:meetit/features/auth/providers/auth_provider.dart';
@@ -193,7 +192,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
         title: Text(
           'friend_code.title'.tr(),
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -209,9 +208,15 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
               width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: context.colors.card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: context.colors.border),
+                gradient: LinearGradient(
+                  colors: [
+                    context.colors.primary,
+                    context.colors.primary.withValues(alpha: 0.75),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(18),
               ),
               child: Column(
                 children: [
@@ -219,18 +224,18 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                     'friend_code.my_code'.tr(),
                     style: TextStyle(
                       fontSize: 13,
-                      color: context.colors.textSecondary,
+                      color: Colors.white70,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     myCode,
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.w500,
-                      color: context.accentStrong,
+                    style: const TextStyle(
+                      fontSize: 38,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
                       letterSpacing: 8,
-                      fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
                   SizedBox(height: 12),
@@ -251,26 +256,24 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: context.colors.textPrimary.withValues(
-                          alpha: 0.06,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
+                        color: context.colors.card.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Iconsax.copy,
-                            size: 16,
-                            color: context.colors.textSecondary,
+                            size: 14,
+                            color: Colors.white,
                           ),
                           const SizedBox(width: 6),
                           Text(
                             'friend_code.copy'.tr(),
                             style: TextStyle(
                               fontSize: 13,
-                              color: context.colors.textPrimary,
-                              fontWeight: FontWeight.w500,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -408,7 +411,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
                             )
                           : null,
                     ),
-                    SizedBox(width: 16),
+                    SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -474,7 +477,7 @@ class _FriendCodePageState extends ConsumerState<FriendCodePage> {
 
             // Bilgi notu
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: context.colors.primary.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),

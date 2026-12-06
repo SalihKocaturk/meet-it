@@ -82,6 +82,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>com.googleusercontent.apps.989610671267-17tcdb8b05fi5bd6kuk8pa42sgs4oac8</string>
+				<string>meetit</string>
 			</array>
 		</dict>
 	</array>

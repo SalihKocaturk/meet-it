@@ -199,6 +199,9 @@ class Poll {
 
   bool isOwner(String? uid) => uid != null && uid == ownerUid;
 
+  /// Verilen kullanıcının bu oylamadaki seçimi (oy vermediyse null).
+  int? voteOf(String? uid) => uid == null ? null : votes[uid];
+
   int get totalVotes => votes.length;
 
   /// Seçenek başına oy sayısı.
@@ -242,7 +245,27 @@ class Poll {
 }
 
 abstract final class PollService {
-  static final _col = FirebaseFirestore.instance.collection('polls');
+  static CollectionReference<Map<String, dynamic>> get _col =>
+      FirebaseFirestore.instance.collection('polls');
+
+  /// Oylamaya uygulama içinden oy verir (veya mevcut oyu değiştirir).
+  /// Firestore kuralı yalnızca `votes.{uid}` ve `voterNames.{uid}` alanlarının
+  /// güncellenmesine izin verir (bkz. firestore.rules).
+  static Future<void> vote({
+    required String pollId,
+    required String voterUid,
+    required String voterName,
+    required int optionIndex,
+  }) {
+    final trimmed = voterName.trim();
+    final safeName = trimmed.isEmpty
+        ? 'Biri'
+        : (trimmed.length > 30 ? trimmed.substring(0, 30) : trimmed);
+    return _col.doc(pollId).update({
+      'votes.$voterUid': optionIndex,
+      'voterNames.$voterUid': safeName,
+    });
+  }
 
   static Future<String> create({
     required String ownerUid,

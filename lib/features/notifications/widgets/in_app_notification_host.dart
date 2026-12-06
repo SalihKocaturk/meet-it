@@ -210,16 +210,16 @@ class _Banner extends StatelessWidget {
       color: context.colors.card,
       elevation: 10,
       shadowColor: Colors.black.withValues(alpha: 0.25),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(18),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             border: Border.all(color: context.colors.border),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 12, 6, 12),
+          padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
           child: Row(
             children: [
               Container(

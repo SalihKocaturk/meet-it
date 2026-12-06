@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:http/http.dart' as http;
 import 'package:meetit/core/constants/app_config.dart';
 import 'package:meetit/core/utils/geo_utils.dart';
@@ -1816,7 +1817,13 @@ class PlacesService {
             body: jsonEncode(body),
           )
           .timeout(const Duration(seconds: 10));
-      if (response.statusCode != 200) return const [];
+      if (response.statusCode != 200) {
+        debugPrint(
+          '[PlacesService] searchText HTTP ${response.statusCode}: '
+          '${response.body}',
+        );
+        return const [];
+      }
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
       return (decoded['places'] as List<dynamic>? ?? const [])
           .map((p) => PlaceResult.fromJson(p as Map<String, dynamic>))
@@ -1858,11 +1865,18 @@ class PlacesService {
           .timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 401 || response.statusCode == 403) {
-        // ignore: avoid_print
+        debugPrint(
+          '[PlacesService] Places API (New) YETKİ HATASI (${response.statusCode}) '
+          '— Google Cloud Console API key Application/API restrictions kontrol et: '
+          '${response.body}',
+        );
         return [];
       }
       if (response.statusCode != 200) {
-        // ignore: avoid_print
+        debugPrint(
+          '[PlacesService] Places API (New) HTTP ${response.statusCode}: '
+          '${response.body}',
+        );
         return [];
       }
 
@@ -1881,7 +1895,7 @@ class PlacesService {
       // etkilerdi (bkz. _filterByPrice / searchVenues Adım 0).
       return places;
     } catch (e) {
-      // ignore: avoid_print
+      debugPrint('[PlacesService] Places API (New) hata: $e');
       return [];
     }
   }
@@ -1954,7 +1968,7 @@ class PlacesService {
       // Fiyat filtresi burada değil, searchVenues() Adım 0'da uygulanıyor.
       return places;
     } catch (e) {
-      // ignore: avoid_print
+      debugPrint('[PlacesService] Places API (New) hata: $e');
       return [];
     }
   }
@@ -2019,7 +2033,7 @@ class PlacesService {
         photoNames: photoNames,
       );
     } catch (e) {
-      // ignore: avoid_print
+      debugPrint('[PlacesService] Places API (New) hata: $e');
       return [];
     }
   }

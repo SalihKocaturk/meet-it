@@ -239,17 +239,24 @@ class _HomePageState extends ConsumerState<HomePage> {
                                     ),
                                   ),
                                   const SizedBox(height: 4),
-                                  Text(
-                                    'home.subtitle'.tr(),
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w600,
-                                      color: context.colors.textPrimary,
+                                  FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'home.subtitle'.tr(),
+                                      maxLines: 1,
+                                      softWrap: false,
+                                      style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w600,
+                                        color: context.colors.textPrimary,
+                                      ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
+                            const SizedBox(width: 12),
                             GestureDetector(
                               onTap: () =>
                                   ref
@@ -277,7 +284,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                               child: Text(
                                 'home.friends_section'.tr(),
                                 style: TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: context.colors.textPrimary,
                                 ),
@@ -330,7 +337,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                               ),
                             )
                           : SizedBox(
-                              height: 160,
+                              height: 158,
                               child: ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 padding: const EdgeInsets.symmetric(
@@ -357,7 +364,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         child: Text(
                           'home.featured_section'.tr(),
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
@@ -440,7 +447,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 // Sonsuz döngü hissi için 3 kat tekrarla.
                                 itemCount: items.length * 3,
                                 separatorBuilder: (_, _) =>
-                                    const SizedBox(width: 16),
+                                    const SizedBox(width: 14),
                                 itemBuilder: (_, i) {
                                   final item = items[i % items.length];
                                   return switch (item) {
@@ -464,7 +471,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         child: Text(
                           'home.personality_section'.tr(),
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: context.colors.textPrimary,
                           ),
@@ -594,7 +601,7 @@ class _PersonalityActionCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           color: context.colors.card,
           borderRadius: BorderRadius.circular(16),
@@ -608,18 +615,19 @@ class _PersonalityActionCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Nötr ikon kutusu: accent sadece birincil eylemlerde.
                 Container(
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
                   decoration: BoxDecoration(
-                    color: context.colors.textPrimary.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(10),
+                    color: _kAccentGreenBase.withValues(
+                      alpha: isDark ? 0.20 : 0.16,
+                    ),
+                    shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
                   child: Icon(
                     icon,
-                    color: context.colors.textSecondary,
+                    color: isDark ? _kAccentGreen : const Color(0xFF059669),
                     size: 20,
                   ),
                 ),
@@ -642,7 +650,7 @@ class _PersonalityActionCard extends StatelessWidget {
                 color: context.colors.textPrimary,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 3),
             Text(
               subtitle,
               maxLines: 2,
@@ -669,7 +677,7 @@ class _NoFriendsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: BorderRadius.circular(16),
@@ -681,17 +689,17 @@ class _NoFriendsCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: context.colors.textPrimary.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(12),
+              color: context.colors.primary.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
             child: Icon(
               Iconsax.people,
-              color: context.colors.textSecondary,
-              size: 24,
+              color: context.colors.primary,
+              size: 26,
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -705,7 +713,7 @@ class _NoFriendsCard extends StatelessWidget {
                     color: context.colors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 Text(
                   'home.no_friends_cta'.tr(),
                   style: TextStyle(
@@ -751,10 +759,10 @@ class _HomeFriendCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
       width: 108,
-      padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: context.colors.border),
       ),
       clipBehavior: Clip.hardEdge,
@@ -828,10 +836,7 @@ class _HomeFriendCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 8),
-          // Kartın birincil eylemi: 36 px yüksek, kart genişliğinde, kolay
-          // basılır. Çerçevesiz yumuşak yeşil zemin; odak burada ama bağırmaz.
           GestureDetector(
-            behavior: HitTestBehavior.opaque,
             onTap: () {
               ref.read(selectedFriendUidProvider.notifier).state = friend.uid;
               ref.read(mainTabIndexProvider.notifier).state = 1;
@@ -839,12 +844,13 @@ class _HomeFriendCard extends ConsumerWidget {
             },
             child: Container(
               width: double.infinity,
-              height: 36,
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
               decoration: BoxDecoration(
-                color: _kAccentGreenBase.withValues(alpha: 0.16),
+                color: _kAccentGreenBase.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: _kAccentGreenBase.withValues(alpha: 0.45),
+                ),
               ),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -852,7 +858,7 @@ class _HomeFriendCard extends ConsumerWidget {
                   'friends.meet'.tr(),
                   maxLines: 1,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 11,
                     fontWeight: FontWeight.w600,
                     // Açık temada açık yeşil okunmaz → koyu zümrüt
                     color: Theme.of(context).brightness == Brightness.dark
@@ -1025,7 +1031,7 @@ class _VenueCarouselCard extends StatelessWidget {
         width: 220,
         decoration: BoxDecoration(
           color: card,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(color: context.colors.border),
         ),
         clipBehavior: Clip.antiAlias,
@@ -1104,7 +1110,7 @@ class _VenueCarouselCard extends StatelessWidget {
                       color: isDark ? Colors.white : context.colors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   // "★ 4.8 (1816)  •  Restoran" — her kartta dolu
                   SizedBox(
                     height: 18,
@@ -1181,13 +1187,13 @@ class _DistanceBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.65),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Iconsax.location, size: 12, color: _kAccentGreen),
-          const SizedBox(width: 4),
+          const Icon(Iconsax.location, size: 11, color: _kAccentGreen),
+          const SizedBox(width: 3),
           Text(
             label,
             style: const TextStyle(
@@ -1213,8 +1219,8 @@ class _StarScore extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, size: 16, color: Color(0xFFFFB800)),
-        const SizedBox(width: 4),
+        const Icon(Icons.star_rounded, size: 15, color: Color(0xFFFFB800)),
+        const SizedBox(width: 3),
         Text(
           value.toStringAsFixed(1),
           style: TextStyle(
@@ -1261,7 +1267,7 @@ class _UserFavoriteBadge extends StatelessWidget {
           Text(
             'home.user_favorite'.tr(),
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 10,
               fontWeight: FontWeight.w600,
               color: Colors.white,
             ),

@@ -112,7 +112,7 @@ class _FriendCompatTile extends StatelessWidget {
               )
             : null,
         child: Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: context.colors.card,
             borderRadius: BorderRadius.circular(16),
@@ -302,7 +302,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
               ),
             ),
@@ -372,7 +372,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                         Icon(
                           Iconsax.heart,
                           color: context.colors.primary,
-                          size: 20,
+                          size: 22,
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -480,7 +480,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
               // çizerek örtüşme/farklılık tek bakışta görülüyor.
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20),
+                padding: const EdgeInsets.symmetric(vertical: 18),
                 decoration: BoxDecoration(
                   color: context.colors.card,
                   borderRadius: BorderRadius.circular(16),
@@ -489,7 +489,7 @@ class FriendCompatibilityDetailPage extends ConsumerWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Text(

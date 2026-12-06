@@ -156,7 +156,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             Text(
               'invite.sheet_title'.tr(),
               style: TextStyle(
@@ -174,14 +174,14 @@ class _ShareSheetState extends State<_ShareSheet> {
                 color: context.colors.textSecondary,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
             // Önizleme: kart sabit 360×640'ta çizilir, ekrana sığacak kadar
             // küçültülür. Yakalama RepaintBoundary'den tam çözünürlükte.
             SizedBox(
               height: maxCardHeight,
               child: FittedBox(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(22),
                   child: RepaintBoundary(
                     key: _cardKey,
                     child: PersonalityShareCard(
@@ -219,9 +219,9 @@ class _ShareSheetState extends State<_ShareSheet> {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Emerald.base,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   elevation: 0,
                 ),
@@ -278,6 +278,7 @@ class PersonalityShareCard extends StatelessWidget {
     final dominant = profile.dominantType;
     final secondary = profile.secondaryType;
     final top = profile.rankedTypes.take(3).toList();
+    final accent = _typeColor(dominant);
 
     return SizedBox(
       width: width,
@@ -292,14 +293,32 @@ class PersonalityShareCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
+            // Tipin renginde yumuşak hale
+            Positioned(
+              top: 70,
+              left: 40,
+              right: 40,
+              height: 260,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.28),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+              padding: const EdgeInsets.fromLTRB(26, 26, 26, 24),
               child: Column(
                 children: [
                   Row(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(8),
                         child: Image.asset(
                           'assets/images/logo_icon.png',
                           width: 28,
@@ -313,6 +332,7 @@ class PersonalityShareCard extends StatelessWidget {
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
+                          letterSpacing: -0.3,
                         ),
                       ),
                       const Spacer(),
@@ -326,7 +346,7 @@ class PersonalityShareCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   PersonalityCharacterWidget(
                     type: dominant,
                     gender: gender,
@@ -341,6 +361,7 @@ class PersonalityShareCard extends StatelessWidget {
                       fontSize: 28,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
+                      letterSpacing: -0.5,
                     ),
                   ),
                   if (secondary != null) ...[
@@ -356,7 +377,7 @@ class PersonalityShareCard extends StatelessWidget {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 18),
                   for (final e in top) ...[
                     _Bar(
                       label: e.key.displayName,

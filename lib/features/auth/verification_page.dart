@@ -142,10 +142,10 @@ class VerificationPage extends ConsumerWidget {
                       ? null
                       : () => _onCheckPressed(context, ref),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     backgroundColor: context.colors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
@@ -161,7 +161,7 @@ class VerificationPage extends ConsumerWidget {
                       : Text(
                           'auth.verify_confirm_btn'.tr(),
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

@@ -113,7 +113,7 @@ class FriendsState {
 // ── Notifier ──────────────────────────────────────────────────────────────────
 
 class FriendsNotifier extends Notifier<FriendsState> {
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
   StreamSubscription? _friendshipSub;
 
   @override

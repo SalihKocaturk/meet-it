@@ -101,7 +101,7 @@ class VenueViewModeToggle extends ConsumerWidget {
               child: Icon(
                 icon,
                 key: ValueKey(active),
-                size: 16,
+                size: 17,
                 color: active ? Colors.white : context.colors.textSecondary,
               ),
             ),
@@ -111,7 +111,7 @@ class VenueViewModeToggle extends ConsumerWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: context.colors.card,
         borderRadius: BorderRadius.circular(12),
@@ -136,7 +136,7 @@ class VenueViewModeToggle extends ConsumerWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: context.colors.primary,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(9),
               ),
             ),
           ),
@@ -235,7 +235,7 @@ class VenueTypeFilterBar extends ConsumerWidget {
       child: SizedBox(
         width: double.infinity,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           child: Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -331,8 +331,10 @@ class _FilterChip extends StatelessWidget {
           border: Border.all(color: selected ? color : context.colors.border),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 6,
+              color: (selected ? color : Colors.black).withValues(
+                alpha: selected ? 0.30 : 0.06,
+              ),
+              blurRadius: selected ? 10 : 6,
               offset: const Offset(0, 2),
             ),
           ],
@@ -341,7 +343,7 @@ class _FilterChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 14, color: selected ? Colors.white : color),
-            const SizedBox(width: 4),
+            const SizedBox(width: 5),
             Text(
               label,
               style: TextStyle(
@@ -350,7 +352,7 @@ class _FilterChip extends StatelessWidget {
                 color: fg,
               ),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: 5),
             Text(
               '$count',
               style: TextStyle(
@@ -709,7 +711,7 @@ class _RoundMapButton extends StatelessWidget {
             ),
           ],
         ),
-        child: Icon(icon, size: 16, color: context.colors.textPrimary),
+        child: Icon(icon, size: 17, color: context.colors.textPrimary),
       ),
     );
   }
@@ -756,7 +758,7 @@ class _MapVenueCard extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(8, 4, 8, 12),
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.15),
@@ -854,7 +856,7 @@ class _MapVenueCard extends ConsumerWidget {
                               color: context.colors.textSecondary,
                             ),
                           ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 5),
                         Wrap(
                           crossAxisAlignment: WrapCrossAlignment.center,
                           spacing: 6,
@@ -981,14 +983,14 @@ class _CardAction extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        padding: const EdgeInsets.symmetric(vertical: 9),
         decoration: BoxDecoration(
           color: filled
               ? primary
               : highlighted
               ? primary.withValues(alpha: 0.12)
               : context.colors.scaffold,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           border: filled
               ? null
               : Border.all(
@@ -1027,7 +1029,7 @@ class VenueTypeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
         color: style.color.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(6),
@@ -1035,12 +1037,12 @@ class VenueTypeBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(style.icon, size: 12, color: style.colorDark),
-          const SizedBox(width: 4),
+          Icon(style.icon, size: 11, color: style.colorDark),
+          const SizedBox(width: 3),
           Text(
             style.label,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 10,
               color: style.colorDark,
               fontWeight: FontWeight.w600,
             ),
@@ -1051,7 +1053,7 @@ class VenueTypeBadge extends StatelessWidget {
   }
 }
 
-/// Fotoğrafı olmayan mekanlar için tip ikonlu, tip renginde düz kutu.
+/// Fotoğrafı olmayan mekanlar için tip ikonlu yumuşak gradyan kutu.
 class VenueTypeIconBox extends StatelessWidget {
   final VenueTypeStyle style;
   final double size;
@@ -1063,7 +1065,14 @@ class VenueTypeIconBox extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: style.color.withValues(alpha: 0.16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            style.color.withValues(alpha: 0.30),
+            style.colorDark.withValues(alpha: 0.18),
+          ],
+        ),
       ),
       child: Icon(style.icon, color: style.colorDark, size: size * 0.42),
     );

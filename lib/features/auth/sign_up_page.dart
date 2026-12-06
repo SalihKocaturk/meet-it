@@ -170,7 +170,7 @@ class SignUpPage extends ConsumerWidget {
               Text(
                 'auth.enter_your_info'.tr(),
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
@@ -248,10 +248,10 @@ class SignUpPage extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: isLoading ? null : () => _onSignUp(context, ref),
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 14),
                     backgroundColor: context.colors.primary,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
@@ -267,7 +267,7 @@ class SignUpPage extends ConsumerWidget {
                       : Text(
                           'auth.sign_up'.tr(),
                           style: const TextStyle(
-                            fontSize: 17,
+                            fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),

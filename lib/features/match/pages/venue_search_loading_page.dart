@@ -114,8 +114,11 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     stiffness: 7.0, // ω≈2.65 → %98 yerleşme ≈ 2.2 sn
     ratio: 1.0,
   );
-  late final DateTime _startTime;
+  final Completer<void> _minDuration = Completer<void>();
+  Timer? _minTimer;
   Timer? _simTimer;
+  Timer? _startSearchTimer;
+  Timer? _autoNavTimer;
 
   /// Durum metni doğrudan ilerlemeye bağlı — zamanlayıcıyla dönüp başa
   /// sarmaz ("Son dokunuşlar" → tekrar "Konumunuz alınıyor" olmaz).
@@ -132,7 +135,10 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
   void initState() {
     super.initState();
 
-    _startTime = DateTime.now();
+    // Minimum 6 saniye animasyon süresi garantisi (Timer ile FakeAsync/test uyumlu)
+    _minTimer = Timer(const Duration(milliseconds: 6000), () {
+      if (!_minDuration.isCompleted) _minDuration.complete();
+    });
 
     // Sahneye giriş kaymasını başlat
     _slideCtrl = AnimationController(
@@ -269,7 +275,10 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
       });
     } else {
       // Gerçek arama: slide-in bittikten kısa süre sonra başlat
-      Future.delayed(const Duration(milliseconds: 450), _startSearch);
+      _startSearchTimer = Timer(
+        const Duration(milliseconds: 450),
+        _startSearch,
+      );
     }
   }
 
@@ -306,10 +315,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     }
 
     // Minimum 6 saniye animasyon süresi garantisi
-    final elapsed = DateTime.now().difference(_startTime).inMilliseconds;
-    final waitLeft = math.max(0, 6000 - elapsed);
-
-    Future.delayed(Duration(milliseconds: waitLeft), () {
+    _minDuration.future.then((_) {
       if (!mounted) return;
       setState(() => _searchDone = true);
 
@@ -398,7 +404,8 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     if (_celebrateCtrl.isAnimating || _celebrateCtrl.value > 0) return;
     _celebrateCtrl.forward();
     // Beşlikten 3 sn sonra otomatik geç (kullanıcı atlamazsa)
-    Future.delayed(const Duration(milliseconds: 3000), () {
+    _autoNavTimer?.cancel();
+    _autoNavTimer = Timer(const Duration(milliseconds: 3000), () {
       if (mounted) _doNavigate();
     });
   }
@@ -449,7 +456,10 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     _shimmerCtrl.dispose();
     _pulseCtrl.dispose();
     _celebrateCtrl.dispose();
+    _minTimer?.cancel();
     _simTimer?.cancel();
+    _startSearchTimer?.cancel();
+    _autoNavTimer?.cancel();
     _skipTimer?.cancel();
     super.dispose();
   }
@@ -468,10 +478,21 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
     final primary = context.colors.primary;
     final scaffold = context.colors.scaffold;
 
+    // Arka plan: soluk yeşil gradyan, light/dark temaya uyumlu
+    final bgGrad = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Color.alphaBlend(primary.withValues(alpha: 0.10), scaffold),
+        scaffold,
+        Color.alphaBlend(primary.withValues(alpha: 0.06), scaffold),
+      ],
+    );
+
     return Scaffold(
       backgroundColor: scaffold,
       body: Container(
-        color: scaffold,
+        decoration: BoxDecoration(gradient: bgGrad),
         child: SafeArea(
           child: Column(
             children: [
@@ -479,11 +500,12 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
 
               // ── Başlık ─────────────────────────────────────────────────────
               Text(
-                isSolo ? 'Mekan aranıyor' : 'Buluşma noktası aranıyor',
+                isSolo ? 'Mekan Aranıyor' : 'Buluşma Noktası Aranıyor',
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 21,
                   fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
+                  letterSpacing: -0.3,
                 ),
               ),
 
@@ -497,11 +519,11 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                   ),
                   decoration: BoxDecoration(
                     color: primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: primary.withValues(alpha: 0.30)),
                   ),
                   child: Text(
-                    'Önizleme modu',
+                    'Önizleme Modu',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -544,7 +566,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
 
               // ── Kişilik tipi rozetleri: arama boyunca hep görünür ──────────
               Padding(
-                padding: const EdgeInsets.only(top: 16),
+                padding: const EdgeInsets.only(top: 14),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -641,7 +663,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                               Text(
                                 '%$pct',
                                 style: const TextStyle(
-                                  fontSize: 15,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: _kEmerald,
                                   fontFeatures: [FontFeature.tabularFigures()],
@@ -688,7 +710,7 @@ class _VenueSearchLoadingPageState extends ConsumerState<VenueSearchLoadingPage>
                                     color: primary,
                                   ),
                                   label: Text(
-                                    'Animasyonu atla',
+                                    'Animasyonu Atla',
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -917,7 +939,7 @@ class _SearchStage extends StatelessWidget {
                 walk: suWalk,
                 celebrate: celebrate,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               _nameLabel(((me?.name ?? 'Sen') as String).split(' ').first),
             ],
           );
@@ -978,7 +1000,7 @@ class _SearchStage extends StatelessWidget {
                               walk: sfWalk,
                               celebrate: celebrate,
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 3),
                             _nameLabel(
                               ((friend?.name ?? '') as String).split(' ').first,
                             ),
@@ -1165,10 +1187,10 @@ class _PersonalityChip extends StatelessWidget {
           ),
         const SizedBox(height: 4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.11),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(color: color.withValues(alpha: 0.30)),
           ),
           child: Text(

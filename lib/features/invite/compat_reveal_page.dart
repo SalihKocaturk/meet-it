@@ -83,7 +83,7 @@ class CompatRevealPage extends ConsumerWidget {
                 'invite.reveal_title'.tr(namedArgs: {'name': inviterName}),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.white70,
                 ),
@@ -109,13 +109,13 @@ class CompatRevealPage extends ConsumerWidget {
                 _verdictKey().tr(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),
               if (myType != null && theirType != null) ...[
-                const SizedBox(height: 20),
+                const SizedBox(height: 18),
                 Wrap(
                   alignment: WrapAlignment.center,
                   spacing: 8,
@@ -134,7 +134,7 @@ class CompatRevealPage extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 13, color: Colors.white54),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -150,14 +150,14 @@ class CompatRevealPage extends ConsumerWidget {
                     backgroundColor: Emerald.base,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     elevation: 0,
                   ),
                   child: Text(
                     'invite.reveal_cta'.tr(),
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
@@ -193,9 +193,9 @@ class CompatRevealPage extends ConsumerWidget {
                       side: BorderSide(
                         color: Emerald.base.withValues(alpha: 0.45),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                   ),
@@ -224,7 +224,7 @@ class _RingAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(3),
       decoration: const BoxDecoration(
         shape: BoxShape.circle,
         color: Emerald.base,
@@ -249,7 +249,7 @@ class _TypeChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
       ),
       child: Text(

@@ -76,7 +76,7 @@ class LanguageSwitcherCard extends StatelessWidget {
       child: GestureDetector(
         onTap: () => showLanguagePickerSheet(context),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           decoration: BoxDecoration(
             color: context.colors.card,
             borderRadius: BorderRadius.circular(12),
@@ -99,7 +99,7 @@ class LanguageSwitcherCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               // Dil değiştir ikonu
-              Icon(Iconsax.global, color: Emerald.base, size: 16),
+              Icon(Iconsax.global, color: Emerald.base, size: 17),
             ],
           ),
         ),
@@ -218,12 +218,12 @@ class _LangTile extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: isSelected
               ? Emerald.base.withValues(alpha: 0.08)
               : context.colors.scaffold,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected ? Emerald.base : context.colors.border,
             width: isSelected ? 1.5 : 1,
@@ -232,7 +232,7 @@ class _LangTile extends StatelessWidget {
         child: Row(
           children: [
             _LangCode(flag),
-            const SizedBox(width: 16),
+            const SizedBox(width: 14),
             // İsim + alt yazı
             Expanded(
               child: Column(

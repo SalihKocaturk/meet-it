@@ -204,7 +204,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
     return DecoratedBox(
       decoration: const BoxDecoration(),
       child: Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+      padding: const EdgeInsets.fromLTRB(22, 0, 22, 10),
       // Alt boşluğu MatchPage veriyor (cam navigasyon barının hemen
       // üstüne konumlanıyor) — burada ayrıca alt SafeArea eklenirse
       // buton ile bar arasında koca bir boşluk kalıyordu.
@@ -350,7 +350,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
                   label: Text(
                     'match.see_venues'.tr(),
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
@@ -359,7 +359,7 @@ class _FindVenueButtonBarState extends ConsumerState<FindVenueButtonBar>
                     backgroundColor: Emerald.base,
                     disabledBackgroundColor: Emerald.base.withValues(alpha: 0.35),
                     minimumSize: const Size.fromHeight(54),
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
                     // Alt barın köşesiyle (28 / 64 yükseklik) aynı oranda
                     // yuvarlak — 54 yükseklikte ≈ 24.
                     shape: RoundedRectangleBorder(

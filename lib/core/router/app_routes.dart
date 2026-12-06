@@ -30,4 +30,8 @@ abstract class AppRoutes {
 
   // Hesap silme (deep link: meetit://delete-account)
   static const deleteAccount = '/delete-account';
+
+  // Grup oylaması (Universal/App Link: /meet-it/oylama/?p={id} veya meetit://oylama?p={id})
+  static const poll = '/poll/:id';
+  static String pollPath(String id) => '/poll/$id';
 }

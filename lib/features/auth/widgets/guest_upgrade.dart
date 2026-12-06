@@ -72,9 +72,9 @@ class _GuestUpgradeSheet extends ConsumerWidget {
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Emerald.base,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   elevation: 0,
                 ),
@@ -92,9 +92,9 @@ class _GuestUpgradeSheet extends ConsumerWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   side: BorderSide(color: context.colors.border),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                 ),
               ),
@@ -104,7 +104,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
     final busy = auth.isLoading;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+        padding: const EdgeInsets.fromLTRB(24, 14, 24, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -116,12 +116,12 @@ class _GuestUpgradeSheet extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Text(
               'guest.upgrade_title'.tr(),
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 17,
+                fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
@@ -162,7 +162,7 @@ class _GuestUpgradeSheet extends ConsumerWidget {
                 icon: Icon(
                   Icons.apple,
                   color: context.colors.textPrimary,
-                  size: 20,
+                  size: 22,
                 ),
                 label: 'auth.sign_in_with_apple'.tr(),
                 onTap: busy
@@ -247,12 +247,12 @@ class GuestLockedPanel extends StatelessWidget {
               ),
               child: Icon(icon, size: 34, color: context.accentStrong),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Text(
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 17,
+                fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: context.colors.textPrimary,
               ),
@@ -267,7 +267,7 @@ class GuestLockedPanel extends StatelessWidget {
                 color: context.colors.textSecondary,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 22),
             ElevatedButton(
               onPressed: () => showGuestUpgradeSheet(context),
               style: ElevatedButton.styleFrom(
@@ -277,7 +277,7 @@ class GuestLockedPanel extends StatelessWidget {
                   vertical: 14,
                 ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 elevation: 0,
               ),

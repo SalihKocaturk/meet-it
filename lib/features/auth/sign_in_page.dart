@@ -134,10 +134,10 @@ class SignInPage extends ConsumerWidget {
                               passwordController,
                             ),
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
                         backgroundColor: context.colors.primary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                         elevation: 0,
                       ),
@@ -153,7 +153,7 @@ class SignInPage extends ConsumerWidget {
                           : Text(
                               'auth.sign_in'.tr(),
                               style: const TextStyle(
-                                fontSize: 17,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
                               ),
@@ -193,10 +193,10 @@ class SignInPage extends ConsumerWidget {
                                 .read(authProvider.notifier)
                                 .signInWithGoogle(),
                       style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        padding: const EdgeInsets.symmetric(vertical: 13),
                         side: BorderSide(color: context.colors.border),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                         backgroundColor: context.colors.card,
                       ),
@@ -234,10 +234,10 @@ class SignInPage extends ConsumerWidget {
                                   .read(authProvider.notifier)
                                   .signInWithApple(),
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          padding: const EdgeInsets.symmetric(vertical: 13),
                           side: BorderSide(color: context.colors.border),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                           backgroundColor: context.colors.card,
                         ),

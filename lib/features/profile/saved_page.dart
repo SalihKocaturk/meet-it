@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +19,7 @@ import 'package:meetit/features/match/providers/match_provider.dart';
 import 'package:meetit/features/reviews/models/venue_review_model.dart';
 import 'package:meetit/features/reviews/notifiers/review_notifier.dart';
 import 'package:meetit/features/reviews/venue_detail_page.dart';
+import 'package:meetit/features/reviews/widgets/review_grid_tile.dart';
 
 import '../history/meeting_history_page.dart';
 import 'package:meetit/features/notifications/notifications_page.dart';
@@ -242,7 +242,7 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                   Text(
                     'profile.menu'.tr(),
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: context.colors.textPrimary,
                     ),
@@ -509,7 +509,7 @@ class _ProfileMenuPageState extends ConsumerState<ProfileMenuPage> {
                         Container(
                           decoration: BoxDecoration(
                             color: context.colors.card,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: context.colors.border),
                           ),
                           child: ListTile(
@@ -566,7 +566,7 @@ class _MenuSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: context.colors.card,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: context.colors.border),
       ),
       child: Column(
@@ -607,7 +607,7 @@ class _MenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconColor = color ?? context.colors.primary;
     return ListTile(
-      leading: Icon(icon, color: iconColor, size: 20),
+      leading: Icon(icon, color: iconColor, size: 22),
       title: Text(
         title,
         style: TextStyle(
@@ -628,7 +628,7 @@ class _MenuItem extends StatelessWidget {
           : null,
       trailing: badge != null
           ? Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: context.colors.primary,
                 borderRadius: BorderRadius.circular(10),
@@ -715,7 +715,7 @@ class _ReviewListPage extends StatelessWidget {
         title: Text(
           title,
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -748,7 +748,6 @@ class _ReviewListPage extends StatelessWidget {
               itemCount: reviews.length,
               itemBuilder: (context, i) {
                 final review = reviews[i];
-                final imgUrl = review.photoUrl ?? review.displayPhotoUrl;
                 return GestureDetector(
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -762,16 +761,7 @@ class _ReviewListPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  child: imgUrl != null
-                      ? CachedNetworkImage(
-                          imageUrl: imgUrl,
-                          fit: BoxFit.cover,
-                          placeholder: (_, _) =>
-                              Container(color: context.colors.border),
-                          errorWidget: (_, _, _) =>
-                              _GridPlaceholder(review: review),
-                        )
-                      : _GridPlaceholder(review: review),
+                  child: ReviewGridTile(review: review),
                 );
               },
             ),
@@ -802,7 +792,7 @@ class _LegalBottomSheet extends StatelessWidget {
       builder: (_, controller) => Container(
         decoration: BoxDecoration(
           color: context.colors.scaffold,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
           children: [
@@ -825,7 +815,7 @@ class _LegalBottomSheet extends StatelessWidget {
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: 18,
                         fontWeight: FontWeight.w600,
                         color: context.colors.textPrimary,
                       ),
@@ -911,32 +901,3 @@ List<List<String>> get _privacySections => [
   ['legal.privacy_s5_title'.tr(), 'legal.privacy_s5_body'.tr()],
   ['legal.privacy_s6_title'.tr(), 'legal.privacy_s6_body'.tr()],
 ];
-
-class _GridPlaceholder extends StatelessWidget {
-  final VenueReviewModel review;
-  const _GridPlaceholder({required this.review});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: context.colors.primary.withValues(alpha: 0.08),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Iconsax.location, color: context.colors.primary, size: 20),
-          const SizedBox(height: 4),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              review.venueName,
-              style: TextStyle(fontSize: 11, color: context.colors.primary),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}

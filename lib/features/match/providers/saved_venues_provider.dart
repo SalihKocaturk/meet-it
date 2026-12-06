@@ -50,7 +50,7 @@ Future<PlaceResult> _withCachedPhotos(PlaceResult place) async {
 
 class SavedVenuesNotifier extends Notifier<List<PlaceResult>> {
   static const _kKey = 'saved_venues';
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
 
   String? get _uid => FirebaseAuth.instance.currentUser?.uid;
 
@@ -162,7 +162,7 @@ final savedVenuesProvider =
 
 class NavigatedVenuesNotifier extends Notifier<List<PlaceResult>> {
   static const _kKey = 'navigated_venues';
-  final _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
 
   String? get _uid => FirebaseAuth.instance.currentUser?.uid;
 

@@ -19,15 +19,14 @@ class CircularAvatar extends StatelessWidget {
     this.outline = true,
   });
 
-  // Kısık, toprak tonları: kişileri ayırt ettirir ama zümrüt vurguyla
-  // yarışmaz. Beyaz baş harfler üzerlerinde ~4:1 kontrastla okunur.
+  // Canlı, ayırt edici sosyal avatar paleti (beyaz baş harflerle yüksek kontrast).
   static const _colors = [
-    Color(0xFF6F8F7F), // adaçayı
-    Color(0xFF8C7A5E), // kum
-    Color(0xFF6E7F94), // arduvaz
-    Color(0xFF9A6F63), // kil
-    Color(0xFF77805F), // yosun
-    Color(0xFF7E7393), // alacakaranlık
+    Colors.blue,
+    Colors.green,
+    Colors.orange,
+    Colors.purple,
+    Colors.teal,
+    Colors.indigo,
   ];
 
   Color _pickColor(String seed) =>

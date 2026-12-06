@@ -19,8 +19,14 @@ import 'package:meetit/features/settings/delete_account_page.dart';
 import 'package:meetit/features/settings/privacy_policy_page.dart';
 import 'package:meetit/features/settings/settings_page.dart';
 import 'package:meetit/features/settings/terms_page.dart';
+import 'package:meetit/features/share_links/poll_detail_page.dart';
+import 'package:meetit/features/share_links/web_links.dart';
 
 import 'app_routes.dart';
+
+/// Deep link / Universal Link ile gelen ama oturum henüz hazır olmadığı için
+/// bekletilen grup oylaması kimliği. Kullanıcı giriş yapınca doğrudan açılır.
+final pendingPollIdProvider = StateProvider<String?>((ref) => null);
 
 /// GoRouter instance'ı sağlayan provider.
 /// main.dart içinde `ref.watch(appRouterProvider)` ile kullanılır.
@@ -96,6 +102,28 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return isAuthenticated ? AppRoutes.main : AppRoutes.signIn;
       }
 
+      // Grup oylaması linki (Universal/App Link veya meetit://oylama?p={id}):
+      // Oturum hazır değilse pollId'yi sakla; hazır olunca doğrudan PollDetailPage aç.
+      if (WebLinks.isPollPath(state.uri.path) ||
+          (state.uri.scheme == 'meetit' && state.uri.host == 'oylama')) {
+        final pollId = WebLinks.pollIdFromUri(state.uri);
+        if (pollId != null) {
+          if (!isSessionLoading &&
+              !isAwaitingFirebaseRestore &&
+              isAuthenticated &&
+              !needsEmailVerification &&
+              !needsProfileCompletion) {
+            return AppRoutes.pollPath(pollId);
+          }
+          Future.microtask(
+            () => ref.read(pendingPollIdProvider.notifier).state = pollId,
+          );
+        }
+        if (isSessionLoading) return AppRoutes.splash;
+        if (isAwaitingFirebaseRestore) return AppRoutes.restoring;
+        return isAuthenticated ? AppRoutes.main : AppRoutes.signIn;
+      }
+
       // Oturum henüz SharedPreferences'tan yükleniyor → splash'te kal
       if (isSessionLoading) return AppRoutes.splash;
 
@@ -124,8 +152,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final isLegalRoute = location == AppRoutes.terms ||
           location == AppRoutes.privacyPolicy;
 
-      // Giriş yapmamışsa public'e git
+      // Giriş yapmamışsa public'e git (oylama linkiyle geldiyse ID'yi sakla)
       if (!isAuthenticated && !publicRoutes.contains(location)) {
+        final pollId = WebLinks.pollIdFromUri(state.uri);
+        if (pollId != null) {
+          Future.microtask(
+            () => ref.read(pendingPollIdProvider.notifier).state = pollId,
+          );
+        }
         return AppRoutes.signIn;
       }
 
@@ -174,6 +208,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           !needsEmailVerification &&
           !needsProfileCompletion &&
           transitionalRoutes.contains(location)) {
+        final pendingPollId = ref.read(pendingPollIdProvider);
+        if (pendingPollId != null) {
+          Future.microtask(
+            () => ref.read(pendingPollIdProvider.notifier).state = null,
+          );
+          return AppRoutes.pollPath(pendingPollId);
+        }
         return AppRoutes.main;
       }
 
@@ -263,6 +304,27 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/meet-it/davet',
         redirect: (_, _) => AppRoutes.main,
+      ),
+
+      // Grup oylaması — uygulama içi detay ve oy verme ekranı
+      GoRoute(
+        path: AppRoutes.poll,
+        builder: (context, state) =>
+            PollDetailPage(pollId: state.pathParameters['id'] ?? ''),
+      ),
+      GoRoute(
+        path: '/meet-it/oylama',
+        redirect: (_, state) {
+          final id = WebLinks.pollIdFromUri(state.uri);
+          return id != null ? AppRoutes.pollPath(id) : AppRoutes.main;
+        },
+      ),
+      GoRoute(
+        path: '/oylama',
+        redirect: (_, state) {
+          final id = WebLinks.pollIdFromUri(state.uri);
+          return id != null ? AppRoutes.pollPath(id) : AppRoutes.main;
+        },
       ),
 
       // Hesap silme — deep link meetit://delete-account → /delete-account

@@ -63,6 +63,11 @@ class PersonalityCharacterWidget extends StatefulWidget {
   /// false ise iki kol da havaya kalkar (tek başına arama).
   final bool highFive;
 
+  /// Testlerde (golden / screenshot testleri) nefes ve göz kırpma fazının
+  /// deterministik olması için sabit seed. Production'da null kalır.
+  @visibleForTesting
+  static double? debugFixedSeed;
+
   const PersonalityCharacterWidget({
     super.key,
     required this.type,
@@ -98,7 +103,9 @@ class _PersonalityCharacterWidgetState extends State<PersonalityCharacterWidget>
 
   /// Örnek başına faz kayması: yan yana iki karakter aynı anda göz
   /// kırpmasın / aynı anda nefes almasın.
-  final double _seed = math.Random().nextDouble() * 10;
+  late final double _seed =
+      PersonalityCharacterWidget.debugFixedSeed ??
+      math.Random().nextDouble() * 10;
 
   @override
   void initState() {

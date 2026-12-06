@@ -41,7 +41,7 @@ class PriceFilter extends ConsumerWidget {
                 ),
                 decoration: BoxDecoration(
                   color: isSelected ? Emerald.base : context.colors.card,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected ? Emerald.base : context.colors.border,
                   ),

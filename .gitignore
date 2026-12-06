@@ -94,3 +94,6 @@ macos/Podfile
 macos/Podfile.lock
 # iOS Google Maps anahtarı (bkz. ios/Flutter/Secrets.example.xcconfig)
 ios/Flutter/Secrets.xcconfig
+
+# Android derleme çıktısı
+/android/build/

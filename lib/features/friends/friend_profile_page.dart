@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +12,7 @@ import 'package:meetit/features/friends/providers/friends_provider.dart';
 import 'package:meetit/features/reviews/models/venue_review_model.dart';
 import 'package:meetit/features/reviews/notifiers/review_notifier.dart';
 import 'package:meetit/features/reviews/venue_detail_page.dart';
+import 'package:meetit/features/reviews/widgets/review_grid_tile.dart';
 
 /// Bir arkadaşın profilini gösteren sayfa.
 ///
@@ -62,7 +62,7 @@ class FriendProfilePage extends ConsumerWidget {
                       child: Text(
                         friend.name,
                         style: TextStyle(
-                          fontSize: 17,
+                          fontSize: 18,
                           fontWeight: FontWeight.w600,
                           color: context.colors.textPrimary,
                         ),
@@ -164,10 +164,10 @@ class FriendProfilePage extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.calendar_today_outlined,
-                                size: 12,
+                                size: 13,
                                 color: context.colors.hint,
                               ),
-                              const SizedBox(width: 4),
+                              const SizedBox(width: 3),
                               Text(
                                 'friend_profile.friends_since'.tr(
                                   namedArgs: {
@@ -235,7 +235,7 @@ class FriendProfilePage extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: context.colors.card,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (sheetContext) => SafeArea(
         child: Padding(
@@ -367,7 +367,7 @@ class _Stat extends StatelessWidget {
         Text(
           '$value',
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -409,7 +409,7 @@ class _FriendTabBarDelegate extends SliverPersistentHeaderDelegate {
               ),
               child: Icon(
                 Iconsax.grid_1,
-                size: 20,
+                size: 22,
                 color: context.colors.primary,
               ),
             ),
@@ -466,9 +466,6 @@ class _FriendReviewsGrid extends StatelessWidget {
         ),
         delegate: SliverChildBuilderDelegate((context, i) {
           final review = reviews[i];
-          // Sadece kullanıcının kendi eklediği fotoğraf gösterilir, mekanın
-          // stok fotoğrafı fallback olarak kullanılmaz (bkz. profile_page.dart).
-          final imgUrl = review.photoUrl;
           return GestureDetector(
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -482,47 +479,9 @@ class _FriendReviewsGrid extends StatelessWidget {
                 ),
               ),
             ),
-            child: imgUrl != null
-                ? CachedNetworkImage(
-                    imageUrl: imgUrl,
-                    fit: BoxFit.cover,
-                    placeholder: (_, _) =>
-                        Container(color: context.colors.border),
-                    errorWidget: (_, _, _) =>
-                        _FriendReviewPlaceholderTile(review: review),
-                  )
-                : _FriendReviewPlaceholderTile(review: review),
+            child: ReviewGridTile(review: review),
           );
         }, childCount: reviews.length),
-      ),
-    );
-  }
-}
-
-class _FriendReviewPlaceholderTile extends StatelessWidget {
-  final VenueReviewModel review;
-  const _FriendReviewPlaceholderTile({required this.review});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: context.colors.primary.withValues(alpha: 0.08),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Iconsax.location, color: context.colors.primary, size: 20),
-          const SizedBox(height: 4),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text(
-              review.venueName,
-              style: TextStyle(fontSize: 11, color: context.colors.primary),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        ],
       ),
     );
   }

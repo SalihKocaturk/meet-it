@@ -129,8 +129,8 @@ class AuthState {
 // ── Auth Notifier ─────────────────────────────────────────────────────────────
 
 class AuthNotifier extends Notifier<AuthState> {
-  final _auth = FirebaseAuth.instance;
-  final _firestore = FirebaseFirestore.instance;
+  FirebaseAuth get _auth => FirebaseAuth.instance;
+  FirebaseFirestore get _firestore => FirebaseFirestore.instance;
   final _googleSignIn = GoogleSignIn();
 
   /// Firebase Auth, _restoreSession() çalışmadan önce `null` event'i

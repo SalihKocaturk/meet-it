@@ -161,13 +161,12 @@ class _SideRail extends ConsumerWidget {
 // barın toplam yüksekliğine eşitler.
 
 const _kNavHeight = 64.0;
-const _kNavRadius = 24.0;
+const _kNavRadius = 28.0;
 const _kNavSideInset = 22.0;
 
-/// Aktif sekme ikonunun arkasındaki kutu. Kapsülden her yönde 8 px içeride;
-/// köşesi de 24 - 8 = 16 (kartlarla aynı), böylece iç ve dış köşe eş merkezli.
-const _kChip = 48.0;
-const _kChipRadius = 16.0;
+/// Aktif sekme ikonunun arkasındaki yuvarlak (ana sayfadaki ikon
+/// rozetleriyle aynı dil).
+const _kChip = 46.0;
 
 class _NavSpec {
   final IconData icon;
@@ -186,6 +185,14 @@ const _navItems = <_NavSpec>[
 
 /// Dikey kapsülde (iPhone Duo şeridi) her sekmenin kapladığı yükseklik.
 const _kNavCellVertical = 60.0;
+
+/// Sekme geçişi günde onlarca kez yapılır: kısa ve güçlü ease-out.
+/// "Hareketi azalt" açıksa anında geçer.
+const _kNavEase = Cubic(0.23, 1, 0.32, 1);
+Duration _navDuration(BuildContext context, int ms) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? Duration.zero
+    : Duration(milliseconds: ms);
 
 class _MainBottomNavBar extends ConsumerWidget {
   final int currentIndex;
@@ -266,8 +273,8 @@ class _MainBottomNavBar extends ConsumerWidget {
                         children: [
                           // Aktif sekmenin arkasında kayan cam damla
                           AnimatedPositioned(
-                            duration: const Duration(milliseconds: 340),
-                            curve: Curves.easeOutCubic,
+                            duration: _navDuration(context, 240),
+                            curve: _kNavEase,
                             left: isVertical ? across : along,
                             top: isVertical ? along : across,
                             width: _kChip,
@@ -320,10 +327,11 @@ class _ActiveBlob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Kenarsız, zümrüt tonlu kutu; köşesi kartlarla aynı.
+    // Ana sayfadaki "Kişiliğini Yönet" kartlarının ikon rozetiyle aynı:
+    // kenarsız, zümrüt tonlu daire.
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(_kChipRadius),
+        shape: BoxShape.circle,
         color: Emerald.base.withValues(alpha: isDark ? 0.20 : 0.16),
       ),
     );
@@ -360,11 +368,11 @@ class _NavItem extends StatelessWidget {
           onTap: onTap,
           child: Center(
             child: AnimatedScale(
-              duration: const Duration(milliseconds: 260),
-              curve: Curves.easeOutCubic,
+              duration: _navDuration(context, 200),
+              curve: _kNavEase,
               scale: isSelected ? 1.0 : 0.94,
               child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
+                duration: _navDuration(context, 160),
                 child: Icon(
                   isSelected ? spec.activeIcon : spec.icon,
                   key: ValueKey(isSelected),

@@ -178,7 +178,7 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
         title: Text(
           'poll.compose_title'.tr(),
           style: TextStyle(
-            fontSize: 17,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: context.colors.textPrimary,
           ),
@@ -211,7 +211,7 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
                     color: context.colors.textSecondary,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 18),
 
                 // ── Seçili seçenekler ────────────────────────────────────
                 _SectionTitle(
@@ -279,11 +279,11 @@ class _PollComposerPageState extends ConsumerState<PollComposerPage> {
                       vertical: 12,
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                       borderSide: BorderSide.none,
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                       borderSide: const BorderSide(
                         color: Emerald.base,
                         width: 1.5,
@@ -444,7 +444,7 @@ class _EmptyHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 20),
+    padding: const EdgeInsets.symmetric(vertical: 18),
     child: Center(
       child: Text(
         text,
@@ -570,7 +570,7 @@ class _PlaceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final sub = _subtitle(place.rating, place.userRatingsTotal, place.vicinity);
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(14),
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
@@ -608,7 +608,7 @@ class _PlaceTile extends StatelessWidget {
             const SizedBox(width: 8),
             Icon(
               selected ? Iconsax.tick_circle : Iconsax.add_circle,
-              size: 20,
+              size: 22,
               color: selected
                   ? context.accentStrong
                   : context.colors.textSecondary,
@@ -635,7 +635,7 @@ class _CustomOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(14),
       onTap: selected ? null : onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
@@ -658,7 +658,7 @@ class _CustomOptionTile extends StatelessWidget {
             const SizedBox(width: 8),
             Icon(
               selected ? Iconsax.tick_circle : Iconsax.add_circle,
-              size: 20,
+              size: 22,
               color: selected
                   ? context.accentStrong
                   : context.colors.textSecondary,
@@ -705,7 +705,7 @@ class _SourceTabs extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: i == index ? Emerald.base : Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(18),
                   ),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,

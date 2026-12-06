@@ -3,6 +3,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:meetit/core/constants/app_colors.dart';
 
 class AppTheme {
+  /// Test ortamında `GoogleFonts`'un ağ/asset yükleme hatasını ve Ahem
+  /// fallback'ini önlemek için `Roboto` fontunu kullanır. Production'da false.
+  @visibleForTesting
+  static bool useTestFont = false;
+
   static ThemeData get light => _build(AppColors.light, Brightness.light);
   static ThemeData get dark => _build(AppColors.dark, Brightness.dark);
 
@@ -11,11 +16,14 @@ class AppTheme {
     final baseTextTheme = b == Brightness.dark
         ? ThemeData.dark().textTheme
         : ThemeData.light().textTheme;
+    final textTheme = useTestFont
+        ? baseTextTheme.apply(fontFamily: 'Roboto')
+        : GoogleFonts.poppinsTextTheme(baseTextTheme);
 
     return ThemeData(
       useMaterial3: true,
       brightness: b,
-      textTheme: GoogleFonts.poppinsTextTheme(baseTextTheme),
+      textTheme: textTheme,
       colorScheme: ColorScheme(
         brightness: b,
         primary: c.primary,
@@ -47,7 +55,7 @@ class AppTheme {
           backgroundColor: c.primary,
           foregroundColor: isDark ? Colors.black : Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -76,7 +84,7 @@ class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: c.card,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
       ),
       listTileTheme: ListTileThemeData(

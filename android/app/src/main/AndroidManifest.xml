@@ -22,19 +22,21 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
-            <!-- Deep link: meetit://delete-account
-                 Google Play hesap silme URL'si için kullanılır. -->
+            <!-- Deep link: meetit://delete-account & meetit://oylama?p=... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="meetit" android:host="delete-account"/>
+                <data android:scheme="meetit" android:host="oylama"/>
             </intent-filter>
 
-            <!-- Davet linki (App Link): https://salihkocaturk.github.io/meet-it/davet/?u=...
-                 Uygulama yüklüyse link doğrudan uygulamada açılır. Doğrulama:
-                 salihkocaturk.github.io/.well-known/assetlinks.json
-                 (bkz. link-verification/README.md). -->
+            <!-- Davet & Grup Oylaması linkleri (App Link):
+                 https://salihkocaturk.github.io/meet-it/davet/?u=...
+                 https://salihkocaturk.github.io/meet-it/oylama/?p=...
+                 Uygulama yüklüyse link doğrudan uygulamada açılır; yüklü değilse
+                 tarayıcıda web sayfası açılır. Doğrulama:
+                 salihkocaturk.github.io/.well-known/assetlinks.json -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -42,6 +44,9 @@
                 <data android:scheme="https"
                       android:host="salihkocaturk.github.io"
                       android:pathPrefix="/meet-it/davet"/>
+                <data android:scheme="https"
+                      android:host="salihkocaturk.github.io"
+                      android:pathPrefix="/meet-it/oylama"/>
             </intent-filter>
         </activity>
 
