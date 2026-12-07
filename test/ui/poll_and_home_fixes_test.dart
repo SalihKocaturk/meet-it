@@ -102,6 +102,7 @@ void main() {
               ),
             ),
             myReviewsProvider.overrideWith((_, _) async => [myReview]),
+            venuePhotosProvider.overrideWith((_, _) async => const []),
             savedVenuesProvider.overrideWith(() => FakeSavedVenuesNotifier()),
             navigatedVenuesProvider.overrideWith(
               () => FakeNavigatedVenuesNotifier(),
